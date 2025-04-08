@@ -1,6 +1,6 @@
 import React, { memo, useEffect } from "react";
 import Link from "next/link";
-import { m, LazyMotion, domAnimation, AnimatePresence } from "framer-motion";
+import { m, LazyMotion, domAnimation, AnimatePresence } from "motion/react";
 import type { WpHeaderNav } from "~/types/wp";
 
 export default function MobileNav({

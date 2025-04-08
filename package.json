@@ -15,7 +15,6 @@
 	"dependencies": {
 		"@next/bundle-analyzer": "^14.2.4",
 		"@next/third-parties": "^14.2.4",
-		"@reach/rect": "^0.18.0",
 		"@svgr/webpack": "^8.1.0",
 		"@tailwindcss/aspect-ratio": "^0.4.2",
 		"@tailwindcss/forms": "^0.5.7",
@@ -23,8 +22,8 @@
 		"autoprefixer": "^10.4.19",
 		"clsx": "^2.1.1",
 		"dotenv": "^16.4.5",
-		"framer-motion": "^11.2.12",
 		"hamburger-react": "^2.5.1",
+		"motion": "^12.6.3",
 		"next": "^14.2.4",
 		"next-seo": "^6.5.0",
 		"prettier-plugin-tailwindcss": "^0.6.5",

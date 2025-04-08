@@ -1,4 +1,4 @@
-import { m, LazyMotion, domAnimation, AnimatePresence } from "framer-motion";
+import { m, LazyMotion, domAnimation, AnimatePresence } from "motion/react";
 import { useState } from "react";
 
 const faqs = [
