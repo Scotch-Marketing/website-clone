@@ -1,0 +1,56 @@
+{
+	"extends": ["next/core-web-vitals", "airbnb", "prettier"],
+	"plugins": ["import", "prettier"],
+	"rules": {
+		"react/jsx-filename-extension": ["off"],
+		"react/prop-types": ["off"],
+		"react/jsx-props-no-spreading": ["off"],
+		"react/no-array-index-key": ["off"],
+		"react/jsx-no-constructed-context-values": ["off"],
+		"react/react-in-jsx-scope": ["off"],
+		"react/no-danger": ["off"],
+		"react/no-unknown-property": ["warn"],
+		"import/no-dynamic-require": ["off"],
+		"prettier/prettier": ["warn"],
+		"no-unused-vars": ["warn"],
+		"camelcase": ["off"],
+		"class-methods-use-this": ["off"],
+		"no-use-before-define": ["off"],
+		"global-require": ["off"],
+		"react/require-default-props": ["off"],
+		"import/extensions": ["off"],
+		"no-nested-ternary": ["off"],
+		"jsx-a11y/label-has-associated-control": ["off"],
+		"import/order": [
+			"error",
+			{
+				"groups": ["index", "sibling", "parent", "internal", "external", "builtin", "object", "type"]
+			}
+		],
+		"no-restricted-imports": [
+			"error",
+			{
+				"patterns": ["./*", "../*"] // Disallow relative imports from the same or parent directories
+			}
+		],
+		"complexity": ["warn", 30],
+		"react/boolean-prop-naming": ["error", { "rule": "^(is|has|show)[A-Z]([A-Za-z0-9]?)+" }]
+	},
+	"settings": {
+		"import/resolver": {
+			"alias": {
+				"map": [
+					["~/components", "./src/components"],
+					["~/pages", "./src/pages"],
+					["~/hooks", "./src/hooks"],
+					["~/utils", "./src/utils"],
+					["~/assets", "./src/assets"],
+					["~/types", "./src/types"],
+					["~/cms", "./src/cms"],
+					["~/contexts", "./src/contexts"]
+				],
+				"extensions": [".js", ".jsx", ".json", ".ts", ".tsx"]
+			}
+		}
+	}
+}
