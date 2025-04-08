@@ -4,6 +4,10 @@ module.exports = {
 	content: ["./src/**/*.{js,ts,jsx,tsx}"],
 	theme: {
 		extend: {
+			colors: {
+				gray: "#141413",
+				"light-gray": "#868686",
+			},
 			fontFamily: {
 				heading: ["var(--font-mori)", ...defaultTheme.fontFamily.sans],
 				body: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],

@@ -1,15 +1,15 @@
 import TextCard from "~/components/molecules/TextCard";
-import TestComponent from "~/components/organisms/TestComponent";
-import FaqsAccordion from "~/components/organisms/FaqsAccordion";
-import React from "react";
+import FeatureTabs from "~/components/organisms/FeatureTabs";
 
 const componentMap = {
-	test_component: TestComponent,
+	// content
 	text_card: (props) => <TextCard {...props.text_card} />,
-	faqs_accordion: FaqsAccordion,
+	feature_tabs: FeatureTabs,
+
+	// sliders
 };
 
-function ComponentRenderer({ components = [], pageId = null }) {
+function ComponentRenderer({ components = [], pageId = null, sectionColour }) {
 	return components.map((layout, i) => {
 		const layoutName = layout.acf_fc_layout;
 		const Component = componentMap[layoutName];
@@ -20,7 +20,7 @@ function ComponentRenderer({ components = [], pageId = null }) {
 			return null;
 		}
 
-		return <Component key={`${pageId}-${layoutName}-${i}`} {...layout} />;
+		return <Component key={`${pageId}-${layoutName}-${i}`} {...layout} index={i} sectionColour={sectionColour} />;
 	});
 }
 

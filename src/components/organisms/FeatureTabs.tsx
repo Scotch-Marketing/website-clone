@@ -1,0 +1,120 @@
+import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from "motion/react";
+import { useRef, useState } from "react";
+
+function FeatureTabs(props) {
+	const { features } = props;
+	const [activeItem, setActiveItem] = useState(1);
+	if (!features) return null;
+	return (
+		<div>
+			<FeatureImage items={features} activeItem={activeItem} />
+			<Dock items={features} activeItem={activeItem} setActiveItem={setActiveItem} />
+		</div>
+	);
+}
+
+export default FeatureTabs;
+
+function FeatureImage({ items, activeItem }) {
+	const currentItem = items[activeItem];
+
+	return (
+		<div className="mx-auto aspect-[850/547] w-full max-w-[850px]" style={{ perspective: "800px" }}>
+			<motion.div
+				animate={{ rotateX: currentItem?.is_angled ? 8 : 0 }}
+				transition={{
+					duration: 0.6,
+					ease: [0.32, 0.72, 0, 1],
+				}}
+				className="aspect-[850/547] w-full rounded-2xl p-4 ring-2 ring-inset ring-light-gray"
+			>
+				<AnimatePresence mode="popLayout">
+					<motion.div
+						key={currentItem.title}
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						exit={{ opacity: 0 }}
+						transition={{
+							duration: 0.6,
+							ease: [0.32, 0.72, 0, 1],
+						}}
+						className="h-full w-full rounded-lg bg-white"
+					/>
+				</AnimatePresence>
+			</motion.div>
+		</div>
+	);
+}
+
+function Dock({ items, activeItem, setActiveItem }) {
+	const mouseX = useMotionValue(Infinity);
+
+	return (
+		<motion.div onMouseMove={(e) => mouseX.set(e.pageX)} onMouseLeave={() => mouseX.set(Infinity)} className="-mt-6 flex h-16 items-end justify-center gap-x-3">
+			{items.map((item, index) => (
+				<DockItem mouseX={mouseX} key={item.title} {...item} setActiveItem={setActiveItem} isActive={activeItem === index} index={index} />
+			))}
+		</motion.div>
+	);
+}
+
+function DockItem({ mouseX, label, setActiveItem, index, isActive }) {
+	const ref = useRef<HTMLButtonElement>(null);
+
+	const distance = useTransform(mouseX, (val: number) => {
+		const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
+		return val - bounds.x - bounds.width / 2;
+	});
+
+	const activateZone = 80;
+
+	const widthTransform = useTransform(distance, [-activateZone, 0, activateZone], isActive ? [78, 78, 78] : [70, 78, 70]);
+	const heightTransform = useTransform(distance, [-activateZone, 0, activateZone], isActive ? [78, 78, 78] : [70, 78, 70]);
+
+	const widthTransformIcon = useTransform(distance, [-activateZone - 20, 0, activateZone - 20], isActive ? [50, 50, 50] : [20, 50, 20]);
+	const heightTransformIcon = useTransform(distance, [-activateZone - 20, 0, activateZone - 20], isActive ? [50, 50, 50] : [20, 50, 20]);
+
+	const springConfig = {
+		mass: 0.3,
+		stiffness: 250,
+		damping: 20,
+		restDelta: 0.001,
+		restSpeed: 0.001,
+	};
+
+	const width = useSpring(widthTransform, springConfig);
+	const height = useSpring(heightTransform, springConfig);
+
+	const widthIcon = useSpring(widthTransformIcon, springConfig);
+	const heightIcon = useSpring(heightTransformIcon, springConfig);
+
+	return (
+		<motion.button
+			type="button"
+			ref={ref}
+			style={{ width, height }}
+			onMouseEnter={() => setActiveItem(index)}
+			className="aspect-square relative flex max-w-[78px] items-center justify-center rounded-2xl bg-gray ring-1 ring-inset ring-white/[0.08]"
+		>
+			<AnimatePresence mode="wait">
+				{isActive && (
+					<motion.div
+						initial={{ opacity: 0, y: 18, x: "-50%" }}
+						animate={{ opacity: 1, y: 0, x: "-50%" }}
+						exit={{ opacity: 0, y: 4, x: "-50%" }}
+						transition={{
+							duration: 0.5,
+							ease: [0.32, 0.72, 0, 1],
+						}}
+						className="text-15-med absolute -top-[50px] left-1/2 w-fit -translate-x-1/2 whitespace-pre rounded-md bg-black/[0.84] px-[13px] py-[0.34375rem] text-white ring-1 ring-inset ring-white/[0.07]"
+					>
+						{label}
+					</motion.div>
+				)}
+			</AnimatePresence>
+			<motion.div style={{ width: widthIcon, height: heightIcon }} className="flex items-center justify-center">
+				<motion.div style={{ width: widthIcon, height: heightIcon }} className="rounded-lg bg-white/[0.08]" />
+			</motion.div>
+		</motion.button>
+	);
+}

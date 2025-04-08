@@ -11,6 +11,7 @@ $responsive_size_modifier_large: 0.5;
 html {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	@apply font-body;
 }
 
 h1,
@@ -44,6 +45,11 @@ h6 {
 
 .text-16 {
 	font-size: 1rem;
+}
+
+.text-15-med {
+	font-size: 0.9375rem;
+	@apply font-medium leading-[1.45] tracking-[-0.009375rem];
 }
 
 .prose {
