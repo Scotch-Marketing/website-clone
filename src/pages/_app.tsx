@@ -4,6 +4,8 @@ import Header from "~/components/organisms/global/Header";
 import Footer from "~/components/organisms/global/Footer";
 import React from "react";
 import { GoogleTagManager } from "@next/third-parties/google";
+import localFont from "next/font/local";
+import { Inter } from "next/font/google";
 
 import type { WpOptions, WpPage } from "~/types/wp";
 
@@ -12,24 +14,35 @@ type MyAppProps = {
 	pageProps: { options: WpOptions; page: WpPage };
 };
 
+const mori = localFont({
+	src: [{ path: "../assets/fonts/ppmori-semibold.woff2", weight: "600" }],
+	variable: "--font-mori",
+	display: "swap",
+});
+
+const inter = Inter({ subsets: ["latin"] });
+
 export default function MyApp({ Component, pageProps }: MyAppProps) {
 	if (!pageProps?.options) {
 		return null;
 	}
 
 	return (
-		<div>
-			{/* Header */}
+		<>
+			{/* eslint-disable-next-line react/no-unknown-property */}
+			<style jsx global>{`
+				:root {
+					--font-mori: ${mori.style.fontFamily};
+					--font-inter: ${inter.style.fontFamily};
+			`}</style>
+
 			<Header options={pageProps.options} />
 
-			{/* Page Content */}
 			<Component {...pageProps} />
 
-			{/* Footer */}
 			<Footer options={pageProps.options} />
 
-			{/* GTM */}
 			{process.env.NEXT_PUBLIC_GTM_ID ? <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} /> : null}
-		</div>
+		</>
 	);
 }

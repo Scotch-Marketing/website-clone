@@ -1,15 +1,20 @@
+const defaultTheme = require("tailwindcss/defaultTheme");
+
 module.exports = {
 	content: ["./src/**/*.{js,ts,jsx,tsx}"],
 	theme: {
-		container: (theme) => ({
-			maxWidth: "100%",
-			center: true,
-			padding: {
-				DEFAULT: theme("spacing.6"),
-				lg: theme("spacing.12"),
+		extend: {
+			fontFamily: {
+				heading: ["var(--font-mori)", ...defaultTheme.fontFamily.sans],
+				body: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
 			},
-		}),
-		extend: {},
+			screens: {
+				"3xs": "320px",
+				"2xs": "360px",
+				xs: "400px",
+				mdx: "880px",
+			},
+		},
 	},
 	plugins: [require("@tailwindcss/typography"), require("@tailwindcss/aspect-ratio"), require("@tailwindcss/forms")],
 };

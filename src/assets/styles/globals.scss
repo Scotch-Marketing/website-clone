@@ -4,3 +4,18 @@
 
 @import "mixins";
 @import "typography";
+@import "containers";
+
+html {
+	@apply bg-black;
+	scroll-behavior: smooth;
+	scroll-padding-top: 100px;
+}
+
+.header-height {
+	@apply h-16 lg:h-[60px];
+}
+
+.header-padding {
+	@apply pt-16 lg:pt-[60px];
+}
