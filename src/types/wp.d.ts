@@ -1,6 +1,7 @@
 export type SectionProps = {
 	components?: any[];
 	id?: string;
+	index?: number;
 	classnames?: string;
 	inner_spacing?: string;
 	has_container?: boolean;
