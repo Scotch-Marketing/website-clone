@@ -1,15 +1,21 @@
 import LinkGroup, { LinkGroupProps } from "~/components/molecules/LinkGroup";
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import maxWidthProps from "~/hooks/maxWidthProps";
+import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
 import React from "react";
 import clsx from "clsx";
 
 export type TextCardProps = {
+	announcement?: {
+		badge?: string;
+		content?: string;
+	};
 	subheading?: string;
 	heading?: string;
 	content?: string;
 	links?: LinkGroupProps["links"];
 	className?: string;
+	icon?: ImageProps;
 	options?: {
 		text_alignment?: "left" | "center" | "right";
 		has_mobile_text_alignment?: boolean;
@@ -20,9 +26,11 @@ export type TextCardProps = {
 		heading_max_width?: number;
 		content_font_size?: string;
 		content_max_width?: number;
+		has_announcement?: boolean;
+		has_icon?: boolean;
 	};
 };
-function TextCard({ subheading = "", heading = "", content = "", links = [], className = "", options = {} }: TextCardProps) {
+function TextCard({ announcement = {}, subheading = "", heading = "", content = "", links = [], className = "", icon, options = {} }: TextCardProps) {
 	const {
 		text_alignment = "left",
 		has_mobile_text_alignment = false,
@@ -33,13 +41,15 @@ function TextCard({ subheading = "", heading = "", content = "", links = [], cla
 		heading_max_width = null,
 		content_font_size = "18",
 		content_max_width = null,
+		has_announcement = false,
+		has_icon = false,
 	} = options;
 
 	const breakpointCrossed = useBreakpointCrossed();
 
 	const spacingStyles = {
 		16: "gap-y-4",
-		20: "mdx:gap-y-5 gap-y-4",
+		20: "gap-y-4 mdx:gap-y-5",
 	} as const;
 
 	const containerClasses = clsx(
@@ -65,7 +75,34 @@ function TextCard({ subheading = "", heading = "", content = "", links = [], cla
 
 	return (
 		<div className={containerClasses}>
-			{subheading && <SubheadingTag className="text-sub" dangerouslySetInnerHTML={{ __html: subheading }} />}
+			{has_announcement && (
+				<div
+					className={clsx(
+						"mb-1.5 inline-flex items-center gap-x-[14px] rounded-full bg-gray-10 p-[3px] pr-[17px]",
+						has_mobile_text_alignment && "self-center",
+						text_alignment === "center" && "mdx:self-center"
+					)}
+				>
+					{announcement?.badge && (
+						<div className="text-13-med rounded-full bg-black px-2 py-[5px] text-white" dangerouslySetInnerHTML={{ __html: announcement?.badge }} />
+					)}
+					{announcement?.content && <div className="text-13 text-gray-60" dangerouslySetInnerHTML={{ __html: announcement?.content }} />}
+				</div>
+			)}
+			{subheading && has_icon && (
+				<div
+					className={clsx(
+						"flex items-center gap-x-[18px] mdx:pb-4",
+						has_mobile_text_alignment && "justify-center",
+						text_alignment === "center" && "mdx:justify-center"
+					)}
+				>
+					{has_icon && <WpImage image={icon} />}
+					<SubheadingTag className="text-sub" dangerouslySetInnerHTML={{ __html: subheading }} />
+				</div>
+			)}
+
+			{subheading && !has_icon && <SubheadingTag className="text-sub" dangerouslySetInnerHTML={{ __html: subheading }} />}
 			{heading && (
 				<HeadingTag
 					className={clsx("max-md:text-balance", `text-${headingFontSizeHandler}`)}

@@ -29,7 +29,12 @@ function ScrollHeader({ children, className, setHasScrolled, hasScrolled, scroll
 
 	return (
 		<header
-			className={clsx("fixed left-0 right-0 top-0 transition-all duration-300", !isVisible && "-translate-y-full", hasScrolled && scrolledClass, className)}
+			className={clsx(
+				"fixed left-0 right-0 top-0 z-50 transition-all duration-300",
+				!isVisible && "-translate-y-full",
+				hasScrolled && scrolledClass,
+				className
+			)}
 		>
 			{children}
 		</header>

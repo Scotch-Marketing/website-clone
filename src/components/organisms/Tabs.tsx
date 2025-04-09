@@ -1,0 +1,101 @@
+import WpImage from "~/components/atoms/media/WpImage";
+import useAutoSlider from "~/hooks/useAutoSlider";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import clsx from "clsx";
+
+function Tabs(props) {
+	const { tabs, image } = props;
+
+	const ref = useRef(null);
+	const [overrideSlide, setOverrideSlide] = useState(0);
+
+	const INTERVAL = 8000;
+
+	const activeSlide = useAutoSlider(ref, tabs?.length, {
+		intervalDuration: INTERVAL,
+		startDelay: 0,
+		overrideActiveSlide: overrideSlide,
+	});
+
+	return (
+		<div ref={ref}>
+			<div className="flex justify-between gap-x-[21px] gap-y-6 max-mdx:flex-col">
+				<div className="relative flex aspect-[803/518] flex-1 items-end overflow-hidden rounded-[10px] bg-white/[0.11]">
+					{tabs.map((tab, i) => (
+						<motion.div
+							initial={{
+								opacity: 0,
+								y: 50,
+								x: -50,
+							}}
+							animate={{
+								opacity: activeSlide === i ? 1 : 0,
+								y: activeSlide === i ? 0 : 50,
+								x: activeSlide === i ? 0 : -50,
+							}}
+							transition={{
+								duration: 1,
+								ease: [0.32, 0.72, 0, 1],
+							}}
+							key={`tab-${i}`}
+							className="absolute bottom-0 left-0"
+						>
+							<WpImage image={tab.image} />
+						</motion.div>
+					))}
+				</div>
+				{image && (
+					<div className="relative aspect-[392/518] w-full shrink-0 overflow-hidden rounded-[10px] max-mdx:order-first mdx:max-w-[300px] xl:max-w-[392px]">
+						<WpImage image={image} fill className="object-cover object-top" />
+					</div>
+				)}
+			</div>
+
+			<nav className="mt-7 flex gap-x-[21px]">
+				{tabs.map(({ label, icon }, i) => (
+					<button
+						key={`tab-nav-${i}`}
+						type="button"
+						className="relative block overflow-hidden pt-4 text-left max-sm:flex-1 sm:min-w-[166px]"
+						onClick={() => setOverrideSlide(i)}
+					>
+						<div className="absolute inset-x-0 top-0 h-0.5 w-full">
+							<div className="h-full w-full bg-white/20" />
+							<AnimatePresence>
+								{activeSlide === i && (
+									<motion.div
+										initial={{ x: "-100%" }}
+										animate={{ x: "0%" }}
+										transition={{ duration: INTERVAL / 1000, ease: [0.32, 0.72, 0, 1] }}
+										className="absolute left-0 top-0 z-10 h-full w-full bg-orange"
+									/>
+								)}
+							</AnimatePresence>
+						</div>
+						<div className="flex items-center">
+							<AnimatePresence mode="popLayout">
+								{activeSlide === i && (
+									<motion.div className="mr-2" layout="position" transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}>
+										<WpImage image={icon} />
+									</motion.div>
+								)}
+							</AnimatePresence>
+							<motion.span
+								layout="position"
+								transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
+								className={clsx(
+									"text-16 font-medium transition-colors duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
+									activeSlide === i ? "text-orange" : "text-white/50"
+								)}
+								dangerouslySetInnerHTML={{ __html: label }}
+							/>
+						</div>
+					</button>
+				))}
+			</nav>
+		</div>
+	);
+}
+
+export default Tabs;

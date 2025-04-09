@@ -1,16 +1,25 @@
+import Asset from "~/components/atoms/media/Asset";
 import TextCard from "~/components/molecules/TextCard";
 import FeatureTabs from "~/components/organisms/FeatureTabs";
+import LogosAndText from "~/components/organisms/LogosAndText";
+import TextCardWithList from "~/components/organisms/TextCardWithList";
+import Tabs from "~/components/organisms/Tabs";
+import List from "~/components/organisms/List";
 
 const componentMap = {
 	// content
 	text_card: (props) => <TextCard {...props.text_card} />,
+	asset: (props) => <Asset {...props} isCentered />,
 	feature_tabs: FeatureTabs,
-
+	logos_and_text: LogosAndText,
+	text_card_with_list: TextCardWithList,
+	tabs: Tabs,
+	list: List,
 	// sliders
 };
 
 function ComponentRenderer({ components = [], pageId = null, sectionColour }) {
-	return components.map((layout, i) => {
+	return components?.map((layout, i) => {
 		const layoutName = layout.acf_fc_layout;
 		const Component = componentMap[layoutName];
 

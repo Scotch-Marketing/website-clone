@@ -10,13 +10,7 @@
 }
 
 .container-padding {
-	padding-left: 16px;
-	padding-right: 16px;
-
-	@media (min-width: $md) {
-		padding-left: 32px;
-		padding-right: 32px;
-	}
+	@apply px-5 lg:px-8;
 }
 
 .container {

@@ -5,35 +5,40 @@ import React from "react";
 type ButtonProps = {
 	link?: WpLinkType;
 	button?: {
-		color: "black" | "white";
-		size: "small" | "medium" | "wide" | "huge";
-		type: "solid" | "outline";
+		background_color: "orange" | "white";
+		size: "small" | "default";
+		icon?: "arrow";
 	};
-	size?: "small" | "medium" | "wide" | "huge";
 	className?: string;
 	children?: React.ReactNode;
 };
 
-function Button({ link, button, size, className = "", children, ...other }: ButtonProps) {
-	const backgroundColor = button?.color || "black";
-	const buttonSize = button?.size || "medium";
-	const buttonType = button?.type || "solid";
+function Button({ link, button, className = "", children, ...other }: ButtonProps) {
+	const backgroundColor = button?.background_color || "orange";
+	const buttonSize = button?.size || "default";
+	const hasIcon = !!button?.icon;
 
 	const classes = clsx(
-		"text-white border border-inherit transition-colors duration-300 select-none appearance-none inline-block rounded text-16px px-7 py-3 leading-[1.3] font-medium",
+		"ring-1 ring-inset transition-colors duration-300 text-btn flex items-center justify-center rounded-full",
 		className,
-		backgroundColor === "black" && "bg-black border-black hover:bg-white hover:text-black",
-		backgroundColor === "white" && "bg-white border-white hover:bg-white hover:text-black",
-		buttonSize === "small" && "inline-block rounded text-13px px-5 py-2 font-medium",
-		buttonSize === "wide" && "block rounded-[100px] text-16px px-7 py-5 leading-[1.3] text-center font-bold",
-		buttonSize === "huge" && "w-full rounded-[100px] text-16px  py-5 px-5 font-bold cursor-pointer text-center",
-		buttonType === "outline" && "bg-transparent border",
-		buttonType === "outline" && backgroundColor === "white" && "border-white hover:bg-white hover:text-black",
-		buttonType === "outline" && backgroundColor === "black" && "border-black text-black hover:bg-black hover:text-white"
+		backgroundColor === "orange" && "bg-orange ring-orange",
+		backgroundColor === "white" && "bg-white ring-white",
+		buttonSize === "small" && "h-[35px] px-[19px]",
+		buttonSize === "default" && "h-[40px] px-[17px]",
+		hasIcon && "gap-x-2.5"
 	);
 
 	return link?.title ? (
-		<div className={classes} {...other} dangerouslySetInnerHTML={{ __html: link?.title }} />
+		<div className={classes} {...other}>
+			<span dangerouslySetInnerHTML={{ __html: link?.title }} />
+			{hasIcon && (
+				<div className="flex size-[0.9775625rem] shrink-0 items-center justify-center rounded-full bg-white/20">
+					<svg className="w-[11px]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 11 11">
+						<path stroke="#fff" strokeWidth=".782" d="M3.473 3.213h4.645v4.645M8.156 3.178 2.84 8.495" />
+					</svg>
+				</div>
+			)}
+		</div>
 	) : (
 		<div className={classes} {...other}>
 			{children}

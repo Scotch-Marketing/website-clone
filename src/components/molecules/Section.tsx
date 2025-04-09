@@ -34,6 +34,8 @@ const getComponentSpacingClasses = (inner_spacing = "default") => {
 			return "space-y-10 md:space-y-[58px]";
 		case "75":
 			return "space-y-12 md:space-y-[75px]";
+		case "101":
+			return "space-y-12 md:space-y-[84px]";
 		default:
 			return "";
 	}

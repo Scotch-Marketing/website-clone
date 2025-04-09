@@ -5,8 +5,17 @@ module.exports = {
 	theme: {
 		extend: {
 			colors: {
-				gray: "#141413",
-				"light-gray": "#868686",
+				gray: {
+					DEFAULT: "#141413",
+					10: "#1A1A1A",
+					30: "#3E3E3E",
+					40: "#666666",
+					60: "#A5A5A5",
+					80: "#CCCCCC",
+					outline: "#292929",
+					light: "#868686",
+				},
+				orange: "#F54900",
 			},
 			fontFamily: {
 				heading: ["var(--font-mori)", ...defaultTheme.fontFamily.sans],

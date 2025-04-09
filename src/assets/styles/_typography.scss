@@ -11,6 +11,9 @@ $responsive_size_modifier_large: 0.5;
 html {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
 	@apply font-body;
 }
 
@@ -38,6 +41,11 @@ h6 {
 	@apply leading-[1.25];
 }
 
+.text-h4 {
+	font-size: clamp(1.5rem, 1.1611rem + 1.506vw, 2.125rem);
+	@apply font-semibold leading-[1.17];
+}
+
 .text-18 {
 	@include clamp("font-size", rem(16px), rem(18px), $md, $lg);
 	@apply font-body leading-[1.45] tracking-[-0.01125rem];
@@ -45,11 +53,37 @@ h6 {
 
 .text-16 {
 	font-size: 1rem;
+	@apply leading-[1.45] tracking-[-0.01rem];
+}
+
+.text-16-med {
+	font-size: 1rem;
+	@apply font-medium leading-[1.1];
+}
+
+.text-sub {
+	font-size: 0.9375rem;
+	@apply font-body font-medium leading-[1.5] tracking-[-0.009375rem];
 }
 
 .text-15-med {
 	font-size: 0.9375rem;
 	@apply font-medium leading-[1.45] tracking-[-0.009375rem];
+}
+
+.text-13 {
+	font-size: 0.8125rem;
+	@apply leading-none;
+}
+
+.text-13-med {
+	font-size: 0.8125rem;
+	@apply font-medium leading-none;
+}
+
+.text-btn {
+	font-size: 0.9375rem;
+	@apply font-heading font-semibold leading-[1.4] tracking-[0.01875rem];
 }
 
 .prose {

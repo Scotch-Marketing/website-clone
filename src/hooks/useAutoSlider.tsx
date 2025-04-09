@@ -1,6 +1,4 @@
 /* eslint-disable consistent-return */
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable no-unused-vars */
 import { useInView } from "motion/react";
 import { RefObject, useEffect, useRef, useState } from "react";
 
@@ -12,39 +10,45 @@ type UseAutoSliderOptions = {
 };
 
 const useAutoSlider = (ref: RefObject<HTMLElement>, itemCount: number, options?: UseAutoSliderOptions) => {
-	const { intervalDuration = 3000, startDelay = 0, overrideActiveSlide = null, startTrigger = true }: UseAutoSliderOptions = options;
+	const { intervalDuration = 3000, startDelay = 0, overrideActiveSlide = null, startTrigger = true }: UseAutoSliderOptions = options || {};
 	const [activeSlide, setActiveSlide] = useState(0);
 	const isInView = useInView(ref, { once: false });
 	const intervalRef = useRef<number | null>(null);
+	const timeoutRef = useRef<number | null>(null);
 
 	const updateSlide = () => {
 		setActiveSlide((prevSlide) => (prevSlide + 1) % itemCount);
 	};
 
+	const startInterval = () => {
+		if (intervalRef.current) clearInterval(intervalRef.current);
+		intervalRef.current = window.setInterval(updateSlide, intervalDuration);
+	};
+
+	const resetTimeout = () => {
+		if (timeoutRef.current) clearTimeout(timeoutRef.current);
+		timeoutRef.current = window.setTimeout(startInterval, startDelay);
+	};
+
 	useEffect(() => {
 		if (isInView && startTrigger && itemCount > 1) {
-			if (intervalRef.current) clearInterval(intervalRef.current);
-
-			const timeout = setTimeout(() => {
-				intervalRef.current = window.setInterval(updateSlide, intervalDuration);
-			}, startDelay);
+			resetTimeout();
 
 			return () => {
-				clearTimeout(timeout);
+				if (timeoutRef.current) clearTimeout(timeoutRef.current);
 				if (intervalRef.current) clearInterval(intervalRef.current);
 			};
 		}
 		if (intervalRef.current) clearInterval(intervalRef.current);
-	}, [isInView, startTrigger, itemCount, intervalDuration, startDelay, activeSlide]);
+		if (timeoutRef.current) clearTimeout(timeoutRef.current);
+	}, [isInView, startTrigger, itemCount]);
 
 	useEffect(() => {
 		if (overrideActiveSlide !== null && overrideActiveSlide !== activeSlide) {
 			setActiveSlide(overrideActiveSlide);
-
-			if (intervalRef.current) clearInterval(intervalRef.current);
-			intervalRef.current = window.setInterval(updateSlide, intervalDuration);
+			resetTimeout();
 		}
-	}, [overrideActiveSlide, intervalDuration]);
+	}, [overrideActiveSlide]);
 
 	return activeSlide;
 };
