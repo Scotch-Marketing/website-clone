@@ -5,6 +5,7 @@ import LogosAndText from "~/components/organisms/LogosAndText";
 import TextCardWithList from "~/components/organisms/TextCardWithList";
 import Tabs from "~/components/organisms/Tabs";
 import List from "~/components/organisms/List";
+import ThenAndNow from "~/components/organisms/ThenAndNow";
 
 const componentMap = {
 	// content
@@ -15,6 +16,7 @@ const componentMap = {
 	text_card_with_list: TextCardWithList,
 	tabs: Tabs,
 	list: List,
+	then_and_now: ThenAndNow,
 	// sliders
 };
 

@@ -5,7 +5,7 @@ function TextCardWithList(props) {
 	const { text_card, list } = props;
 	return (
 		<div className="flex justify-between gap-y-6 max-mdx:flex-col mdx:items-end">
-			<TextCard {...text_card} className="max-w-[410px] mdx:max-w-[320px] lg:max-w-[410px]" />
+			<TextCard {...text_card} className="max-w-[410px] pb-1.5 mdx:max-w-[320px] lg:max-w-[410px]" />
 
 			<ul className="flex flex-wrap gap-x-5 gap-y-10 mdx:gap-x-0 xl:gap-x-[45px]">
 				{list.map(({ item, icon }, i) => (

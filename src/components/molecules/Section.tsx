@@ -7,6 +7,7 @@ const paddingSizes = {
 	top: {
 		0: "",
 		12: "md:pt-3",
+		16: "md:pt-4",
 		64: "pt-12 md:pt-16",
 		72: "pt-12 md:pt-[72px]",
 		80: "pt-12 md:pt-20",
@@ -65,7 +66,7 @@ function Section(props: SectionProps) {
 		index = 0,
 		classnames = "",
 		inner_spacing = "",
-		has_container = true,
+		has_container = false,
 		overflow = false,
 		background,
 		padding_top = "medium",

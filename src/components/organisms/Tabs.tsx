@@ -52,7 +52,7 @@ function Tabs(props) {
 				)}
 			</div>
 
-			<nav className="mt-7 flex gap-x-[21px]">
+			<nav className="mt-7 flex gap-x-4">
 				{tabs.map(({ label, icon }, i) => (
 					<button
 						key={`tab-nav-${i}`}
@@ -60,7 +60,7 @@ function Tabs(props) {
 						className="relative block overflow-hidden pt-4 text-left max-sm:flex-1 sm:min-w-[166px]"
 						onClick={() => setOverrideSlide(i)}
 					>
-						<div className="absolute inset-x-0 top-0 h-0.5 w-full">
+						<div className="absolute inset-x-0 top-0 h-0.5 w-full overflow-hidden rounded-full">
 							<div className="h-full w-full bg-white/20" />
 							<AnimatePresence>
 								{activeSlide === i && (

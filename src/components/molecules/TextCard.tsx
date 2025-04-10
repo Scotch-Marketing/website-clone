@@ -49,7 +49,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 
 	const spacingStyles = {
 		16: "gap-y-4",
-		20: "gap-y-4 mdx:gap-y-5",
+		20: "gap-y-4 mdx:gap-y-[23px]",
 	} as const;
 
 	const containerClasses = clsx(
@@ -71,14 +71,14 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 
 	const hasLinks = links?.length > 0 && links[0]?.link?.link?.url?.length > 0;
 
-	const linkClasses = clsx("mdx:pt-1", has_mobile_text_alignment && "justify-center", text_alignment === "center" && "mdx:justify-center");
+	const linkClasses = clsx("mdx:pt-1_", has_mobile_text_alignment && "justify-center", text_alignment === "center" && "mdx:justify-center");
 
 	return (
 		<div className={containerClasses}>
 			{has_announcement && (
 				<div
 					className={clsx(
-						"mb-1.5 inline-flex items-center gap-x-[14px] rounded-full bg-gray-10 p-[3px] pr-[17px]",
+						"mb-[7px] inline-flex items-center gap-x-[14px] rounded-full bg-gray-10 p-[3px] pr-[17px]",
 						has_mobile_text_alignment && "self-center",
 						text_alignment === "center" && "mdx:self-center"
 					)}

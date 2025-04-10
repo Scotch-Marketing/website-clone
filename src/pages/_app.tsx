@@ -15,7 +15,7 @@ type MyAppProps = {
 };
 
 const mori = localFont({
-	src: [{ path: "../assets/fonts/ppmori-semibold.woff2", weight: "600" }],
+	src: [{ path: "../assets/fonts/PPMoriSemiBold.woff2", weight: "600" }],
 	variable: "--font-mori",
 	display: "swap",
 });

@@ -1,0 +1,87 @@
+/* eslint-disable react-hooks/rules-of-hooks */
+import WpImage from "~/components/atoms/media/WpImage";
+import { useScroll, motion, useTransform, useSpring } from "motion/react";
+import { useMemo, useRef, useState, useEffect } from "react";
+import { useWindowSize } from "hamo";
+import useMeasure from "react-use-measure";
+
+function NewWay({ new_way }) {
+	const ref = useRef<HTMLDivElement>(null);
+	const [top, setTop] = useState(0);
+
+	const { height: windowHeight } = useWindowSize();
+	const [mediaRef, { height }] = useMeasure();
+
+	useEffect(() => {
+		const newTop = windowHeight / 2 - height / 2;
+		setTop(newTop);
+	}, [windowHeight, height]);
+
+	const { scrollYProgress } = useScroll({
+		target: ref,
+		offset: ["start center", "end end"],
+	});
+
+	const springConfig = useMemo(
+		() => ({
+			stiffness: 100,
+			damping: 30,
+			restDelta: 0.001,
+		}),
+		[]
+	);
+
+	const assetX = useTransform(scrollYProgress, [0, 0.4], [-400, 0]);
+	const smoothAssetX = useSpring(assetX, springConfig);
+
+	const contentOpacity = useTransform(scrollYProgress, [0.2, 0.4], [0.6, 1]);
+	const smoothContentOpacity = useSpring(contentOpacity, springConfig);
+
+	return (
+		<div ref={ref} className="relative pb-20 md:pb-36 lg:pb-[164px]">
+			<div className="min-h-screen_ container mdx:flex mdx:items-center mdx:gap-[207px]">
+				<motion.div style={{ opacity: smoothContentOpacity }} className="w-full max-w-[410px] shrink-0 pt-[410px]">
+					<h3 className="mb-4 flex items-center gap-x-2.5 text-orange">
+						<span className="size-[9px] rounded-full bg-orange" />
+						<span className="text-15-med !leading-normal" dangerouslySetInnerHTML={{ __html: new_way?.heading }} />
+					</h3>
+
+					<div className="text-h4 content font-heading font-semibold text-white" dangerouslySetInnerHTML={{ __html: new_way?.content }} />
+					<div className="mt-[84px] space-y-[47px]">
+						{new_way?.list?.map((item, i) => {
+							const itemProgress = useTransform(scrollYProgress, [0.4 + i * 0.1, 0.6 + i * 0.1], [0, 1]);
+							const itemY = useTransform(scrollYProgress, [0.4 + i * 0.1, 0.6 + i * 0.1], [40, 0]);
+
+							const smoothItemOpacity = useSpring(itemProgress, springConfig);
+							const smoothItemY = useSpring(itemY, springConfig);
+
+							return (
+								<motion.div
+									key={`new-way-list-${i}`}
+									style={{
+										opacity: smoothItemOpacity,
+										y: smoothItemY,
+									}}
+								>
+									<div className="mb-[9px] flex items-center gap-x-[14px]">
+										{item?.icon && <WpImage image={item?.icon} />}
+										<h4 className="font-inter text-18-med">{item?.heading}</h4>
+									</div>
+									<div className="text-16 !leading-[1.5] !tracking-normal text-gray-80" dangerouslySetInnerHTML={{ __html: item?.content }} />
+								</motion.div>
+							);
+						})}
+					</div>
+				</motion.div>
+
+				<div ref={mediaRef} className="mdx:sticky mdx:max-w-none mdx:flex-none" style={{ top }}>
+					<motion.div style={{ x: smoothAssetX }} className="w-full max-w-[900px] mdx:flex-none">
+						<WpImage image={new_way?.image} />
+					</motion.div>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+export default NewWay;

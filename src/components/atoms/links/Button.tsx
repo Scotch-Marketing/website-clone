@@ -21,8 +21,8 @@ function Button({ link, button, className = "", children, ...other }: ButtonProp
 	const classes = clsx(
 		"ring-1 ring-inset transition-colors duration-300 text-btn flex items-center justify-center rounded-full",
 		className,
-		backgroundColor === "orange" && "bg-orange ring-orange",
-		backgroundColor === "white" && "bg-white ring-white",
+		backgroundColor === "orange" && "bg-orange ring-orange text-white",
+		backgroundColor === "white" && "bg-white ring-white text-black",
 		buttonSize === "small" && "h-[35px] px-[19px]",
 		buttonSize === "default" && "h-[40px] px-[17px]",
 		hasIcon && "gap-x-2.5"

@@ -48,12 +48,17 @@ h6 {
 
 .text-18 {
 	@include clamp("font-size", rem(16px), rem(18px), $md, $lg);
-	@apply font-body leading-[1.45] tracking-[-0.01125rem];
+	@apply font-body leading-[1.45] tracking-[-0.01125em];
+}
+
+.text-18-med {
+	@include clamp("font-size", rem(16px), rem(18px), $md, $lg);
+	@apply font-body font-medium leading-[1.5];
 }
 
 .text-16 {
 	font-size: 1rem;
-	@apply leading-[1.45] tracking-[-0.01rem];
+	@apply leading-[1.45] tracking-[-0.01em];
 }
 
 .text-16-med {
@@ -63,12 +68,12 @@ h6 {
 
 .text-sub {
 	font-size: 0.9375rem;
-	@apply font-body font-medium leading-[1.5] tracking-[-0.009375rem];
+	@apply font-body font-medium leading-[1.5] tracking-[-0.009375em];
 }
 
 .text-15-med {
 	font-size: 0.9375rem;
-	@apply font-medium leading-[1.45] tracking-[-0.009375rem];
+	@apply font-medium leading-[1.45] tracking-[-0.009375em];
 }
 
 .text-13 {
@@ -83,10 +88,17 @@ h6 {
 
 .text-btn {
 	font-size: 0.9375rem;
-	@apply font-heading font-semibold leading-[1.4] tracking-[0.01875rem];
+	@apply font-heading font-semibold leading-[1.4] tracking-[0.01875em];
 }
 
 .prose {
 	max-width: 100%;
 	color: inherit;
+}
+
+.content {
+	@apply mdx:space-y-[42px] space-y-4;
+	strong {
+		@apply font-semibold text-white;
+	}
 }
