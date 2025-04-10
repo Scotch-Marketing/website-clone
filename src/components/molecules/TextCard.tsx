@@ -55,7 +55,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 	const containerClasses = clsx(
 		"flex w-full flex-col",
 		y_spacings && y_spacings in spacingStyles ? spacingStyles[y_spacings as keyof typeof spacingStyles] : "",
-		has_mobile_text_alignment ? "text-center justify-center" : "text-left justify-start",
+		!has_mobile_text_alignment ? "text-center justify-center" : "text-left justify-start",
 		text_alignment === "center" && "mdx:mx-auto mdx:text-center mdx:justify-center",
 		text_alignment === "left" && "mdx:mx-0 mdx:text-left mdx:justify-start",
 		className
@@ -71,7 +71,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 
 	const hasLinks = links?.length > 0 && links[0]?.link?.link?.url?.length > 0;
 
-	const linkClasses = clsx("mdx:pt-1_", has_mobile_text_alignment && "justify-center", text_alignment === "center" && "mdx:justify-center");
+	const linkClasses = clsx("mdx:pt-1_", !has_mobile_text_alignment && "justify-center", text_alignment === "center" && "mdx:justify-center");
 
 	return (
 		<div className={containerClasses}>
@@ -79,7 +79,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 				<div
 					className={clsx(
 						"mb-[7px] inline-flex items-center gap-x-[14px] rounded-full bg-gray-10 p-[3px] pr-[17px]",
-						has_mobile_text_alignment && "self-center",
+						!has_mobile_text_alignment && "self-center",
 						text_alignment === "center" && "mdx:self-center"
 					)}
 				>
@@ -93,7 +93,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 				<div
 					className={clsx(
 						"flex items-center gap-x-[18px] mdx:pb-4",
-						has_mobile_text_alignment && "justify-center",
+						!has_mobile_text_alignment && "justify-center",
 						text_alignment === "center" && "mdx:justify-center"
 					)}
 				>
@@ -113,7 +113,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 
 			{content && (
 				<div
-					className={clsx("prose max-md:text-balance", `text-${content_font_size}`, has_mobile_text_alignment && "mx-auto")}
+					className={clsx("prose max-md:text-balance", `text-${content_font_size}`, !has_mobile_text_alignment && "mx-auto")}
 					dangerouslySetInnerHTML={{ __html: content }}
 					{...contentMaxWidthStyle}
 				/>

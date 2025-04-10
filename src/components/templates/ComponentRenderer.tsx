@@ -20,7 +20,7 @@ const componentMap = {
 	// sliders
 };
 
-function ComponentRenderer({ components = [], pageId = null, sectionColour }) {
+function ComponentRenderer({ components = [], pageId = null }) {
 	return components?.map((layout, i) => {
 		const layoutName = layout.acf_fc_layout;
 		const Component = componentMap[layoutName];
@@ -31,7 +31,7 @@ function ComponentRenderer({ components = [], pageId = null, sectionColour }) {
 			return null;
 		}
 
-		return <Component key={`${pageId}-${layoutName}-${i}`} {...layout} index={i} sectionColour={sectionColour} />;
+		return <Component key={`${pageId}-${layoutName}-${i}`} {...layout} index={i} />;
 	});
 }
 

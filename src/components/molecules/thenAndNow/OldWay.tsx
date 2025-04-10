@@ -54,7 +54,7 @@ function OldWay({ old_way }) {
 	);
 
 	return (
-		<div ref={ref} className="relative h-[200vh]">
+		<div ref={ref} className="relative h-[150vh]">
 			{Array.from({ length: 5 }).map((_, i) => {
 				const assetKey = `asset${i}` as keyof typeof transformValues;
 				const values = transformValues[assetKey];
@@ -90,7 +90,7 @@ function OldWay({ old_way }) {
 
 			<div className="container sticky top-0 flex min-h-screen items-center">
 				<div className="grid grid-cols-12 gap-x-6">
-					<div className="col-span-7 col-start-3">
+					<div className="col-span-12 mdx:col-span-7 mdx:col-start-3">
 						<h3 className="mb-6 flex items-center gap-x-2.5 text-orange">
 							<span className="size-[9px] rounded-full bg-orange" />
 							<span className="text-15-med !leading-normal" dangerouslySetInnerHTML={{ __html: old_way?.heading }} />

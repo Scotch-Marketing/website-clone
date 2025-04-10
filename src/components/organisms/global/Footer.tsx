@@ -1,35 +1,45 @@
 import Logo from "~/components/atoms/global/Logo";
+import WpImage from "~/components/atoms/media/WpImage";
 import Link from "next/link";
+import Image from "next/image";
+import { useMemo } from "react";
 import type { WpOptions } from "~/types/wp";
 
-export default function Footer({ options: { footer_nav } }: { options: WpOptions }) {
+export default function Footer({ options: { social_links, legal } }: { options: WpOptions }) {
+	const currentYear = useMemo(() => new Date().getFullYear(), []);
+
 	return (
-		<footer className="border-t border-t-gray-300 py-14">
-			<div className="container">
-				<div className="grid gap-8 sm:grid-cols-4">
-					{/* Logo */}
-					<div>
-						<div className="w-24 cursor-pointer lg:w-28">
-							<Link href="/" aria-label="Back to Home">
-								<Logo />
-							</Link>
-						</div>
+		<footer className="isolate overflow-hidden bg-black pb-14 pt-[70px] mdx:mt-[76px] mdx:pb-[104px]">
+			<div className="container relative">
+				<div className="">
+					<div className="">
+						<Link href="/" aria-label="Back to Home">
+							<Logo className="h-[1.73625rem] w-auto" />
+						</Link>
 					</div>
 
-					{/* Footer nav */}
-					<div>
-						<nav className="space-y-2">
-							{/* Add header nav items here */}
-							{footer_nav?.items?.map((item, index) => (
-								<div key={index}>
-									<Link href={item?.link?.url} target={item?.link?.target}>
-										<span dangerouslySetInnerHTML={{ __html: item?.link?.title }} />
-									</Link>
-								</div>
-							))}
-						</nav>
+					<div className="mt-[120px] flex max-w-[833px] items-center justify-between gap-x-10 border-t border-white/[0.16] pt-[22px]">
+						<div className="text-13 text-white/30">
+							&copy; Scotch {currentYear}. <span dangerouslySetInnerHTML={{ __html: legal?.content }} />
+						</div>
+						<div className="flex divide-x divide-white/20 rounded-[3px] ring-1 ring-gray-outline">
+							<div className="text-13 px-[9px] py-[0.34375rem] text-white/50">Connect with us</div>
+							{social_links &&
+								social_links?.map((link) => (
+									<a href={link.url} aria-label={link.title} target="_blank" rel="noopener noreferrer" className="flex size-6 items-center justify-center">
+										<WpImage image={link.icon} />
+									</a>
+								))}
+						</div>
 					</div>
 				</div>
+				<Image
+					src="/images/footer.png"
+					alt="Footer Background"
+					width={949}
+					height={963}
+					className="absolute bottom-[-40px] right-[-76px] -z-10 max-w-[500px] mdx:bottom-[-101px] mdx:max-w-[680px]"
+				/>
 			</div>
 		</footer>
 	);

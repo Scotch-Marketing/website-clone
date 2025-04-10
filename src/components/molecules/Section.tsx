@@ -3,6 +3,12 @@ import ComponentRenderer from "~/components/templates/ComponentRenderer";
 import React from "react";
 import clsx from "clsx";
 
+import Dynamic from "next/dynamic";
+
+const HomeMastheadDecorations = Dynamic(() => import("~/components/atoms/decorations/HomeMastheadDecorations"), {
+	ssr: false,
+});
+
 const paddingSizes = {
 	top: {
 		0: "",
@@ -74,7 +80,7 @@ function Section(props: SectionProps) {
 	} = props;
 
 	// Set section outer classes
-	const outerClasses = clsx(classnames, [
+	const outerClasses = clsx("relative isolate", classnames, [
 		overflow ? "overflow-hidden" : "overflow-clip",
 		getSectionColors(background?.background_color),
 		getSectionPaddingClasses({ paddingTop: padding_top, paddingBottom: padding_bottom }),
@@ -86,6 +92,7 @@ function Section(props: SectionProps) {
 	return (
 		<section id={id} className={outerClasses}>
 			{index === 0 && <div className="header-padding" />}
+			{background?.decorations === "home" && <HomeMastheadDecorations />}
 			<div className={innerClasses}>
 				<ComponentRenderer components={components} />
 			</div>

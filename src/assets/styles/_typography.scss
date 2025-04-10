@@ -71,6 +71,10 @@ h6 {
 	@apply font-body font-medium leading-[1.5] tracking-[-0.009375em];
 }
 
+.text-15 {
+	font-size: 0.9375rem;
+	@apply leading-[1.5] tracking-[-0.009375em];
+}
 .text-15-med {
 	font-size: 0.9375rem;
 	@apply font-medium leading-[1.45] tracking-[-0.009375em];

@@ -40,14 +40,14 @@ function NewWay({ new_way }) {
 	return (
 		<div ref={ref} className="relative pb-20 md:pb-36 lg:pb-[164px]">
 			<div className="min-h-screen_ container mdx:flex mdx:items-center mdx:gap-[207px]">
-				<motion.div style={{ opacity: smoothContentOpacity }} className="w-full max-w-[410px] shrink-0 pt-[410px]">
+				<motion.div style={{ opacity: smoothContentOpacity }} className="w-full max-w-[410px] shrink-0 mdx:pt-[410px]">
 					<h3 className="mb-4 flex items-center gap-x-2.5 text-orange">
 						<span className="size-[9px] rounded-full bg-orange" />
 						<span className="text-15-med !leading-normal" dangerouslySetInnerHTML={{ __html: new_way?.heading }} />
 					</h3>
 
 					<div className="text-h4 content font-heading font-semibold text-white" dangerouslySetInnerHTML={{ __html: new_way?.content }} />
-					<div className="mt-[84px] space-y-[47px]">
+					<div className="mt-10 space-y-[47px] mdx:mt-[84px]">
 						{new_way?.list?.map((item, i) => {
 							const itemProgress = useTransform(scrollYProgress, [0.4 + i * 0.1, 0.6 + i * 0.1], [0, 1]);
 							const itemY = useTransform(scrollYProgress, [0.4 + i * 0.1, 0.6 + i * 0.1], [40, 0]);
@@ -74,7 +74,7 @@ function NewWay({ new_way }) {
 					</div>
 				</motion.div>
 
-				<div ref={mediaRef} className="mdx:sticky mdx:max-w-none mdx:flex-none" style={{ top }}>
+				<div ref={mediaRef} className="max-mdx:mt-10 mdx:sticky mdx:max-w-none mdx:flex-none" style={{ top }}>
 					<motion.div style={{ x: smoothAssetX }} className="w-full max-w-[900px] mdx:flex-none">
 						<WpImage image={new_way?.image} />
 					</motion.div>

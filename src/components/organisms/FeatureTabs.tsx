@@ -26,7 +26,7 @@ function FeatureImage({ items, activeItem }) {
 					duration: 0.6,
 					ease: [0.32, 0.72, 0, 1],
 				}}
-				className="aspect-[850/547] w-full rounded-2xl p-4 ring-2 ring-inset ring-gray-light"
+				className="aspect-[850/547] w-full rounded-2xl bg-black p-4 ring-2 ring-inset ring-gray-light"
 			>
 				<AnimatePresence mode="popLayout">
 					<motion.div

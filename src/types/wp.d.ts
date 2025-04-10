@@ -1,3 +1,6 @@
+import type { ImageProps } from "~/components/atoms/media/WpImage";
+import type { LinkGroupProps } from "~/components/molecules/LinkGroup";
+
 export type SectionProps = {
 	components?: any[];
 	id?: string;
@@ -8,16 +11,10 @@ export type SectionProps = {
 	overflow?: boolean;
 	background?: {
 		background_color?: string;
+		decorations?: "home";
 	};
 	padding_top?: string;
 	padding_bottom?: string;
-	is_rounded?: boolean;
-	rounded_options?: {
-		has_inner_container?: boolean;
-		inner_background_color?: string;
-		inner_padding_top?: string;
-		inner_padding_bottom?: string;
-	};
 };
 
 export type WpLinkType = {
@@ -70,9 +67,25 @@ export type WpFooterNav = {
 	}[];
 };
 
+export type WpCallToAction = {
+	heading: string;
+	links: LinkGroupProps["links"];
+	foot_note: string;
+	image: ImageProps;
+};
+
 export type WpOptions = {
 	header_nav?: WpHeaderNav;
 	footer_nav?: WpFooterNav;
+	call_to_action?: WpCallToAction;
+	legal?: {
+		content: string;
+	};
+	social_links?: {
+		icon: ImageProps;
+		title: string;
+		url: string;
+	}[];
 };
 
 export type FlexibleContent = {

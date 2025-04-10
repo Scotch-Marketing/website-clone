@@ -2,6 +2,7 @@ import "~/assets/styles/globals.scss";
 
 import Header from "~/components/organisms/global/Header";
 import Footer from "~/components/organisms/global/Footer";
+import CallToAction from "~/components/organisms/global/CallToAction";
 import React from "react";
 import { GoogleTagManager } from "@next/third-parties/google";
 import localFont from "next/font/local";
@@ -40,6 +41,7 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 
 			<Component {...pageProps} />
 
+			<CallToAction options={pageProps.options} />
 			<Footer options={pageProps.options} />
 
 			{process.env.NEXT_PUBLIC_GTM_ID ? <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} /> : null}
