@@ -32,9 +32,9 @@ function OldWay({ old_way }) {
 			scale: [1, 0.9],
 		},
 		asset3: {
-			x: [0, 98],
+			x: [0, 200],
 			y: [0, 40],
-			rotate: [0, 10],
+			rotate: [0, 20],
 			scale: [1, 0.75],
 		},
 	};

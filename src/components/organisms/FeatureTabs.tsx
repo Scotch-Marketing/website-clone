@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from "motion/react";
 import { useRef, useState } from "react";
 
@@ -7,6 +8,7 @@ function FeatureTabs(props) {
 	if (!features) return null;
 	return (
 		<div>
+			<MobileNav items={features} activeItem={activeItem} setActiveItem={setActiveItem} />
 			<FeatureImage items={features} activeItem={activeItem} />
 			<Dock items={features} activeItem={activeItem} setActiveItem={setActiveItem} />
 		</div>
@@ -26,7 +28,7 @@ function FeatureImage({ items, activeItem }) {
 					duration: 0.6,
 					ease: [0.32, 0.72, 0, 1],
 				}}
-				className="aspect-[850/547] w-full rounded-2xl bg-black p-4 ring-2 ring-inset ring-gray-light"
+				className="aspect-[850/547] w-full rounded-2xl bg-black p-2.5 ring-2 ring-inset ring-gray-light sm:p-4"
 			>
 				<AnimatePresence mode="popLayout">
 					<motion.div
@@ -46,11 +48,35 @@ function FeatureImage({ items, activeItem }) {
 	);
 }
 
+function MobileNav({ items, activeItem, setActiveItem }) {
+	return (
+		<div className="mb-8 flex items-center justify-center gap-x-1 gap-y-2 pt-4 max-2xs:flex-col sm:hidden sm:gap-x-2">
+			{items.map((item, index) => (
+				<button
+					key={`mobile-nav-item-${item.label}`}
+					type="button"
+					onClick={() => setActiveItem(index)}
+					className={clsx(
+						"text-15-med rounded-md px-1.5 py-[0.34375rem] ring-1 ring-inset ring-white/[0.16] max-sm:text-[0.8125rem] sm:px-[13px]",
+						activeItem === index ? "bg-gray-10" : "bg-black/[0.84]"
+					)}
+				>
+					{item?.label}
+				</button>
+			))}
+		</div>
+	);
+}
+
 function Dock({ items, activeItem, setActiveItem }) {
 	const mouseX = useMotionValue(Infinity);
 
 	return (
-		<motion.div onMouseMove={(e) => mouseX.set(e.pageX)} onMouseLeave={() => mouseX.set(Infinity)} className="-mt-6 flex h-16 items-end justify-center gap-x-3">
+		<motion.div
+			onMouseMove={(e) => mouseX.set(e.pageX)}
+			onMouseLeave={() => mouseX.set(Infinity)}
+			className="-mt-6 flex h-16 items-end justify-center gap-x-3 max-sm:hidden"
+		>
 			{items.map((item, index) => (
 				<DockItem mouseX={mouseX} key={`dock-item-${item.label}`} {...item} setActiveItem={setActiveItem} isActive={activeItem === index} index={index} />
 			))}
