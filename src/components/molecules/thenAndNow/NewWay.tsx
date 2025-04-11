@@ -14,14 +14,16 @@ function NewWay({ new_way }) {
 	const [mediaRef, { height, width: imageWidth, x: imageX }] = useMeasure();
 
 	useEffect(() => {
-		const newTop = windowHeight / 2 - height / 2;
-		setTop(newTop);
+		if (windowHeight && height) {
+			const newTop = windowHeight / 2 - height / 2;
+			setTop(newTop);
+		}
 
-		// Calculate how far off-center the image is
-		const targetCenterX = (windowWidth - imageWidth) / 2;
-		// Start position needs to be negative of the difference to move it into place
-		const startOffsetX = imageX - targetCenterX;
-		setInitialX(startOffsetX);
+		if (windowWidth && imageWidth && typeof imageX === "number") {
+			const targetCenterX = (windowWidth - imageWidth) / 2;
+			const startOffsetX = imageX - targetCenterX;
+			setInitialX(startOffsetX);
+		}
 	}, [windowHeight, height, windowWidth, imageWidth, imageX]);
 
 	const { scrollYProgress } = useScroll({

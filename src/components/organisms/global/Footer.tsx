@@ -29,6 +29,7 @@ export default function Footer({ options: { social_links, legal } }: { options: 
 							{social_links &&
 								social_links?.map((link) => (
 									<a
+										key={`social-link-${link.url}`}
 										href={link.url}
 										aria-label={link.title}
 										target="_blank"

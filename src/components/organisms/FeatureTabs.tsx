@@ -52,7 +52,7 @@ function Dock({ items, activeItem, setActiveItem }) {
 	return (
 		<motion.div onMouseMove={(e) => mouseX.set(e.pageX)} onMouseLeave={() => mouseX.set(Infinity)} className="-mt-6 flex h-16 items-end justify-center gap-x-3">
 			{items.map((item, index) => (
-				<DockItem mouseX={mouseX} key={item.title} {...item} setActiveItem={setActiveItem} isActive={activeItem === index} index={index} />
+				<DockItem mouseX={mouseX} key={`dock-item-${item.label}`} {...item} setActiveItem={setActiveItem} isActive={activeItem === index} index={index} />
 			))}
 		</motion.div>
 	);

@@ -40,15 +40,15 @@ function HomeMastheadDecorations() {
 		<div ref={ref} className="pointer-events-none absolute inset-0 -z-10 overflow-hidden max-mdx:hidden">
 			<motion.div
 				style={{ x: smoothLeftX, y: smoothLeftY, rotate: smoothLeftRotate }}
-				className="absolute left-[10px] top-[332px] w-full max-w-[400px] xl:max-w-[564px]"
+				className="absolute left-[10px] top-[332px] aspect-[564/846] w-full max-w-[400px] xl:max-w-[564px]"
 			>
-				<Image src="/images/home-left.png" alt="Home Masthead Decorations" width={564} height={846} />
+				<Image src="/images/home-left.png" alt="Home Masthead Decorations" fill sizes="(max-width: 1279px) 400px, 564px" />
 			</motion.div>
 			<motion.div
 				style={{ x: smoothRightX, y: smoothRightY, rotate: smoothRightRotate }}
-				className="absolute right-[-6px] top-[220px] w-full max-w-[564px] xl:max-w-[778px]"
+				className="absolute right-[-6px] top-[220px] aspect-[778/778] w-full max-w-[564px] xl:max-w-[778px]"
 			>
-				<Image src="/images/home-right.png" alt="Home Masthead Decorations" width={778} height={778} />
+				<Image src="/images/home-right.png" alt="Home Masthead Decorations" fill sizes="(max-width: 1279px) 564px, 778px" />
 			</motion.div>
 		</div>
 	);

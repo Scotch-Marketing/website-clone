@@ -100,7 +100,7 @@ function Tabs(props) {
 			</nav>
 
 			<div className="flex items-center sm:hidden">
-				<AnimatePresence mode="wait">
+				<AnimatePresence mode="popLayout">
 					<motion.div
 						key={`mobile-icon-${activeSlide}`}
 						initial={{ opacity: 0, x: -20 }}
@@ -117,7 +117,7 @@ function Tabs(props) {
 						initial={{ opacity: 0, x: -20 }}
 						animate={{ opacity: 1, x: 0 }}
 						exit={{ opacity: 0, x: 20 }}
-						transition={{ duration: 0.6, delay: 0.2, ease: EASE_OUT_SOFT }}
+						transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT_SOFT }}
 						className="text-16 font-medium text-orange"
 						dangerouslySetInnerHTML={{ __html: tabs[activeSlide].label }}
 					/>
