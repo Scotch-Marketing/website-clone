@@ -22,11 +22,19 @@ export default function Footer({ options: { social_links, legal } }: { options: 
 						<div className="text-13 text-white/30">
 							&copy; Scotch {currentYear}. <span dangerouslySetInnerHTML={{ __html: legal?.content }} />
 						</div>
-						<div className="flex divide-x divide-white/20 rounded-[3px] ring-1 ring-gray-outline">
-							<div className="text-13 px-[9px] py-[0.34375rem] text-white/50">Connect with us</div>
+						<div className="hover-blur-group flex divide-x divide-white/20 rounded-[3px] ring-1 ring-gray-outline">
+							<div className="text-13 px-[9px] py-[0.34375rem] text-white/50 transition-opacity duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]">
+								Connect with us
+							</div>
 							{social_links &&
 								social_links?.map((link) => (
-									<a href={link.url} aria-label={link.title} target="_blank" rel="noopener noreferrer" className="flex size-6 items-center justify-center">
+									<a
+										href={link.url}
+										aria-label={link.title}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="flex size-6 items-center justify-center transition-opacity duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+									>
 										<WpImage image={link.icon} />
 									</a>
 								))}

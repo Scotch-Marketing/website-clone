@@ -18,6 +18,10 @@ function Tabs(props) {
 		overrideActiveSlide: overrideSlide,
 	});
 
+	const EASE_OUT_SPRING = [0.34, 1.56, 0.64, 1];
+	const EASE_OUT_SOFT = [0.22, 1, 0.36, 1];
+	const EASE_LINEAR = "linear";
+
 	return (
 		<div ref={ref}>
 			<div className="flex justify-between gap-x-[21px] gap-y-6 max-mdx:flex-col">
@@ -36,7 +40,7 @@ function Tabs(props) {
 							}}
 							transition={{
 								duration: 1,
-								ease: [0.32, 0.72, 0, 1],
+								ease: EASE_OUT_SPRING,
 							}}
 							key={`tab-${i}`}
 							className="absolute bottom-0 left-0"
@@ -67,7 +71,7 @@ function Tabs(props) {
 									<motion.div
 										initial={{ x: "-100%" }}
 										animate={{ x: "0%" }}
-										transition={{ duration: INTERVAL / 1000, ease: [0.32, 0.72, 0, 1] }}
+										transition={{ duration: INTERVAL / 1000, ease: EASE_LINEAR }}
 										className="absolute left-0 top-0 z-10 h-full w-full bg-orange"
 									/>
 								)}
@@ -76,14 +80,14 @@ function Tabs(props) {
 						<div className="flex items-center">
 							<AnimatePresence mode="popLayout">
 								{activeSlide === i && (
-									<motion.div className="mr-2" layout="position" transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}>
+									<motion.div className="mr-2" layout="position" transition={{ duration: 0.3, ease: EASE_OUT_SOFT }}>
 										<WpImage image={icon} />
 									</motion.div>
 								)}
 							</AnimatePresence>
 							<motion.span
 								layout="position"
-								transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
+								transition={{ duration: 0.4, ease: EASE_OUT_SOFT }}
 								className={clsx(
 									"text-16 font-medium transition-colors duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
 									activeSlide === i ? "text-orange" : "text-white/50"

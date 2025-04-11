@@ -19,3 +19,8 @@ html {
 .header-padding {
 	@apply pt-16 lg:pt-[60px];
 }
+
+.hover-blur-group:hover > *:not(:hover) {
+	// filter: blur(1px);
+	opacity: 0.6;
+}
