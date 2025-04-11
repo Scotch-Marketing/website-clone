@@ -71,7 +71,13 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 
 	const hasLinks = links?.length > 0 && links[0]?.link?.link?.url?.length > 0;
 
-	const linkClasses = clsx("mdx:pt-1_", !has_mobile_text_alignment && "justify-center", text_alignment === "center" && "mdx:justify-center");
+	const linkGroupClasses = clsx("mdx:pt-1_", !has_mobile_text_alignment && "justify-center", text_alignment === "center" && "mdx:justify-center");
+
+	const linkClasses = clsx(
+		!has_mobile_text_alignment && "self-center",
+		text_alignment === "center" && "mdx:self-center",
+		text_alignment === "left" && "mdx:self-start"
+	);
 
 	return (
 		<div className={containerClasses}>
@@ -121,7 +127,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 				/>
 			)}
 
-			{hasLinks && <LinkGroup links={links} className={linkClasses} />}
+			{hasLinks && <LinkGroup links={links} className={linkGroupClasses} linkClasses={linkClasses} />}
 		</div>
 	);
 }

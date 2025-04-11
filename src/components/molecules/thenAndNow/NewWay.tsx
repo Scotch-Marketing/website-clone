@@ -8,14 +8,21 @@ import useMeasure from "react-use-measure";
 function NewWay({ new_way }) {
 	const ref = useRef<HTMLDivElement>(null);
 	const [top, setTop] = useState(0);
+	const [initialX, setInitialX] = useState(-400);
 
-	const { height: windowHeight } = useWindowSize();
-	const [mediaRef, { height }] = useMeasure();
+	const { height: windowHeight, width: windowWidth } = useWindowSize();
+	const [mediaRef, { height, width: imageWidth, x: imageX }] = useMeasure();
 
 	useEffect(() => {
 		const newTop = windowHeight / 2 - height / 2;
 		setTop(newTop);
-	}, [windowHeight, height]);
+
+		// Calculate how far off-center the image is
+		const targetCenterX = (windowWidth - imageWidth) / 2;
+		// Start position needs to be negative of the difference to move it into place
+		const startOffsetX = imageX - targetCenterX;
+		setInitialX(startOffsetX);
+	}, [windowHeight, height, windowWidth, imageWidth, imageX]);
 
 	const { scrollYProgress } = useScroll({
 		target: ref,
@@ -31,10 +38,10 @@ function NewWay({ new_way }) {
 		[]
 	);
 
-	const assetX = useTransform(scrollYProgress, [0, 0.4], [-400, 0]);
+	const assetX = useTransform(scrollYProgress, [0, 0.5], [-initialX, 0]);
 	const smoothAssetX = useSpring(assetX, springConfig);
 
-	const contentOpacity = useTransform(scrollYProgress, [0.2, 0.4], [0.6, 1]);
+	const contentOpacity = useTransform(scrollYProgress, [0.2, 0.5], [0, 1]);
 	const smoothContentOpacity = useSpring(contentOpacity, springConfig);
 
 	return (

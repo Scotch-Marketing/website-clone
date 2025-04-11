@@ -5,7 +5,7 @@ import { memo, useRef } from "react";
 
 const LogosAndText = memo(({ heading, logos }: { heading: string; logos: { first_logo: any; second_logo: any }[] }) => (
 	<div className="mx-auto flex max-w-[1210px] items-center justify-between gap-x-4 gap-y-6 max-md:flex-col mdx:pb-[34px] mdx:pt-[34px]">
-		<h2 className="text-16-med text-gray-40" dangerouslySetInnerHTML={{ __html: heading }} />
+		<h2 className="text-16-med text-gray-40 max-md:text-balance max-md:text-center max-md:leading-normal" dangerouslySetInnerHTML={{ __html: heading }} />
 		<div className="flex max-w-[476px] flex-1 gap-x-4">{logos?.map((logo, index) => <LogoWrapper key={`logo-${index}`} {...logo} index={index} />)}</div>
 	</div>
 ));

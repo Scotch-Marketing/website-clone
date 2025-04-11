@@ -77,10 +77,10 @@ function Tabs(props) {
 								)}
 							</AnimatePresence>
 						</div>
-						<div className="flex items-center">
+						<div className="flex items-center max-sm:hidden">
 							<AnimatePresence mode="popLayout">
 								{activeSlide === i && (
-									<motion.div className="mr-2" layout="position" transition={{ duration: 0.3, ease: EASE_OUT_SOFT }}>
+									<motion.div className="mr-2 shrink-0" layout="position" transition={{ duration: 0.3, ease: EASE_OUT_SOFT }}>
 										<WpImage image={icon} />
 									</motion.div>
 								)}
@@ -98,6 +98,31 @@ function Tabs(props) {
 					</button>
 				))}
 			</nav>
+
+			<div className="flex items-center sm:hidden">
+				<AnimatePresence mode="wait">
+					<motion.div
+						key={`mobile-icon-${activeSlide}`}
+						initial={{ opacity: 0, x: -20 }}
+						animate={{ opacity: 1, x: 0 }}
+						exit={{ opacity: 0, x: 20 }}
+						className="mr-2 shrink-0"
+						transition={{ duration: 0.6, ease: EASE_OUT_SOFT }}
+					>
+						<WpImage image={tabs[activeSlide].icon} />
+					</motion.div>
+
+					<motion.span
+						key={`mobile-label-${activeSlide}`}
+						initial={{ opacity: 0, x: -20 }}
+						animate={{ opacity: 1, x: 0 }}
+						exit={{ opacity: 0, x: 20 }}
+						transition={{ duration: 0.6, delay: 0.2, ease: EASE_OUT_SOFT }}
+						className="text-16 font-medium text-orange"
+						dangerouslySetInnerHTML={{ __html: tabs[activeSlide].label }}
+					/>
+				</AnimatePresence>
+			</div>
 		</div>
 	);
 }

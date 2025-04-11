@@ -1,3 +1,4 @@
+$xxxs: rem(320px);
 $xxs: rem(400px);
 $xs: rem(480px);
 $sm: rem(640px);
@@ -27,7 +28,7 @@ h6 {
 }
 
 .text-h1 {
-	font-size: clamp(1.875rem, 1.0617rem + 3.6145vw, 3.375rem);
+	@include clamp("font-size", rem(34px), rem(54px), $xxxs, $lg);
 	@apply leading-[1.1];
 }
 
@@ -101,7 +102,7 @@ h6 {
 }
 
 .content {
-	@apply mdx:space-y-[42px] space-y-4;
+	@apply space-y-4 mdx:space-y-[42px];
 	strong {
 		@apply font-semibold text-white;
 	}

@@ -14,7 +14,10 @@ function CallToAction({ options: { call_to_action } }: { options: WpOptions }) {
 						<div className="mb-6 text-white mdx:mb-10">
 							<WaterMark />
 						</div>
-						<h4 className="text-h2 mb-6 max-w-[405px] text-white lg:mb-[52px]" dangerouslySetInnerHTML={{ __html: call_to_action?.heading }} />
+						<h4
+							className="text-h2 mb-6 max-w-[405px] text-white max-mdx:px-4 max-2xs:text-[1.75rem] lg:mb-[52px]"
+							dangerouslySetInnerHTML={{ __html: call_to_action?.heading }}
+						/>
 						<LinkGroup links={call_to_action?.links} />
 					</div>
 				</div>
