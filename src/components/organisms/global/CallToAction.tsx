@@ -5,7 +5,7 @@ import { WpOptions } from "~/types/wp";
 
 function CallToAction({ options: { call_to_action } }: { options: WpOptions }) {
 	return (
-		<section className="container">
+		<section className="container mdx:pt-8">
 			<div className="rounded-md bg-gray-5 ring-1 ring-inset ring-gray-outline max-mdx:text-center">
 				<div className="flex max-mdx:flex-col mdx:items-center mdx:gap-x-10 xl:gap-x-[101px]">
 					<WpImage image={call_to_action?.image} className="w-full shrink-0 mdx:max-w-[50%] xl:max-w-[618px]" />

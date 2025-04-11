@@ -12,7 +12,7 @@ const HomeMastheadDecorations = Dynamic(() => import("~/components/atoms/decorat
 const paddingSizes = {
 	top: {
 		0: "",
-		12: "md:pt-3",
+		12: "pt-3",
 		16: "md:pt-4",
 		64: "pt-12 md:pt-16",
 		72: "pt-12 md:pt-[72px]",
@@ -23,7 +23,7 @@ const paddingSizes = {
 	},
 	bottom: {
 		0: "",
-		12: "md:pb-3",
+		12: "pb-3",
 		64: "pb-12 md:pb-16",
 		72: "pb-12 md:pb-[72px]",
 		80: "pb-12 md:pb-20",
@@ -77,6 +77,7 @@ function Section(props: SectionProps) {
 		background,
 		padding_top = "medium",
 		padding_bottom = "medium",
+		has_border_bottom = false,
 	} = props;
 
 	// Set section outer classes
@@ -96,6 +97,7 @@ function Section(props: SectionProps) {
 			<div className={innerClasses}>
 				<ComponentRenderer components={components} />
 			</div>
+			{has_border_bottom && <div className="absolute inset-x-0 bottom-0 mx-5 h-px max-w-[1210px] bg-gray-outline xl:mx-auto" />}
 		</section>
 	);
 }

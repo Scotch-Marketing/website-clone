@@ -15,6 +15,7 @@ export type SectionProps = {
 	};
 	padding_top?: string;
 	padding_bottom?: string;
+	has_border_bottom?: boolean;
 };
 
 export type WpLinkType = {
