@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 
+import WpImage from "~/components/atoms/media/WpImage";
 import { useScroll, motion, useTransform, useSpring } from "motion/react";
 import { useMemo, useRef } from "react";
 import clsx from "clsx";
@@ -8,39 +9,33 @@ function OldWay({ old_way }) {
 	const ref = useRef<HTMLDivElement>(null);
 	const { scrollYProgress } = useScroll({
 		target: ref,
-		offset: ["start end", "end center"],
+		offset: ["start end", "end start"],
 	});
 
 	const transformValues = {
 		asset0: {
-			x: [0, 100],
+			x: [0, -100],
 			y: [0, 50],
-			rotate: [-10, 50],
-			scale: [1, 1.2],
+			rotate: [4, 50],
+			scale: [1, 0.85],
 		},
 		asset1: {
-			x: [0, -95],
-			y: [0, 75],
-			rotate: [-10, -50],
+			x: [0, -40],
+			y: [0, 100],
+			rotate: [0, -10],
 			scale: [1, 1.15],
 		},
 		asset2: {
-			x: [0, 105],
-			y: [0, 25],
-			rotate: [1.6, -40],
-			scale: [1, 1.3],
+			x: [0, -105],
+			y: [0, 150],
+			rotate: [1.85, -40],
+			scale: [1, 0.9],
 		},
 		asset3: {
 			x: [0, 98],
 			y: [0, 40],
-			rotate: [4.7, 10],
-			scale: [1, 1.25],
-		},
-		asset4: {
-			x: [0, 102],
-			y: [0, 60],
-			rotate: [7.8, 40],
-			scale: [1, 1.35],
+			rotate: [0, 10],
+			scale: [1, 0.75],
 		},
 	};
 
@@ -55,14 +50,13 @@ function OldWay({ old_way }) {
 
 	return (
 		<div ref={ref} className="relative h-[150vh]">
-			{Array.from({ length: 5 }).map((_, i) => {
+			{old_way?.product_shots.slice(0, 4).map((shot, i) => {
 				const assetKey = `asset${i}` as keyof typeof transformValues;
 				const values = transformValues[assetKey];
 
-				const end = i > 3 ? 1 : 0.8;
-				const assetX = useTransform(scrollYProgress, [0, end], values.x);
-				const assetY = useTransform(scrollYProgress, [0, end], values.y);
-				const assetRotate = useTransform(scrollYProgress, [0, end], values.rotate);
+				const assetX = useTransform(scrollYProgress, [0, 1], values.x);
+				const assetY = useTransform(scrollYProgress, [0, 1], values.y);
+				const assetRotate = useTransform(scrollYProgress, [0, 1], values.rotate);
 
 				const smoothAssetX = useSpring(assetX, springConfig);
 				const smoothAssetY = useSpring(assetY, springConfig);
@@ -70,21 +64,22 @@ function OldWay({ old_way }) {
 
 				return (
 					<motion.div
-						key={i}
+						key={`shot-${i}`}
 						style={{
 							x: smoothAssetX,
 							y: smoothAssetY,
 							rotate: smoothAssetRotate,
 						}}
 						className={clsx(
-							"absolute w-full rounded-xl bg-[#1F1F1F]/60",
-							i === 0 && "left-[-101px] top-[111px] aspect-[322/166] max-w-[322px]",
-							i === 1 && "left-[-134px] top-[552px] aspect-[322/229] max-w-[322px]",
-							i === 2 && "right-[99px] top-[18px] aspect-[268/103] max-w-[268px]",
-							i === 3 && "right-[64px] top-[153px] aspect-[268/122] max-w-[268px]",
-							i === 4 && "right-[-85px] top-[577px] aspect-[340/232] max-w-[340px]"
+							"absolute w-full transform-gpu will-change-transform",
+							i === 0 && "left-[9px] top-[201px] aspect-[247/274] max-w-[247px]",
+							i === 1 && "left-[16px] top-[502px] aspect-[187/113] max-w-[187px]",
+							i === 2 && "left-[-21px] top-[658px] aspect-[249/272] max-w-[249px]",
+							i === 3 && "right-[-72px] top-[109px] aspect-[412/809] max-w-[412px]"
 						)}
-					/>
+					>
+						<WpImage image={shot} className="w-full" />
+					</motion.div>
 				);
 			})}
 
