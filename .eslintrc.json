@@ -11,7 +11,20 @@
 		"react/no-danger": ["off"],
 		"react/no-unknown-property": ["warn"],
 		"import/no-dynamic-require": ["off"],
-		"prettier/prettier": ["warn"],
+		"prettier/prettier": [
+			"warn",
+			{
+				"useTabs": true,
+				"tabWidth": 2,
+				"singleQuote": false,
+				"trailingComma": "es5",
+				"printWidth": 160,
+				"bracketSpacing": true,
+				"bracketSameLine": false,
+				"arrowParens": "always",
+				"proseWrap": "never"
+			}
+		],
 		"no-unused-vars": ["warn"],
 		"camelcase": ["off"],
 		"consistent-return": ["off"],

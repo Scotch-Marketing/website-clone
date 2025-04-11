@@ -80,6 +80,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 					className={clsx(
 						"mb-[7px] inline-flex items-center gap-x-[14px] rounded-full bg-gray-10 p-[3px] pr-[17px]",
 						!has_mobile_text_alignment && "self-center",
+						text_alignment === "left" && "mdx:self-start",
 						text_alignment === "center" && "mdx:self-center"
 					)}
 				>
@@ -94,6 +95,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 					className={clsx(
 						"flex items-center gap-x-[18px] mdx:pb-4",
 						!has_mobile_text_alignment && "justify-center",
+						text_alignment === "left" && "mdx:justify-start",
 						text_alignment === "center" && "mdx:justify-center"
 					)}
 				>

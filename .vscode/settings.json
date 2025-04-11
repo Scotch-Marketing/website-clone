@@ -16,5 +16,7 @@
 		"**/backend/theme/acf-json": true
 	},
 	"typescript.preferences.importModuleSpecifier": "non-relative",
-	"javascript.preferences.importModuleSpecifier": "non-relative"
+	"javascript.preferences.importModuleSpecifier": "non-relative",
+	"editor.insertSpaces": false,
+	"editor.tabSize": 2
 }
