@@ -49,7 +49,7 @@ function OldWay({ old_way }) {
 	);
 
 	return (
-		<div ref={ref} className="relative h-[150vh]">
+		<div ref={ref} className="relative md:h-[150vh]">
 			{old_way?.product_shots.slice(0, 4).map((shot, i) => {
 				const assetKey = `asset${i}` as keyof typeof transformValues;
 				const values = transformValues[assetKey];
@@ -71,7 +71,7 @@ function OldWay({ old_way }) {
 							rotate: smoothAssetRotate,
 						}}
 						className={clsx(
-							"absolute w-full transform-gpu will-change-transform",
+							"absolute w-full transform-gpu will-change-transform max-md:hidden",
 							i === 0 && "left-[9px] top-[201px] aspect-[247/274] max-w-[247px]",
 							i === 1 && "left-[16px] top-[502px] aspect-[187/113] max-w-[187px]",
 							i === 2 && "left-[-21px] top-[658px] aspect-[249/272] max-w-[249px]",
@@ -83,7 +83,7 @@ function OldWay({ old_way }) {
 				);
 			})}
 
-			<div className="container sticky top-0 flex min-h-screen items-center">
+			<div className="container flex items-center max-md:py-16 md:sticky md:top-0 md:min-h-screen">
 				<div className="grid grid-cols-12 gap-x-6">
 					<div className="col-span-12 mdx:col-span-7 mdx:col-start-3">
 						<h3 className="mb-6 flex items-center gap-x-2.5 text-orange">

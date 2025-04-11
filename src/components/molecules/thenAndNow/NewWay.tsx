@@ -39,15 +39,16 @@ function NewWay({ new_way }) {
 		}),
 		[]
 	);
+	const isMobile = windowWidth && windowWidth < 880;
 
-	const assetX = useTransform(scrollYProgress, [0, 0.5], [-initialX, 0]);
+	const assetX = useTransform(scrollYProgress, [0, 0.5], [isMobile ? 0 : -initialX, 0]);
 	const smoothAssetX = useSpring(assetX, springConfig);
 
-	const contentOpacity = useTransform(scrollYProgress, [0.2, 0.5], [0, 1]);
+	const contentOpacity = useTransform(scrollYProgress, [0.2, 0.5], [isMobile ? 1 : 0, 1]);
 	const smoothContentOpacity = useSpring(contentOpacity, springConfig);
 
 	return (
-		<div ref={ref} className="relative pb-20 md:pb-36 lg:pb-[164px]">
+		<div ref={ref} className="relative max-md:py-16 md:pb-36 lg:pb-[164px]">
 			<div className="min-h-screen_ container mdx:flex mdx:items-center mdx:gap-[207px]">
 				<motion.div style={{ opacity: smoothContentOpacity }} className="w-full max-w-[410px] shrink-0 mdx:pt-[410px]">
 					<h3 className="mb-4 flex items-center gap-x-2.5 text-orange">
@@ -56,10 +57,10 @@ function NewWay({ new_way }) {
 					</h3>
 
 					<div className="text-h4 content font-heading font-semibold text-white" dangerouslySetInnerHTML={{ __html: new_way?.content }} />
-					<div className="mt-10 space-y-[47px] mdx:mt-[84px]">
+					<div className="mt-10 space-y-8 md:space-y-[47px] mdx:mt-[84px]">
 						{new_way?.list?.map((item, i) => {
-							const itemProgress = useTransform(scrollYProgress, [0.4 + i * 0.1, 0.6 + i * 0.1], [0, 1]);
-							const itemY = useTransform(scrollYProgress, [0.4 + i * 0.1, 0.6 + i * 0.1], [40, 0]);
+							const itemProgress = useTransform(scrollYProgress, [0.4 + i * 0.1, 0.6 + i * 0.1], [isMobile ? 1 : 0, 1]);
+							const itemY = useTransform(scrollYProgress, [0.4 + i * 0.1, 0.6 + i * 0.1], [isMobile ? 0 : 40, 0]);
 
 							const smoothItemOpacity = useSpring(itemProgress, springConfig);
 							const smoothItemY = useSpring(itemY, springConfig);

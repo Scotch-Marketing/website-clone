@@ -11,7 +11,7 @@ function TextCardWithList(props) {
 				{list.map(({ item, icon }, i) => (
 					<li key={`list-item-${i}`} className="flex flex-col gap-x-2 gap-y-3 max-2xs:flex-row max-2xs:items-center max-2xs:justify-center">
 						<WpImage image={icon} />
-						<p className="text-16 text-gray-60 max-2xs:text-[0.875rem] 2xs:max-w-[180px]" dangerouslySetInnerHTML={{ __html: item }} />
+						<p className="text-16 text-gray-60 max-sm:text-balance max-2xs:text-[0.875rem] 2xs:max-w-[180px]" dangerouslySetInnerHTML={{ __html: item }} />
 					</li>
 				))}
 			</ul>

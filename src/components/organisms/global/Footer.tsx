@@ -18,11 +18,11 @@ export default function Footer({ options: { social_links, legal } }: { options: 
 						</Link>
 					</div>
 
-					<div className="mt-[120px] flex max-w-[833px] items-center justify-between gap-x-10 border-t border-white/[0.16] pt-[22px]">
-						<div className="text-13 text-white/30">
+					<div className="mt-[120px] flex max-w-[833px] items-center justify-between gap-x-4 border-t border-white/[0.16] pt-[22px] max-xs:flex-col max-xs:gap-y-4">
+						<div className="text-13 text-white/30 max-sm:text-balance max-xs:order-last">
 							&copy; Scotch {currentYear}. <span dangerouslySetInnerHTML={{ __html: legal?.content }} />
 						</div>
-						<div className="hover-blur-group flex divide-x divide-white/20 rounded-[3px] ring-1 ring-gray-outline">
+						<div className="hover-blur-group flex shrink-0 divide-x divide-white/20 rounded-[3px] ring-1 ring-gray-outline">
 							<div className="text-13 px-[9px] py-[0.34375rem] text-white/50 transition-opacity duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]">
 								Connect with us
 							</div>
