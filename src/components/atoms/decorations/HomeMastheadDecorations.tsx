@@ -30,7 +30,7 @@ function HomeMastheadDecorations() {
 
 	const rightX = useTransform(scrollYProgress, [0.2, 0.8], [0, -20]);
 	const rightY = useTransform(scrollYProgress, [0.2, 0.8], [0, -20]);
-	const rightRotate = useTransform(scrollYProgress, [0.2, 0.8], [0, -10]);
+	const rightRotate = useTransform(scrollYProgress, [0.2, 0.8], [0, -5]);
 
 	const smoothRightX = useSpring(rightX, springConfig);
 	const smoothRightY = useSpring(rightY, springConfig);
