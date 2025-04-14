@@ -9,7 +9,7 @@ function OldWay({ old_way }) {
 	const ref = useRef<HTMLDivElement>(null);
 	const { scrollYProgress } = useScroll({
 		target: ref,
-		offset: ["start end", "end center"],
+		offset: ["start center", "end start"],
 	});
 
 	const transformValues = {

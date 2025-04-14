@@ -86,7 +86,7 @@ function NewWay({ new_way }) {
 					</m.div>
 
 					<div ref={mediaRef} className="max-mdx:mt-10 mdx:sticky mdx:max-w-none mdx:flex-none" style={{ top }}>
-						<m.div style={{ x: smoothAssetX }} className="w-full max-w-[900px] mdx:flex-none">
+						<m.div style={{ x: smoothAssetX }} className="w-full max-w-[900px] transform-gpu will-change-transform mdx:flex-none">
 							<WpImage image={new_way?.image} />
 						</m.div>
 					</div>
