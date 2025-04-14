@@ -8,6 +8,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import localFont from "next/font/local";
 import { Inter } from "next/font/google";
 
+import Script from "next/script";
 import type { WpOptions, WpPage } from "~/types/wp";
 
 type MyAppProps = {
@@ -45,6 +46,17 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 			<Footer options={pageProps.options} />
 
 			{process.env.NEXT_PUBLIC_GTM_ID ? <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} /> : null}
+			<Script
+				id="QA"
+				strategy="lazyOnload"
+				dangerouslySetInnerHTML={{
+					__html: `(function(k,s) {
+        s=document.createElement('script');s.module=true;s.async=true;
+        s.src="https://cdn.feedbucket.app/assets/feedbucket.js";
+        s.dataset.feedbucket=k;document.head.appendChild(s);
+    })('2CpCKNLk0CbZFHr0FSkI')`,
+				}}
+			/>
 		</>
 	);
 }
