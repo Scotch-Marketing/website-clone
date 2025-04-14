@@ -9,7 +9,7 @@ const EASE_OUT_SOFT = [0.22, 1, 0.36, 1];
 const EASE_LINEAR = "linear";
 
 function Tabs(props) {
-	const { tabs, image } = props;
+	const { tabs, quote } = props;
 
 	const ref = useRef(null);
 	const [overrideSlide, setOverrideSlide] = useState(0);
@@ -26,7 +26,7 @@ function Tabs(props) {
 		<LazyMotion features={domAnimation}>
 			<div ref={ref}>
 				<div className="flex justify-between gap-x-[21px] gap-y-6 max-mdx:flex-col">
-					<div className="relative flex aspect-[803/518] flex-1 items-end overflow-hidden rounded-[10px] bg-white/[0.11]">
+					<div className="relative flex aspect-[803/518] flex-1 items-end overflow-hidden rounded-[10px] bg-white/[0.11] xl:max-w-[803px]">
 						{tabs.map((tab, i) => (
 							<m.div
 								initial={{
@@ -50,9 +50,22 @@ function Tabs(props) {
 							</m.div>
 						))}
 					</div>
-					{image && (
-						<div className="relative aspect-[392/518] w-full shrink-0 overflow-hidden rounded-[10px] max-mdx:order-first mdx:max-w-[300px] xl:max-w-[392px]">
-							<WpImage image={image} fill className="object-cover object-top" />
+					{quote?.image && (
+						<div className="relative isolate aspect-[392/518] w-full shrink-0 overflow-hidden rounded-[10px] max-mdx:order-first max-mdx:hidden mdx:max-w-[30%] xl:max-w-[392px]">
+							<WpImage image={quote.image} fill className="-z-10 object-cover object-top" />
+							<div className="flex h-full flex-col justify-between gap-y-4 bg-black/40 p-6 xl:px-[30px] xl:py-[39px]">
+								<div>
+									{quote.name && <p className="text-16-med mb-1.5 text-white" dangerouslySetInnerHTML={{ __html: quote.name }} />}
+									{quote.role && <p className="text-16-med text-white/80" dangerouslySetInnerHTML={{ __html: quote.role }} />}
+								</div>
+								<div>
+									<div className="mb-[13px]">
+										<span className="text-h1 font-medium tracking-[-0.0675rem] text-white" dangerouslySetInnerHTML={{ __html: quote?.stat?.stat }} />{" "}
+										<span className="text-16-med text-white" dangerouslySetInnerHTML={{ __html: quote?.stat?.content }} />
+									</div>
+									<div className="text-16-med text-white">{quote?.content}</div>
+								</div>
+							</div>
 						</div>
 					)}
 				</div>
