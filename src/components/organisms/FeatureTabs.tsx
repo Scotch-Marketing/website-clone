@@ -1,3 +1,4 @@
+import WpImage from "~/components/atoms/media/WpImage";
 import clsx from "clsx";
 
 import { m, useMotionValue, useTransform, useSpring, AnimatePresence, LazyMotion, domAnimation } from "motion/react";
@@ -35,7 +36,7 @@ function FeatureImage({ items, activeItem }) {
 			>
 				<AnimatePresence mode="popLayout">
 					<m.div
-						key={currentItem.title}
+						key={currentItem?.product_shot?.url}
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
@@ -44,7 +45,9 @@ function FeatureImage({ items, activeItem }) {
 							ease: [0.32, 0.72, 0, 1],
 						}}
 						className="h-full w-full rounded-lg bg-white"
-					/>
+					>
+						<WpImage image={currentItem.product_shot} />
+					</m.div>
 				</AnimatePresence>
 			</m.div>
 		</div>
