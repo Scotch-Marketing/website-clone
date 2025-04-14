@@ -6,6 +6,7 @@ import TextCardWithList from "~/components/organisms/TextCardWithList";
 import Tabs from "~/components/organisms/Tabs";
 import List from "~/components/organisms/List";
 import ThenAndNow from "~/components/organisms/ThenAndNow";
+import Pos from "~/components/organisms/Pos";
 
 const componentMap = {
 	// content
@@ -17,6 +18,7 @@ const componentMap = {
 	tabs: Tabs,
 	list: List,
 	then_and_now: ThenAndNow,
+	pos: Pos,
 	// sliders
 };
 
