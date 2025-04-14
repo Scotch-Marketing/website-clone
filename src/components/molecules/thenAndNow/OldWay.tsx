@@ -74,10 +74,10 @@ function OldWay({ old_way }) {
 								}}
 								className={clsx(
 									"absolute w-full transform-gpu will-change-transform max-md:hidden",
-									i === 0 && "left-[9px] top-[101px] aspect-[247/274] max-w-[247px]",
-									i === 1 && "left-[16px] top-[402px] aspect-[187/113] max-w-[187px]",
-									i === 2 && "left-[-21px] top-[558px] aspect-[249/272] max-w-[249px]",
-									i === 3 && "right-[-72px] top-[9px] aspect-[412/809] max-w-[412px]"
+									i === 0 && "left-[9px] top-[101px] aspect-[247/274] max-w-[180px] lg:max-w-[247px]",
+									i === 1 && "left-[16px] top-[402px] aspect-[187/113] max-w-[130px] lg:max-w-[187px]",
+									i === 2 && "left-[-21px] top-[558px] aspect-[249/272] max-w-[180px] max-lg:hidden lg:max-w-[249px]",
+									i === 3 && "right-[-72px] top-[9px] aspect-[412/809] max-w-[200px] lg:max-w-[412px]"
 								)}
 							>
 								<WpImage image={shot} className="w-full" />
@@ -86,7 +86,7 @@ function OldWay({ old_way }) {
 					})}
 
 					<div className="container flex items-center max-md:py-16 md:sticky md:top-0 md:min-h-screen">
-						<div className="grid grid-cols-12 gap-x-6">
+						<div className="mx-auto grid grid-cols-12 gap-x-6 md:max-w-[70%] mdx:max-w-full">
 							<div className="col-span-12 mdx:col-span-7 mdx:col-start-3">
 								<h3 className="mb-6 flex items-center gap-x-2.5 text-orange">
 									<span className="size-[9px] rounded-full bg-orange" />
@@ -99,6 +99,22 @@ function OldWay({ old_way }) {
 							</div>
 						</div>
 					</div>
+				</div>
+
+				{/* mobile_product_shots */}
+				<div className="relative isolate aspect-[1/1] md:hidden">
+					{old_way?.mobile_product_shots.slice(0, 2).map((shot, i) => (
+						<div
+							key={`mobile-shot-${i}`}
+							className={clsx(
+								"absolute w-full",
+								i === 0 && "left-0 top-[11px] aspect-[375/911] max-w-[40%] sm:max-w-[187px]",
+								i === 1 && "right-0 top-[2px] aspect-[462/1122] max-w-[45%] sm:max-w-[231px]"
+							)}
+						>
+							<WpImage image={shot} className="w-full" />
+						</div>
+					))}
 				</div>
 			</div>
 		</LazyMotion>

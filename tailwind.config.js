@@ -2,7 +2,7 @@ const defaultTheme = require("tailwindcss/defaultTheme");
 
 module.exports = {
 	content: ["./src/**/*.{js,ts,jsx,tsx}"],
-	safelist: ["md:block"],
+	safelist: ["xl:block"],
 	theme: {
 		extend: {
 			colors: {
