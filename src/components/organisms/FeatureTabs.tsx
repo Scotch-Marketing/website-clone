@@ -1,5 +1,6 @@
 import clsx from "clsx";
-import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from "motion/react";
+
+import { m, useMotionValue, useTransform, useSpring, AnimatePresence, LazyMotion, domAnimation } from "motion/react";
 import { useRef, useState } from "react";
 
 function FeatureTabs(props) {
@@ -7,11 +8,13 @@ function FeatureTabs(props) {
 	const [activeItem, setActiveItem] = useState(1);
 	if (!features) return null;
 	return (
-		<div>
-			<MobileNav items={features} activeItem={activeItem} setActiveItem={setActiveItem} />
-			<FeatureImage items={features} activeItem={activeItem} />
-			<Dock items={features} activeItem={activeItem} setActiveItem={setActiveItem} />
-		</div>
+		<LazyMotion features={domAnimation}>
+			<div>
+				<MobileNav items={features} activeItem={activeItem} setActiveItem={setActiveItem} />
+				<FeatureImage items={features} activeItem={activeItem} />
+				<Dock items={features} activeItem={activeItem} setActiveItem={setActiveItem} />
+			</div>
+		</LazyMotion>
 	);
 }
 
@@ -22,7 +25,7 @@ function FeatureImage({ items, activeItem }) {
 
 	return (
 		<div className="mx-auto aspect-[850/547] w-full max-w-[850px]" style={{ perspective: "800px" }}>
-			<motion.div
+			<m.div
 				animate={{ rotateX: currentItem?.is_angled ? 8 : 0 }}
 				transition={{
 					duration: 0.6,
@@ -31,7 +34,7 @@ function FeatureImage({ items, activeItem }) {
 				className="aspect-[850/547] w-full rounded-2xl bg-black p-2.5 ring-2 ring-inset ring-gray-light sm:p-4"
 			>
 				<AnimatePresence mode="popLayout">
-					<motion.div
+					<m.div
 						key={currentItem.title}
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
@@ -43,7 +46,7 @@ function FeatureImage({ items, activeItem }) {
 						className="h-full w-full rounded-lg bg-white"
 					/>
 				</AnimatePresence>
-			</motion.div>
+			</m.div>
 		</div>
 	);
 }
@@ -72,7 +75,7 @@ function Dock({ items, activeItem, setActiveItem }) {
 	const mouseX = useMotionValue(Infinity);
 
 	return (
-		<motion.div
+		<m.div
 			onMouseMove={(e) => mouseX.set(e.pageX)}
 			onMouseLeave={() => mouseX.set(Infinity)}
 			className="-mt-6 flex h-16 items-end justify-center gap-x-3 max-sm:hidden"
@@ -80,7 +83,7 @@ function Dock({ items, activeItem, setActiveItem }) {
 			{items.map((item, index) => (
 				<DockItem mouseX={mouseX} key={`dock-item-${item.label}`} {...item} setActiveItem={setActiveItem} isActive={activeItem === index} index={index} />
 			))}
-		</motion.div>
+		</m.div>
 	);
 }
 
@@ -115,7 +118,7 @@ function DockItem({ mouseX, label, setActiveItem, index, isActive }) {
 	const heightIcon = useSpring(heightTransformIcon, springConfig);
 
 	return (
-		<motion.button
+		<m.button
 			type="button"
 			ref={ref}
 			style={{ width, height }}
@@ -124,7 +127,7 @@ function DockItem({ mouseX, label, setActiveItem, index, isActive }) {
 		>
 			<AnimatePresence mode="wait">
 				{isActive && (
-					<motion.div
+					<m.div
 						initial={{ opacity: 0, y: 18, x: "-50%" }}
 						animate={{ opacity: 1, y: 0, x: "-50%" }}
 						exit={{ opacity: 0, y: 4, x: "-50%" }}
@@ -135,12 +138,12 @@ function DockItem({ mouseX, label, setActiveItem, index, isActive }) {
 						className="text-15-med absolute -top-[50px] left-1/2 w-fit -translate-x-1/2 whitespace-pre rounded-md bg-black/[0.84] px-[13px] py-[0.34375rem] text-white ring-1 ring-inset ring-white/[0.07]"
 					>
 						{label}
-					</motion.div>
+					</m.div>
 				)}
 			</AnimatePresence>
-			<motion.div style={{ width: widthIcon, height: heightIcon }} className="flex items-center justify-center">
-				<motion.div style={{ width: widthIcon, height: heightIcon }} className="rounded-lg bg-white/[0.08]" />
-			</motion.div>
-		</motion.button>
+			<m.div style={{ width: widthIcon, height: heightIcon }} className="flex items-center justify-center">
+				<m.div style={{ width: widthIcon, height: heightIcon }} className="rounded-lg bg-white/[0.08]" />
+			</m.div>
+		</m.button>
 	);
 }

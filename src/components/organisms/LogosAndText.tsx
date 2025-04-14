@@ -1,6 +1,6 @@
 import WpImage from "~/components/atoms/media/WpImage";
 import useAutoSlider from "~/hooks/useAutoSlider";
-import { motion, useInView } from "motion/react";
+import { m, useInView, LazyMotion, domAnimation } from "motion/react";
 import { memo, useRef } from "react";
 
 const LogosAndText = memo(({ heading, logos }: { heading: string; logos: { first_logo: any; second_logo: any }[] }) => (
@@ -35,35 +35,37 @@ const LogoWrapper = memo(({ first_logo, second_logo, index }: { first_logo: any;
 	};
 
 	return (
-		<div ref={ref} className="grid min-h-[46px] flex-1 grid-cols-1 grid-rows-1 overflow-hidden" style={{ perspective: "200px" }}>
-			<motion.div
-				{...motionProps}
-				animate={{
-					rotateX: isInView ? (isFirstLogo ? 0 : -90) : 90,
-					opacity: isInView ? (isFirstLogo ? 1 : 0) : 0,
-					height: isInView ? (isFirstLogo ? "auto" : "0") : "0",
-				}}
-				style={{
-					transformOrigin: isFirstLogo ? "center bottom" : "center top",
-				}}
-			>
-				<WpImage image={first_logo} />
-			</motion.div>
+		<LazyMotion features={domAnimation}>
+			<div ref={ref} className="grid min-h-[46px] flex-1 grid-cols-1 grid-rows-1 overflow-hidden" style={{ perspective: "200px" }}>
+				<m.div
+					{...motionProps}
+					animate={{
+						rotateX: isInView ? (isFirstLogo ? 0 : -90) : 90,
+						opacity: isInView ? (isFirstLogo ? 1 : 0) : 0,
+						height: isInView ? (isFirstLogo ? "auto" : "0") : "0",
+					}}
+					style={{
+						transformOrigin: isFirstLogo ? "center bottom" : "center top",
+					}}
+				>
+					<WpImage image={first_logo} />
+				</m.div>
 
-			<motion.div
-				{...motionProps}
-				animate={{
-					rotateX: isInView ? (isFirstLogo ? -90 : 0) : 90,
-					opacity: isInView ? (isFirstLogo ? 0 : 1) : 0,
-					height: isInView ? (isFirstLogo ? "0" : "auto") : "0",
-				}}
-				style={{
-					transformOrigin: "center bottom",
-				}}
-			>
-				<WpImage image={second_logo} />
-			</motion.div>
-		</div>
+				<m.div
+					{...motionProps}
+					animate={{
+						rotateX: isInView ? (isFirstLogo ? -90 : 0) : 90,
+						opacity: isInView ? (isFirstLogo ? 0 : 1) : 0,
+						height: isInView ? (isFirstLogo ? "0" : "auto") : "0",
+					}}
+					style={{
+						transformOrigin: "center bottom",
+					}}
+				>
+					<WpImage image={second_logo} />
+				</m.div>
+			</div>
+		</LazyMotion>
 	);
 });
 

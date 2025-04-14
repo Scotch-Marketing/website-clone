@@ -1,8 +1,12 @@
 import WpImage from "~/components/atoms/media/WpImage";
 import useAutoSlider from "~/hooks/useAutoSlider";
 import { useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m, LazyMotion, domAnimation } from "motion/react";
 import clsx from "clsx";
+
+const EASE_OUT_SPRING = [0.34, 1.56, 0.64, 1];
+const EASE_OUT_SOFT = [0.22, 1, 0.36, 1];
+const EASE_LINEAR = "linear";
 
 function Tabs(props) {
 	const { tabs, image } = props;
@@ -18,114 +22,124 @@ function Tabs(props) {
 		overrideActiveSlide: overrideSlide,
 	});
 
-	const EASE_OUT_SPRING = [0.34, 1.56, 0.64, 1];
-	const EASE_OUT_SOFT = [0.22, 1, 0.36, 1];
-	const EASE_LINEAR = "linear";
-
 	return (
-		<div ref={ref}>
-			<div className="flex justify-between gap-x-[21px] gap-y-6 max-mdx:flex-col">
-				<div className="relative flex aspect-[803/518] flex-1 items-end overflow-hidden rounded-[10px] bg-white/[0.11]">
-					{tabs.map((tab, i) => (
-						<motion.div
-							initial={{
-								opacity: 0,
-								y: 50,
-								x: -50,
-							}}
-							animate={{
-								opacity: activeSlide === i ? 1 : 0,
-								y: activeSlide === i ? 0 : 50,
-								x: activeSlide === i ? 0 : -50,
-							}}
-							transition={{
-								duration: 1,
-								ease: EASE_OUT_SPRING,
-							}}
-							key={`tab-${i}`}
-							className="absolute bottom-0 left-0"
-						>
-							<WpImage image={tab.image} />
-						</motion.div>
-					))}
-				</div>
-				{image && (
-					<div className="relative aspect-[392/518] w-full shrink-0 overflow-hidden rounded-[10px] max-mdx:order-first mdx:max-w-[300px] xl:max-w-[392px]">
-						<WpImage image={image} fill className="object-cover object-top" />
+		<LazyMotion features={domAnimation}>
+			<div ref={ref}>
+				<div className="flex justify-between gap-x-[21px] gap-y-6 max-mdx:flex-col">
+					<div className="relative flex aspect-[803/518] flex-1 items-end overflow-hidden rounded-[10px] bg-white/[0.11]">
+						{tabs.map((tab, i) => (
+							<m.div
+								initial={{
+									opacity: 0,
+									y: 50,
+									x: -50,
+								}}
+								animate={{
+									opacity: activeSlide === i ? 1 : 0,
+									y: activeSlide === i ? 0 : 50,
+									x: activeSlide === i ? 0 : -50,
+								}}
+								transition={{
+									duration: 1,
+									ease: EASE_OUT_SPRING,
+								}}
+								key={`tab-${i}`}
+								className="absolute bottom-0 left-0"
+							>
+								<WpImage image={tab.image} />
+							</m.div>
+						))}
 					</div>
-				)}
-			</div>
-
-			<nav className="mt-7 flex gap-x-4">
-				{tabs.map(({ label, icon }, i) => (
-					<button
-						key={`tab-nav-${i}`}
-						type="button"
-						className="relative block overflow-hidden pt-4 text-left max-sm:flex-1 sm:min-w-[166px]"
-						onClick={() => setOverrideSlide(i)}
-						aria-label={label}
-					>
-						<div className="absolute inset-x-0 top-0 h-0.5 w-full overflow-hidden rounded-full">
-							<div className="h-full w-full bg-white/20" />
-							<AnimatePresence>
-								{activeSlide === i && (
-									<motion.div
-										initial={{ x: "-100%" }}
-										animate={{ x: "0%" }}
-										transition={{ duration: INTERVAL / 1000, ease: EASE_LINEAR }}
-										className="absolute left-0 top-0 z-10 h-full w-full bg-orange"
-									/>
-								)}
-							</AnimatePresence>
+					{image && (
+						<div className="relative aspect-[392/518] w-full shrink-0 overflow-hidden rounded-[10px] max-mdx:order-first mdx:max-w-[300px] xl:max-w-[392px]">
+							<WpImage image={image} fill className="object-cover object-top" />
 						</div>
-						<div className="flex items-center max-sm:hidden">
-							<AnimatePresence mode="popLayout">
-								{activeSlide === i && (
-									<motion.div className="mr-2 shrink-0" layout="position" transition={{ duration: 0.3, ease: EASE_OUT_SOFT }}>
-										<WpImage image={icon} />
-									</motion.div>
-								)}
-							</AnimatePresence>
-							<motion.span
-								layout="position"
-								transition={{ duration: 0.4, ease: EASE_OUT_SOFT }}
-								className={clsx(
-									"text-16 font-medium transition-colors duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
-									activeSlide === i ? "text-orange" : "text-white/50"
-								)}
-								dangerouslySetInnerHTML={{ __html: label }}
-							/>
-						</div>
-					</button>
-				))}
-			</nav>
+					)}
+				</div>
 
-			<div className="flex items-center sm:hidden">
-				<AnimatePresence mode="popLayout">
-					<motion.div
-						key={`mobile-icon-${activeSlide}`}
-						initial={{ opacity: 0, x: -20 }}
-						animate={{ opacity: 1, x: 0 }}
-						exit={{ opacity: 0, x: 20 }}
-						className="mr-2 shrink-0"
-						transition={{ duration: 0.6, ease: EASE_OUT_SOFT }}
-					>
-						<WpImage image={tabs[activeSlide].icon} />
-					</motion.div>
+				<nav className="mt-7 flex gap-x-4">
+					{tabs.map((tab, i) => (
+						<TabButton key={`tab-nav-${i}`} {...tab} activeSlide={activeSlide} setOverrideSlide={setOverrideSlide} i={i} interval={INTERVAL / 1000} />
+					))}
+				</nav>
 
-					<motion.span
-						key={`mobile-label-${activeSlide}`}
-						initial={{ opacity: 0, x: -20 }}
-						animate={{ opacity: 1, x: 0 }}
-						exit={{ opacity: 0, x: 20 }}
-						transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT_SOFT }}
-						className="text-16 font-medium text-orange"
-						dangerouslySetInnerHTML={{ __html: tabs[activeSlide].label }}
-					/>
-				</AnimatePresence>
+				<TabMobileNav tabs={tabs} activeSlide={activeSlide} />
 			</div>
-		</div>
+		</LazyMotion>
 	);
 }
 
 export default Tabs;
+
+function TabButton({ label, icon, activeSlide, setOverrideSlide, i, interval }) {
+	return (
+		<button
+			key={`tab-nav-${i}`}
+			type="button"
+			className="relative block overflow-hidden pt-4 text-left max-sm:flex-1 sm:min-w-[166px]"
+			onClick={() => setOverrideSlide(i)}
+			aria-label={label}
+		>
+			<div className="absolute inset-x-0 top-0 h-0.5 w-full overflow-hidden rounded-full">
+				<div className="h-full w-full bg-white/20" />
+				<AnimatePresence>
+					{activeSlide === i && (
+						<m.div
+							initial={{ x: "-100%" }}
+							animate={{ x: "0%" }}
+							transition={{ duration: interval, ease: EASE_LINEAR }}
+							className="absolute left-0 top-0 z-10 h-full w-full bg-orange"
+						/>
+					)}
+				</AnimatePresence>
+			</div>
+			<div className="flex items-center max-sm:hidden">
+				<AnimatePresence mode="popLayout">
+					{activeSlide === i && (
+						<m.div className="mr-2 shrink-0" layout="position" transition={{ duration: 0.3, ease: EASE_OUT_SOFT }}>
+							<WpImage image={icon} />
+						</m.div>
+					)}
+				</AnimatePresence>
+				<m.span
+					layout="position"
+					transition={{ duration: 0.4, ease: EASE_OUT_SOFT }}
+					className={clsx(
+						"text-16 font-medium transition-colors duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
+						activeSlide === i ? "text-orange" : "text-white/50"
+					)}
+					dangerouslySetInnerHTML={{ __html: label }}
+				/>
+			</div>
+		</button>
+	);
+}
+
+function TabMobileNav({ tabs, activeSlide }) {
+	return (
+		<div className="flex items-center sm:hidden">
+			<AnimatePresence mode="popLayout">
+				<m.div
+					key={`mobile-icon-${activeSlide}`}
+					initial={{ opacity: 0, x: -20 }}
+					animate={{ opacity: 1, x: 0 }}
+					exit={{ opacity: 0, x: 20 }}
+					className="mr-2 shrink-0"
+					transition={{ duration: 0.6, ease: EASE_OUT_SOFT }}
+				>
+					<WpImage image={tabs[activeSlide].icon} />
+				</m.div>
+
+				<m.span
+					key={`mobile-label-${activeSlide}`}
+					initial={{ opacity: 0, x: -20 }}
+					animate={{ opacity: 1, x: 0 }}
+					exit={{ opacity: 0, x: 20 }}
+					transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT_SOFT }}
+					className="text-16 font-medium text-orange"
+					dangerouslySetInnerHTML={{ __html: tabs[activeSlide].label }}
+				/>
+			</AnimatePresence>
+		</div>
+	);
+}
