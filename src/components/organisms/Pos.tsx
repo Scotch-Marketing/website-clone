@@ -23,8 +23,8 @@ function Pos({ products = [] }) {
 	if (!products.length) return null;
 
 	const transformValues = {
-		asset0: { x: [150, 0], rotate: [-8, 0] },
-		asset1: { x: [-150, 0], rotate: [8, 0] },
+		asset0: { x: [150, 0], rotate: [-28, 0] },
+		asset1: { x: [-150, 0], rotate: [28, 0] },
 	};
 
 	return (
