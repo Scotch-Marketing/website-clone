@@ -30,6 +30,33 @@ export type TextCardProps = {
 		has_icon?: boolean;
 	};
 };
+
+const getAlignmentClasses = (has_mobile_text_alignment: boolean, text_alignment: string) => ({
+	container: clsx(
+		!has_mobile_text_alignment ? "text-center justify-center" : "text-left justify-start",
+		text_alignment === "center" && "mdx:mx-auto mdx:text-center mdx:justify-center",
+		text_alignment === "left" && "mdx:mx-0 mdx:text-left mdx:justify-start"
+	),
+	announcement: clsx(
+		!has_mobile_text_alignment && "self-center",
+		text_alignment === "left" && "mdx:self-start",
+		text_alignment === "center" && "mdx:self-center"
+	),
+	iconSubheading: clsx(
+		!has_mobile_text_alignment && "justify-center",
+		text_alignment === "left" && "mdx:justify-start",
+		text_alignment === "center" && "mdx:justify-center"
+	),
+	linkGroup: clsx(
+		"mdx:pt-1_",
+		!has_mobile_text_alignment && "justify-center",
+		text_alignment === "center" && "mdx:justify-center",
+		text_alignment === "left" && "mdx:justify-start"
+	),
+	link: clsx(!has_mobile_text_alignment && "self-center", text_alignment === "center" && "mdx:self-center", text_alignment === "left" && "mdx:self-start"),
+	content: clsx(!has_mobile_text_alignment && "mx-auto"),
+});
+
 function TextCard({ announcement = {}, subheading = "", heading = "", content = "", links = [], className = "", icon, options = {} }: TextCardProps) {
 	const {
 		text_alignment = "left",
@@ -52,12 +79,12 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 		20: "gap-y-4 mdx:gap-y-[23px]",
 	} as const;
 
+	const alignmentClasses = getAlignmentClasses(has_mobile_text_alignment, text_alignment);
+
 	const containerClasses = clsx(
 		"flex w-full flex-col",
 		y_spacings && y_spacings in spacingStyles ? spacingStyles[y_spacings as keyof typeof spacingStyles] : "",
-		!has_mobile_text_alignment ? "text-center justify-center" : "text-left justify-start",
-		text_alignment === "center" && "mdx:mx-auto mdx:text-center mdx:justify-center",
-		text_alignment === "left" && "mdx:mx-0 mdx:text-left mdx:justify-start",
+		alignmentClasses.container,
 		className
 	);
 
@@ -70,14 +97,6 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 	const contentMaxWidthStyle = !breakpointCrossed && content_max_width ? maxWidthProps(content_max_width, text_alignment === "center") : null;
 
 	const hasLinks = links?.length > 0 && links[0]?.link?.link?.url?.length > 0;
-
-	const linkGroupClasses = clsx("mdx:pt-1_", !has_mobile_text_alignment && "justify-center", text_alignment === "center" && "mdx:justify-center");
-
-	const linkClasses = clsx(
-		!has_mobile_text_alignment && "self-center",
-		text_alignment === "center" && "mdx:self-center",
-		text_alignment === "left" && "mdx:self-start"
-	);
 
 	return (
 		<div className={containerClasses}>
@@ -97,20 +116,14 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 				</div>
 			)}
 			{subheading && has_icon && (
-				<div
-					className={clsx(
-						"flex items-center gap-x-[18px] mdx:pb-4",
-						!has_mobile_text_alignment && "justify-center",
-						text_alignment === "left" && "mdx:justify-start",
-						text_alignment === "center" && "mdx:justify-center"
-					)}
-				>
+				<div className={clsx("flex items-center gap-x-[18px] mdx:pb-4", alignmentClasses.iconSubheading)}>
 					{has_icon && <WpImage image={icon} />}
 					<SubheadingTag className="text-sub" dangerouslySetInnerHTML={{ __html: subheading }} />
 				</div>
 			)}
 
 			{subheading && !has_icon && <SubheadingTag className="text-sub" dangerouslySetInnerHTML={{ __html: subheading }} />}
+
 			{heading && (
 				<HeadingTag
 					className={clsx("max-md:text-balance", `text-${headingFontSizeHandler}`)}
@@ -121,13 +134,13 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 
 			{content && (
 				<div
-					className={clsx("prose max-md:text-balance", `text-${content_font_size}`, !has_mobile_text_alignment && "mx-auto")}
+					className={clsx("prose max-md:text-balance", `text-${content_font_size}`, alignmentClasses.content)}
 					dangerouslySetInnerHTML={{ __html: content }}
 					{...contentMaxWidthStyle}
 				/>
 			)}
 
-			{hasLinks && <LinkGroup links={links} className={linkGroupClasses} linkClasses={linkClasses} />}
+			{hasLinks && <LinkGroup links={links} className={alignmentClasses.linkGroup} linkClasses={alignmentClasses.link} />}
 		</div>
 	);
 }

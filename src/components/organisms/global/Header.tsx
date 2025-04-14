@@ -10,7 +10,7 @@ export default function Header({ options }) {
 	const [hasScrolled, setHasScrolled] = useState(false);
 
 	return (
-		<ScrollHeader className="header-height" hasScrolled={hasScrolled} setHasScrolled={setHasScrolled}>
+		<ScrollHeader className="header-height bg-black" hasScrolled={hasScrolled} setHasScrolled={setHasScrolled}>
 			<div className="container h-full">
 				<div className="flex h-full items-center justify-between border-b border-white/[0.11]">
 					<Link href="/" aria-label="Back to Home">
