@@ -11,80 +11,59 @@ export default function Seo({ page }: SeoProps) {
 
 	return (
 		page?.seo && (
-			<NextSeo
-				noindex={!isIndexable}
-				title={page?.seo?.title || ""}
-				description={page?.seo?.description || ""}
-				canonical={page?.url || ""}
-				twitter={{
-					cardType: "summary_large_image",
-				}}
-				openGraph={{
-					url: page?.url || "",
-					title: page?.seo?.title || "",
-					description: page?.seo?.description || "",
-					images: [
+			<>
+				<NextSeo
+					noindex={!isIndexable}
+					title={page?.seo?.title || ""}
+					description={page?.seo?.description || ""}
+					canonical={page?.url || ""}
+					twitter={{
+						cardType: "summary_large_image",
+					}}
+					openGraph={{
+						url: page?.url || "",
+						title: page?.seo?.title || "",
+						description: page?.seo?.description || "",
+						images: [
+							{
+								url: page?.seo?.image || "",
+							},
+						],
+					}}
+					themeColor="#ffffff"
+					additionalMetaTags={[
 						{
-							url: page?.seo?.image || "",
+							name: "viewport",
+							content: "initial-scale=1.0, width=device-width",
 						},
-					],
-				}}
-				themeColor="#ffffff"
-				additionalMetaTags={[
-					{
-						name: "viewport",
-						content: "initial-scale=1.0, width=device-width",
-					},
-					{
-						name: "msapplication-TileColor",
-						content: "#ffffff",
-					},
-					{
-						name: "twitter:card",
-						content: "summary_large_image",
-					},
-					{
-						name: "twitter:title",
-						content: page?.seo?.title || "",
-					},
-					{
-						name: "twitter:description",
-						content: page?.seo?.description || "",
-					},
-					{
-						name: "twitter:image",
-						content: page?.seo?.image || "",
-					},
-				]}
-				additionalLinkTags={[
-					{
-						rel: "apple-touch-icon",
-						sizes: "180x180",
-						href: "/static/images/favicons/apple-touch-icon.png",
-					},
-					{
-						rel: "icon",
-						type: "image/png",
-						sizes: "32x32",
-						href: "/static/images/favicons/favicon-32x32.png",
-					},
-					{
-						rel: "icon",
-						type: "image/png",
-						sizes: "16x16",
-						href: "/static/images/favicons/favicon-16x16.png",
-					},
-					{
-						rel: "manifest",
-						href: "/static/images/favicons/site.webmanifest",
-					},
-					{
-						rel: "mask-icon",
-						href: "/static/images/favicons/safari-pinned-tab.svg",
-						color: "#492847",
-					},
-				]}
-			/>
+						{
+							name: "msapplication-TileColor",
+							content: "#ffffff",
+						},
+						{
+							name: "twitter:card",
+							content: "summary_large_image",
+						},
+						{
+							name: "twitter:title",
+							content: page?.seo?.title || "",
+						},
+						{
+							name: "twitter:description",
+							content: page?.seo?.description || "",
+						},
+						{
+							name: "twitter:image",
+							content: page?.seo?.image || "",
+						},
+					]}
+				/>
+				<link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+				<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+				<link rel="shortcut icon" href="/favicon/favicon.ico" />
+				<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+				<link rel="manifest" href="/favicon/site.webmanifest" />
+			</>
 		)
 	);
 }

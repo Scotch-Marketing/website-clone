@@ -29,7 +29,6 @@ const postTypeLayouts: PostTypeLayouts = {
 
 export default function Template(data: TemplateProps) {
 	const { page, postListingResponse: listingContext } = data;
-	console.log(data);
 	const Layout = postTypeLayouts[page?.post_type] || postTypeLayouts.page;
 
 	return (
