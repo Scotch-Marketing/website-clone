@@ -16,7 +16,7 @@ const LogoWrapper = memo(({ first_logo, second_logo, index }: { first_logo: any;
 	const isInView = useInView(ref, { once: false });
 
 	const activeSlide = useAutoSlider(ref, 2, {
-		intervalDuration: 5000,
+		intervalDuration: 3000,
 		startDelay: index * 100,
 	});
 

@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { AnimatePresence, m, LazyMotion, domAnimation } from "motion/react";
 import clsx from "clsx";
 
-const EASE_OUT_SPRING = [0.34, 1.56, 0.64, 1];
+const EASE_OUT_SPRING = [0.34, 0.95, 0.64, 1];
 const EASE_OUT_SOFT = [0.22, 1, 0.36, 1];
 const EASE_LINEAR = "linear";
 

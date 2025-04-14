@@ -11,7 +11,7 @@ function CallToAction({ options: { call_to_action } }: { options: WpOptions }) {
 					<WpImage image={call_to_action?.image} className="w-full shrink-0 mdx:max-w-[50%] xl:max-w-[618px]" />
 
 					<div className="mt-8 flex flex-col max-mdx:order-first max-mdx:items-center mdx:mt-5 mdx:pr-6">
-						<div className="mb-6 text-white mdx:mb-10">
+						<div className="mb-6 self-center text-white mdx:-ml-4 mdx:mb-10 mdx:self-start">
 							<WaterMark />
 						</div>
 						<h4
