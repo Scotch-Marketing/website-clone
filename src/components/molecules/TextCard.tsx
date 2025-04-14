@@ -20,8 +20,8 @@ export type TextCardProps = {
 		text_alignment?: "left" | "center" | "right";
 		has_mobile_text_alignment?: boolean;
 		y_spacings?: number;
-		subheading_tag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-		heading_tag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+		subheading_tag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
+		heading_tag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
 		heading_font_size?: string;
 		heading_max_width?: number;
 		content_font_size?: string;

@@ -63,6 +63,7 @@ function Tabs(props) {
 						type="button"
 						className="relative block overflow-hidden pt-4 text-left max-sm:flex-1 sm:min-w-[166px]"
 						onClick={() => setOverrideSlide(i)}
+						aria-label={label}
 					>
 						<div className="absolute inset-x-0 top-0 h-0.5 w-full overflow-hidden rounded-full">
 							<div className="h-full w-full bg-white/20" />
