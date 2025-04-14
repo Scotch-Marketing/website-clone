@@ -37,7 +37,7 @@ function Tabs(props) {
 								animate={{
 									opacity: activeSlide === i ? 1 : 0,
 									y: activeSlide === i ? 0 : 50,
-									x: activeSlide === i ? 0 : -50,
+									x: activeSlide === i ? 0 : 50,
 								}}
 								transition={{
 									duration: 1,
