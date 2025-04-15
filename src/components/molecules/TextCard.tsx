@@ -54,7 +54,7 @@ const getAlignmentClasses = (has_mobile_text_alignment: boolean, text_alignment:
 		text_alignment === "left" && "mdx:justify-start"
 	),
 	link: clsx(!has_mobile_text_alignment && "self-center", text_alignment === "center" && "mdx:self-center", text_alignment === "left" && "mdx:self-start"),
-	content: clsx(!has_mobile_text_alignment && "mx-auto"),
+	content: clsx(!has_mobile_text_alignment && "mx-auto", text_alignment === "left" && "mdx:text-left mdx:mx-0"),
 });
 
 function TextCard({ announcement = {}, subheading = "", heading = "", content = "", links = [], className = "", icon, options = {} }: TextCardProps) {
