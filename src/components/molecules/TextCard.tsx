@@ -103,10 +103,11 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 			{has_announcement && (
 				<div
 					className={clsx(
-						"mb-[7px] inline-flex items-center gap-x-[14px] rounded-full bg-gray-10 p-[3px] pr-[17px]",
+						"mb-[7px] inline-flex items-center gap-x-[14px] rounded-full bg-gray-10",
 						!has_mobile_text_alignment && "self-center",
 						text_alignment === "left" && "mdx:self-start",
-						text_alignment === "center" && "mdx:self-center"
+						text_alignment === "center" && "mdx:self-center",
+						announcement?.badge ? "p-[3px] pr-[17px]" : "px-4 py-[3px]"
 					)}
 				>
 					{announcement?.badge && (

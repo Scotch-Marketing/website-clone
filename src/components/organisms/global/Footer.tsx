@@ -22,7 +22,7 @@ export default function Footer({ options: { social_links, legal } }: { options: 
 						<div className="text-13 text-white/30 max-sm:text-balance max-xs:order-last">
 							&copy; Scotch {currentYear}. <span dangerouslySetInnerHTML={{ __html: legal?.content }} />
 						</div>
-						<div className="hover-blur-group flex shrink-0 divide-x divide-white/20 rounded-[3px] ring-1 ring-gray-outline">
+						{/* <div className="hover-blur-group flex shrink-0 divide-x divide-white/20 rounded-[3px] ring-1 ring-gray-outline">
 							<div className="text-13 px-[9px] py-[0.34375rem] text-white/50 transition-opacity duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]">
 								Connect with us
 							</div>
@@ -39,7 +39,7 @@ export default function Footer({ options: { social_links, legal } }: { options: 
 										<WpImage image={link.icon} />
 									</a>
 								))}
-						</div>
+						</div> */}
 					</div>
 				</div>
 				<Image
