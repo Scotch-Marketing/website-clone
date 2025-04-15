@@ -14,7 +14,7 @@ function Tabs(props) {
 	const ref = useRef(null);
 	const [overrideSlide, setOverrideSlide] = useState(0);
 
-	const INTERVAL = 8000;
+	const INTERVAL = 5000;
 
 	const activeSlide = useAutoSlider(ref, tabs?.length, {
 		intervalDuration: INTERVAL,
@@ -55,8 +55,8 @@ function Tabs(props) {
 							<WpImage image={quote.image} fill className="-z-10 object-cover object-top" />
 							<div className="flex h-full flex-col justify-between gap-y-4 bg-black/40 p-6 xl:px-[30px] xl:py-[39px]">
 								<div>
-									{quote.name && <p className="text-16-med mb-1.5 text-white" dangerouslySetInnerHTML={{ __html: quote.name }} />}
-									{quote.role && <p className="text-16-med text-white/80" dangerouslySetInnerHTML={{ __html: quote.role }} />}
+									{/* {quote.name && <p className="text-16-med mb-1.5 text-white" dangerouslySetInnerHTML={{ __html: quote.name }} />}
+									{quote.role && <p className="text-16-med text-white/80" dangerouslySetInnerHTML={{ __html: quote.role }} />} */}
 								</div>
 								<div>
 									<div className="mb-[13px]">
