@@ -90,7 +90,7 @@ function Dock({ items, activeItem, setActiveItem }) {
 	);
 }
 
-function DockItem({ mouseX, label, icon, setActiveItem, index, isActive }) {
+function DockItem({ mouseX, label, icon, active_icon, setActiveItem, index, isActive }) {
 	const ref = useRef<HTMLButtonElement>(null);
 
 	const distance = useTransform(mouseX, (val: number) => {
@@ -103,8 +103,8 @@ function DockItem({ mouseX, label, icon, setActiveItem, index, isActive }) {
 	const widthTransform = useTransform(distance, [-activateZone, 0, activateZone], isActive ? [78, 78, 78] : [70, 78, 70]);
 	const heightTransform = useTransform(distance, [-activateZone, 0, activateZone], isActive ? [78, 78, 78] : [70, 78, 70]);
 
-	const widthTransformIcon = useTransform(distance, [-activateZone - 20, 0, activateZone - 20], isActive ? [50, 50, 50] : [20, 50, 20]);
-	const heightTransformIcon = useTransform(distance, [-activateZone - 20, 0, activateZone - 20], isActive ? [50, 50, 50] : [20, 50, 20]);
+	// const widthTransformIcon = useTransform(distance, [-activateZone - 20, 0, activateZone - 20], isActive ? [45, 45, 45] : [20, 45, 40]);
+	// const heightTransformIcon = useTransform(distance, [-activateZone - 20, 0, activateZone - 20], isActive ? [45, 45, 45] : [40, 45, 40]);
 
 	const springConfig = {
 		mass: 0.3,
@@ -117,8 +117,8 @@ function DockItem({ mouseX, label, icon, setActiveItem, index, isActive }) {
 	const width = useSpring(widthTransform, springConfig);
 	const height = useSpring(heightTransform, springConfig);
 
-	const widthIcon = useSpring(widthTransformIcon, springConfig);
-	const heightIcon = useSpring(heightTransformIcon, springConfig);
+	// const widthIcon = useSpring(widthTransformIcon, springConfig);
+	// const heightIcon = useSpring(heightTransformIcon, springConfig);
 
 	return (
 		<m.button
@@ -126,7 +126,7 @@ function DockItem({ mouseX, label, icon, setActiveItem, index, isActive }) {
 			ref={ref}
 			style={{ width, height }}
 			onMouseEnter={() => setActiveItem(index)}
-			className="aspect-square rounded-2xl_ bg-gray_ ring-1_ ring-inset_ ring-white/[0.08]_ relative flex max-w-[78px] items-center justify-center"
+			className="aspect-square relative flex max-w-[78px] items-center justify-center rounded-2xl bg-gray ring-1 ring-inset ring-white/[0.08]"
 		>
 			<AnimatePresence mode="wait">
 				{isActive && (
@@ -144,10 +144,33 @@ function DockItem({ mouseX, label, icon, setActiveItem, index, isActive }) {
 					</m.div>
 				)}
 			</AnimatePresence>
-			{/* <m.div style={{ width: widthIcon, height: heightIcon }} className="flex items-center justify-center"> */}
-			<WpImage image={icon} />
-			{/* <m.div style={{ width: widthIcon, height: heightIcon }} className="rounded-lg bg-white/[0.08]" /> */}
-			{/* </m.div> */}
+
+			<m.div initial={{ opacity: 1 }} animate={{ opacity: isActive ? 1 : 0.8 }} className="grid grid-cols-1 grid-rows-1">
+				<m.div
+					key="active-icon"
+					initial={{ opacity: 0 }}
+					animate={{ opacity: isActive ? 1 : 0 }}
+					transition={{
+						duration: 0.3,
+						ease: [0.32, 0.72, 0, 1],
+					}}
+					className="col-start-1 row-start-1 flex items-center justify-center"
+				>
+					<WpImage image={active_icon} />
+				</m.div>
+				<m.div
+					key="inactive-icon"
+					initial={{ opacity: 0 }}
+					animate={{ opacity: isActive ? 0 : 1 }}
+					transition={{
+						duration: 0.3,
+						ease: [0.32, 0.72, 0, 1],
+					}}
+					className="col-start-1 row-start-1 flex items-center justify-center"
+				>
+					<WpImage image={icon} />
+				</m.div>
+			</m.div>
 		</m.button>
 	);
 }
