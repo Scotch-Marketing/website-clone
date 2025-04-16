@@ -81,6 +81,16 @@ h6 {
 	@apply font-medium leading-[1.45] tracking-[-0.009375em];
 }
 
+.text-14 {
+	font-size: 0.875rem;
+	@apply leading-normal;
+}
+
+.text-14-med {
+	font-size: 0.875rem;
+	@apply font-medium leading-normal;
+}
+
 .text-13 {
 	font-size: 0.8125rem;
 	@apply leading-none;

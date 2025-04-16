@@ -1,23 +1,16 @@
 import { WpLinkType } from "~/types/wp";
+import Icon from "~/components/atoms/Icon";
 import React from "react";
 
 type TextLinkProps = {
 	link?: WpLinkType;
-	className?: string;
-	children?: React.ReactNode;
-	underlineColour?: "black" | "white";
 };
 
-function TextLink({ className = "", link, children, underlineColour = "black" }: TextLinkProps) {
+function TextLink({ link }: TextLinkProps) {
 	return (
-		<div className={`text-16px group inline-flex cursor-pointer select-none items-center leading-tight ${className}`}>
-			{(link?.title || children) && (
-				<div className="group-hover:text-orange inline-block font-bold text-inherit">
-					{link?.title && <span dangerouslySetInnerHTML={{ __html: link?.title }} />}
-					{!link?.title && children && children}
-					<div className={`group-hover:bg-orange mt-1 h-[2px] w-full rounded bg-black bg-${underlineColour} transition-colors duration-300 ease-in-out`} />
-				</div>
-			)}
+		<div className="text-15-med group flex items-center gap-x-2 !leading-[1.4] text-orange">
+			{link?.title && <span dangerouslySetInnerHTML={{ __html: link?.title }} />}
+			<Icon name="arrowRight" className="transition-transform duration-200 group-hover:translate-x-1" />
 		</div>
 	);
 }

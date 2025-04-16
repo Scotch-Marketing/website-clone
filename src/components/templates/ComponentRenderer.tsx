@@ -7,6 +7,7 @@ import Tabs from "~/components/organisms/Tabs";
 import List from "~/components/organisms/List";
 import ThenAndNow from "~/components/organisms/ThenAndNow";
 import Pos from "~/components/organisms/Pos";
+import Testimonial from "~/components/organisms/Testimonial";
 
 const componentMap = {
 	// content
@@ -19,6 +20,7 @@ const componentMap = {
 	list: List,
 	then_and_now: ThenAndNow,
 	pos: Pos,
+	testimonial: Testimonial,
 	// sliders
 };
 
