@@ -1,5 +1,6 @@
+import { ICON_MAP } from "~/assets/icons/icon-map";
 import { type SVGProps } from "react";
-import type { ICON_MAP, IconName } from "~/assets/icons/icon-map";
+import type { IconName } from "~/assets/icons/icon-map";
 
 export type IconBaseProps = Omit<IconProps, "name">;
 
