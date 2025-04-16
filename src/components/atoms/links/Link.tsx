@@ -6,9 +6,7 @@ import NextLink from "next/link";
 import clsx from "clsx";
 
 export type LinkProps = {
-	link?: WpLinkType & {
-		link?: WpLinkType;
-	};
+	link?: WpLinkType;
 	type?: string;
 	href?: string;
 	to?: string;

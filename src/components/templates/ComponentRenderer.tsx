@@ -8,6 +8,7 @@ import List from "~/components/organisms/List";
 import ThenAndNow from "~/components/organisms/ThenAndNow";
 import Pos from "~/components/organisms/Pos";
 import Testimonial from "~/components/organisms/Testimonial";
+import FeaturedResources from "~/components/organisms/FeaturedResources";
 
 const componentMap = {
 	// content
@@ -22,6 +23,7 @@ const componentMap = {
 	pos: Pos,
 	testimonial: Testimonial,
 	// sliders
+	featured_resources: FeaturedResources,
 };
 
 function ComponentRenderer({ components = [], pageId = null }) {

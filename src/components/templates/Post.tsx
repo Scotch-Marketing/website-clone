@@ -3,7 +3,7 @@ import type { WpPage } from "~/types/wp";
 
 export default function Post({ page }: { page: WpPage }) {
 	const { post_title, post_content } = page;
-
+	console.log(page);
 	return (
 		<>
 			{/* Example post page */}

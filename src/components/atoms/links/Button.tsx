@@ -6,7 +6,7 @@ import { motion, useAnimationControls } from "motion/react";
 type ButtonProps = {
 	link?: WpLinkType;
 	button?: {
-		background_color: "orange" | "white";
+		background_color: "orange" | "white" | "black";
 		size: "small" | "default";
 		icon?: "arrow";
 	};
@@ -71,6 +71,7 @@ function Button({ link, button, className = "", children, ...other }: ButtonProp
 		className,
 		backgroundColor === "orange" && "bg-orange ring-orange text-white",
 		backgroundColor === "white" && "bg-white ring-white text-black",
+		backgroundColor === "black" && "bg-black ring-black text-white",
 		buttonSize === "small" && "h-[35px] px-[19px]",
 		buttonSize === "default" && "h-[40px] px-[17px]",
 		hasIcon && "gap-x-2.5"
