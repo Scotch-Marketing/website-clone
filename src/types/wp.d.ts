@@ -64,7 +64,10 @@ export type WpHeaderNav = {
 
 export type WpFooterNav = {
 	items: {
-		link: WpLinkType;
+		heading: string;
+		links: {
+			link: WpLinkType;
+		}[];
 	}[];
 };
 
