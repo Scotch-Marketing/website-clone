@@ -1,7 +1,7 @@
 /* eslint-disable react/boolean-prop-naming */
-
 import React, { useState, HTMLProps } from "react";
 import Image from "next/image";
+import clsx from "clsx";
 
 export interface ImageProps {
 	url: string;
@@ -21,26 +21,15 @@ export interface WpImageProps extends HTMLProps<HTMLImageElement> {
 	onLoad?: () => void;
 }
 
-export default function WpImage({
-	image,
-	alt,
-	fill = false,
-	priority = false,
-	className = "",
-	setParentLoadingComplete,
-	onLoad,
-	max_width,
-	...props
-}: WpImageProps) {
+export default function WpImage({ image, alt, fill = false, priority = false, className = "", setParentLoadingComplete, onLoad, max_width }: WpImageProps) {
 	const [loadingComplete, setLoadingComplete] = useState(false);
 	if (!image?.url && !image?.src) return null;
 
 	const handleLoad = () => {
 		if (setParentLoadingComplete) {
 			setParentLoadingComplete(true);
-		} else {
-			setLoadingComplete(true);
 		}
+		setLoadingComplete(true);
 		if (onLoad) {
 			onLoad();
 		}
@@ -57,7 +46,7 @@ export default function WpImage({
 			<Image
 				{...imageProps}
 				fill
-				className={`${className} ${loadingComplete || onLoad ? "opacity-100" : "opacity-0"} transition-opacity duration-200`}
+				className={clsx(className, loadingComplete ? "opacity-100" : "opacity-0", "transition-opacity duration-200")}
 				priority={priority}
 				onLoad={handleLoad}
 				style={max_width ? { maxWidth: `${max_width}px` } : undefined}
@@ -70,7 +59,7 @@ export default function WpImage({
 			{...imageProps}
 			width={Number(image.width)}
 			height={Number(image.height)}
-			className={`${className} ${loadingComplete || onLoad ? "opacity-100" : "opacity-0"} transition-opacity duration-200`}
+			className={clsx(className, loadingComplete ? "opacity-100" : "opacity-0", "transition-opacity duration-200")}
 			priority={priority}
 			onLoad={handleLoad}
 			style={max_width ? { maxWidth: `${max_width}px`, width: "100%" } : undefined}

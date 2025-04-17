@@ -42,7 +42,7 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 			`}</style>
 
 			<Header options={pageProps.options} pageOptions={pageProps.page?.page_options} />
-
+			<div className="header-padding" />
 			<Component {...pageProps} />
 
 			<CallToAction options={pageProps.options} pageOptions={pageProps.page?.page_options} />

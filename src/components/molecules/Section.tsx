@@ -71,7 +71,6 @@ function Section(props: SectionProps) {
 	const {
 		components = [],
 		id = "",
-		index = 0,
 		classnames = "",
 		inner_spacing = "",
 		has_container = false,
@@ -94,7 +93,6 @@ function Section(props: SectionProps) {
 
 	return (
 		<section id={id} className={outerClasses}>
-			{index === 0 && <div className="header-padding" />}
 			{background?.decorations === "home" && <HomeMastheadDecorations />}
 			<div className={innerClasses}>
 				<ComponentRenderer components={components} />

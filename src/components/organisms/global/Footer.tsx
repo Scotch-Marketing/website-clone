@@ -29,7 +29,7 @@ export default function Footer({ options, pageOptions }: { options: WpOptions; p
 									{footer_nav?.items?.map(({ heading, links = [] }) => (
 										<div key={heading} className="min-w-[158px]">
 											<h3 className={clsx("text-13 font-body !leading-[1.5]", isDark ? "text-white/40" : "text-[#808080]")}>{heading}</h3>
-											<ul className="mt-[18px] space-y-3">{links?.map(({ link }) => <FooterLink link={link} />)}</ul>
+											<ul className="mt-[18px] space-y-3">{links?.map(({ link }, index) => <FooterLink link={link} key={`${link.url}-${index}`} />)}</ul>
 										</div>
 									))}
 								</nav>
@@ -45,9 +45,10 @@ export default function Footer({ options, pageOptions }: { options: WpOptions; p
 						>
 							<div className="flex gap-x-4 gap-y-4 max-sm:flex-col lg:gap-x-[86px]">
 								<div className="flex gap-x-4 lg:gap-x-[86px]">
-									{legal?.links?.map(({ link }) => (
+									{legal?.links?.map(({ link }, index) => (
 										<Link
 											href={link?.url}
+											key={`${link?.url}-${index}`}
 											dangerouslySetInnerHTML={{ __html: link?.title }}
 											className={clsx(
 												"text-13 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
