@@ -26,7 +26,7 @@ export default function Seo({ page }: SeoProps) {
 						description: page?.seo?.description || "",
 						images: [
 							{
-								url: page?.seo?.image || "https://scotchwp.wpenginepowered.com/wp-content/uploads/2025/04/OpenGraph.jpg",
+								url: page?.seo?.image || "https://scotchwp.wpenginepowered.com/wp-content/uploads/2025/04/OpenGraph-1.jpg",
 							},
 						],
 					}}
