@@ -96,7 +96,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 
 	const contentMaxWidthStyle = !breakpointCrossed && content_max_width ? maxWidthProps(content_max_width, text_alignment === "center") : null;
 
-	const hasLinks = links?.length > 0 && links[0]?.link?.link?.url?.length > 0;
+	const hasLinks = links?.length > 0 && links[0]?.link?.url?.length > 0;
 
 	return (
 		<div className={containerClasses}>
