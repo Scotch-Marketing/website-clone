@@ -41,7 +41,7 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 					--font-inter: ${inter.style.fontFamily};
 			`}</style>
 
-			<Header options={pageProps.options} />
+			<Header options={pageProps.options} pageOptions={pageProps.page?.page_options} />
 
 			<Component {...pageProps} />
 
