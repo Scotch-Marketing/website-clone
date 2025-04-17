@@ -9,6 +9,7 @@ import ThenAndNow from "~/components/organisms/ThenAndNow";
 import Pos from "~/components/organisms/Pos";
 import Testimonial from "~/components/organisms/Testimonial";
 import FeaturedResources from "~/components/organisms/FeaturedResources";
+import Faqs from "~/components/organisms/Faqs";
 
 const componentMap = {
 	// content
@@ -22,6 +23,7 @@ const componentMap = {
 	then_and_now: ThenAndNow,
 	pos: Pos,
 	testimonial: Testimonial,
+	faqs: Faqs,
 	// sliders
 	featured_resources: FeaturedResources,
 };

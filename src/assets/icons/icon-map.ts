@@ -11,6 +11,7 @@ export const ICON_MAP = {
 	arrowRight: createDynamicIcon("ArrowRight"),
 	arrowDown: createDynamicIcon("ArrowDown"),
 	arrowUp: createDynamicIcon("ArrowUp"),
+	caret: createDynamicIcon("Caret"),
 } as const;
 
 export type IconName = keyof typeof ICON_MAP;
