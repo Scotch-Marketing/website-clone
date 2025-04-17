@@ -45,8 +45,8 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 
 			<Component {...pageProps} />
 
-			<CallToAction options={pageProps.options} />
-			<Footer options={pageProps.options} />
+			<CallToAction options={pageProps.options} pageOptions={pageProps.page?.page_options} />
+			<Footer options={pageProps.options} pageOptions={pageProps.page?.page_options} />
 
 			{process.env.NEXT_PUBLIC_GTM_ID ? <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} /> : null}
 			<Script

@@ -117,3 +117,9 @@ h6 {
 		@apply font-semibold text-white;
 	}
 }
+
+.text-cta-overwrite {
+	.font-semibold.text-white {
+		@apply font-normal text-gray-40;
+	}
+}

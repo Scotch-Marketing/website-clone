@@ -47,6 +47,9 @@ export type WpPage = {
 	flexible_content: FlexibleContent[];
 	sections: FlexibleContent[];
 	seo: WpSeo;
+	page_options?: {
+		footer_background_color: "white" | "black";
+	};
 };
 
 export type WpSeo = {
@@ -84,6 +87,9 @@ export type WpOptions = {
 	call_to_action?: WpCallToAction;
 	legal?: {
 		content: string;
+		links: {
+			link: WpLinkType;
+		}[];
 	};
 	social_links?: {
 		icon: ImageProps;

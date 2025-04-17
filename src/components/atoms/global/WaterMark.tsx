@@ -1,4 +1,7 @@
-function WaterMark() {
+function WaterMark({ isDark = false }: { isDark?: boolean }) {
+	const fillColor = isDark ? "black" : "white";
+	const strokeColor = fillColor;
+
 	return (
 		<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38" fill="none">
 			<path
@@ -15,8 +18,8 @@ function WaterMark() {
 			/>
 			<path
 				d="M1.35065 0.920898H1V1.27154V36.5704V36.9209H1.35065H36.6495H37V36.5704V1.27154V0.920898H36.6495H1.35065ZM35.5982 35.5201H2.40195V2.32171H35.5982V35.5201Z"
-				fill="white"
-				stroke="white"
+				fill={fillColor}
+				stroke={strokeColor}
 				strokeWidth="0.788634"
 				strokeMiterlimit="10"
 			/>
