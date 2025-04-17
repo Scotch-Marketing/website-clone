@@ -15,8 +15,8 @@ function Numbered() {
 		<div>
 			<ReactPaginate
 				className="flex select-none items-center justify-start gap-x-2"
-				pageClassName="size-6 rounded flex text-black text-[0.875rem] items-center justify-center transition-colors duration-300 ring-1 ring-black hover:bg-black hover:text-white"
-				activeClassName="!text-white !bg-black"
+				pageClassName="size-6 rounded flex text-white text-[0.875rem] items-center justify-center transition-colors duration-300 ring-1 ring-white hover:bg-white hover:text-black"
+				activeClassName="!text-black !bg-white"
 				breakLabel="..."
 				breakClassName="w-7 flex justify-center"
 				initialPage={currentPage - 1}
@@ -43,7 +43,7 @@ function NavigationLabel({ isDisabled, direction }) {
 		<div
 			className={clsx(
 				direction === "previous" ? "mr-2" : "ml-2",
-				isDisabled ? "cursor-default text-black/60" : "transition-colors duration-300 hover:border-black hover:text-black/80"
+				isDisabled ? "cursor-default text-white/60" : "transition-colors duration-300 hover:border-white hover:text-white/80"
 			)}
 		>
 			{direction}

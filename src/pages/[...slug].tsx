@@ -32,12 +32,11 @@ export default function Template(data: TemplateProps) {
 	const Layout = postTypeLayouts[page?.post_type] || postTypeLayouts.page;
 
 	return (
-		<>
+		<ListingRenderer listingContext={listingContext}>
 			<Seo page={page} />
 			<Layout page={page} />
-			{listingContext && Object.keys(listingContext).length > 0 && <ListingRenderer listingContext={listingContext} />}
 			<WpHotkey id={page?.ID} />
-		</>
+		</ListingRenderer>
 	);
 }
 

@@ -24,14 +24,14 @@ function CategoryList() {
 			<div className="md:hidden">
 				<Select items={categories.map((category) => ({ value: category.url, name: category.name }))} activeValue={activeSlug} onChange={handleCategoryChange} />
 			</div>
-			<div className="hidden md:flex md:gap-x-1.5">
+			<div className="hidden md:flex md:flex-col md:gap-x-1.5">
 				{categories.map((category) => (
 					<Link
 						key={category.slug}
 						href={category.url}
-						className={clsx("relative isolate overflow-hidden rounded-xl px-6 py-3 text-[1rem]", isActive(category.slug) ? "text-white" : "text-black")}
+						className={clsx("relative isolate overflow-hidden rounded-xl px-6 py-3 text-[1rem]", isActive(category.slug) ? "text-black" : "text-white/80")}
 					>
-						{isActive(category.slug) && <div className="absolute inset-0 -z-10 bg-black" />}
+						{isActive(category.slug) && <div className="absolute inset-0 -z-10 bg-white" />}
 						{category.name}
 					</Link>
 				))}
