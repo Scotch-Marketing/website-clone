@@ -34,7 +34,7 @@ function ExtendedTestimonial({ acf: { quote, author, stat, company } }) {
 							dangerouslySetInnerHTML={{ __html: stat?.stat }}
 						/>
 						<div className="ml-1 mt-4 flex size-5 items-center justify-center rounded-full bg-orange">
-							<Icon name={direction === "up" ? "arrowUp" : direction === "down" ? "arrowDown" : null} />
+							<Icon name={direction === "up" ? "arrowUp" : direction === "down" ? "arrowDown" : null} className="text-black" />
 						</div>
 					</div>
 					<div className="text-15-med mt-1 !leading-[1.5] !tracking-normal text-white" dangerouslySetInnerHTML={{ __html: stat?.support_content }} />
