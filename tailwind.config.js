@@ -30,6 +30,9 @@ module.exports = {
 				xs: "400px",
 				mdx: "880px",
 			},
+			spacing: {
+				164: "10.25rem",
+			},
 		},
 	},
 	plugins: [require("@tailwindcss/typography"), require("@tailwindcss/aspect-ratio"), require("@tailwindcss/forms")],
