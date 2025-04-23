@@ -6,6 +6,7 @@ import FocusCardsAccordion from "~/components/organisms/FocusCardsAccordion";
 import List from "~/components/organisms/List";
 import LogosAndText from "~/components/organisms/LogosAndText";
 import Pos from "~/components/organisms/Pos";
+import ShowcaseScrollerNav from "~/components/organisms/ShowcaseScrollerNav";
 import Tabs from "~/components/organisms/Tabs";
 import Testimonial from "~/components/organisms/Testimonial";
 import TextCard from "~/components/molecules/TextCard";
@@ -21,6 +22,7 @@ const componentMap = {
 	list: List,
 	logos_and_text: LogosAndText,
 	pos: Pos,
+	showcase_scroller_nav: ShowcaseScrollerNav,
 	tabs: Tabs,
 	testimonial: Testimonial,
 	text_card: (props) => <TextCard {...props.text_card} />,
