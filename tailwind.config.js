@@ -9,6 +9,7 @@ module.exports = {
 				gray: {
 					DEFAULT: "#141413",
 					5: "#111111",
+					7: "#EDEDED",
 					10: "#1A1A1A",
 					30: "#3E3E3E",
 					40: "#666666",
