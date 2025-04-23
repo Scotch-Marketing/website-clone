@@ -12,6 +12,7 @@ $responsive_size_modifier_large: 0.5;
 html {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	scroll-behavior: smooth;
 }
 
 body {
@@ -88,13 +89,13 @@ h6 {
 }
 
 .text-15 {
-	font-size: 0.9375rem;
+	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
 	@apply leading-[1.5] tracking-[-0.009375em];
 }
 
 .text-15-med {
-	font-size: 0.9375rem;
-	@apply font-medium leading-[1.45] tracking-[-0.009375em];
+	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
+	@apply font-medium leading-[1.5] tracking-[-0.009375em];
 }
 
 .text-14 {
