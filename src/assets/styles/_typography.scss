@@ -28,42 +28,57 @@ h6 {
 }
 
 .text-h1 {
-	@include clamp("font-size", rem(34px), rem(54px), $xxxs, $lg);
+	@include clamp("font-size", rem(34px), rem(54px), $md, $xl);
 	@apply leading-[1.1];
 }
 
+// .text-h2 {
+// 	font-size: clamp(1.875rem, 1.4684rem + 1.8072vw, 2.625rem);
+// 	@apply leading-[1.1];
+// }
+
+// .text-h3 {
+// 	font-size: clamp(1.75rem, 1.4111rem + 1.506vw, 2.375rem);
+// 	@apply leading-[1.25];
+// }
+
+// .text-h4 {
+// 	font-size: clamp(1.5rem, 1.1611rem + 1.506vw, 2.125rem);
+// 	@apply font-semibold leading-[1.17];
+// }
+
 .text-h2 {
-	font-size: clamp(1.875rem, 1.4684rem + 1.8072vw, 2.625rem);
+	@include clamp("font-size", rem(30px), rem(42px), $md, $xl);
 	@apply leading-[1.1];
 }
 
 .text-h3 {
-	font-size: clamp(1.75rem, 1.4111rem + 1.506vw, 2.375rem);
+	@include clamp("font-size", rem(28px), rem(38px), $md, $xl);
 	@apply leading-[1.25];
 }
 
 .text-h4 {
-	font-size: clamp(1.5rem, 1.1611rem + 1.506vw, 2.125rem);
+	@include clamp("font-size", rem(24px), rem(34px), $md, $xl);
 	@apply font-semibold leading-[1.17];
 }
 
 .text-18 {
-	@include clamp("font-size", rem(16px), rem(18px), $md, $lg);
+	@include clamp("font-size", rem(16px), rem(18px), $md, $xl);
 	@apply font-body leading-[1.45] tracking-[-0.01125em];
 }
 
 .text-18-med {
-	@include clamp("font-size", rem(16px), rem(18px), $md, $lg);
+	@include clamp("font-size", rem(16px), rem(18px), $md, $xl);
 	@apply font-body font-medium leading-[1.5];
 }
 
 .text-16 {
-	font-size: 1rem;
+	@include clamp("font-size", rem(15px), rem(16px), $md, $xl);
 	@apply leading-[1.45] tracking-[-0.01em];
 }
 
 .text-16-med {
-	font-size: 1rem;
+	@include clamp("font-size", rem(15px), rem(16px), $md, $xl);
 	@apply font-medium leading-[1.1];
 }
 
@@ -76,6 +91,7 @@ h6 {
 	font-size: 0.9375rem;
 	@apply leading-[1.5] tracking-[-0.009375em];
 }
+
 .text-15-med {
 	font-size: 0.9375rem;
 	@apply font-medium leading-[1.45] tracking-[-0.009375em];
