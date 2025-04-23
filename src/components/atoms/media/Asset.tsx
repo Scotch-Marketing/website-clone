@@ -1,5 +1,5 @@
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
-import WpImage from "~/components/atoms/media/WpImage";
+import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
 import React, { useEffect, useState } from "react";
 import clsx from "clsx";
 
@@ -8,25 +8,44 @@ import clsx from "clsx";
 
 // const RivePlayer = dynamic(() => import("~/components/elements/media/RivePlayer"), { ssr: false });
 
+export type AssetProps = {
+	type: "image";
+	image?: ImageAssetProps;
+	isFill?: boolean;
+	className?: string;
+};
+
+// Todo - Revisit this???
 const ASSETS_COMPONENT_MAP = {
-	image: (props) => <ImageWrapper {...props} />,
+	image: (props) => <ImageAsset {...props} />,
 	// rive: (props) => <RivePlayer {...props} />,
 };
 
-function Asset(props) {
-	const { type, className, ...restProps } = props;
+export default function Asset(props: AssetProps) {
+	const { type = "image", className = "", ...restProps } = props;
 
 	const Component = ASSETS_COMPONENT_MAP[type];
 
 	return Component ? <Component className={className} {...restProps} /> : null;
 }
 
-export default Asset;
+type ImageAssetProps = {
+	image?: {
+		image?: ImageProps;
+		has_mobile_image?: boolean;
+		mobile_image?: ImageProps;
+		max_width?: number;
+	};
+	className?: string;
+	isFill?: boolean;
+	isPriority?: boolean;
+	isCentered?: boolean;
+};
 
-function ImageWrapper(props) {
-	const { image, className = "", fill = false, priority = false, isCentered = false } = props;
-	const breakpointCrossed = useBreakpointCrossed(768);
+function ImageAsset({ image, className = "", isFill = false, isPriority = false, isCentered = false }: ImageAssetProps) {
 	const [dynamicImage, setDynamicImage] = useState(image?.image);
+	const breakpointCrossed = useBreakpointCrossed(768);
+
 	useEffect(() => {
 		if (breakpointCrossed && image?.has_mobile_image) {
 			setDynamicImage(image?.mobile_image);
@@ -35,5 +54,5 @@ function ImageWrapper(props) {
 		}
 	}, [breakpointCrossed]);
 
-	return <WpImage fill={fill} image={dynamicImage} priority={priority} className={clsx(className, isCentered && "mx-auto")} max_width={image?.max_width} />;
+	return <WpImage fill={isFill} image={dynamicImage} priority={isPriority} className={clsx(className, isCentered && "mx-auto")} max_width={image?.max_width} />;
 }
