@@ -1,6 +1,6 @@
 import { SectionProps } from "~/types/wp";
 import ComponentRenderer from "~/components/templates/ComponentRenderer";
-import React from "react";
+import React, { createContext, useContext } from "react";
 import clsx from "clsx";
 
 import Dynamic from "next/dynamic";
@@ -67,6 +67,16 @@ const getSectionPaddingClasses = ({ paddingTop, paddingBottom }) => {
 	return `${top} ${bottom}`;
 };
 
+const SectionContext = createContext<{ backgroundColor: string } | null>(null);
+
+export function useSectionContext() {
+	const context = useContext(SectionContext);
+	if (context === undefined || context === null) {
+		return { backgroundColor: "black" };
+	}
+	return context;
+}
+
 function Section(props: SectionProps) {
 	const {
 		components = [],
@@ -92,13 +102,15 @@ function Section(props: SectionProps) {
 	const innerClasses = clsx([has_container && "container", getComponentSpacingClasses(inner_spacing)]);
 
 	return (
-		<section id={id} className={outerClasses}>
-			{background?.decorations === "home" && <HomeMastheadDecorations />}
-			<div className={innerClasses}>
-				<ComponentRenderer components={components} />
-			</div>
-			{has_border_bottom && <div className="absolute inset-x-0 bottom-0 mx-5 h-px max-w-[1210px] bg-gray-outline xl:mx-auto" />}
-		</section>
+		<SectionContext.Provider value={{ backgroundColor: background?.background_color }}>
+			<section id={id} className={outerClasses}>
+				{background?.decorations === "home" && <HomeMastheadDecorations />}
+				<div className={innerClasses}>
+					<ComponentRenderer components={components} />
+				</div>
+				{has_border_bottom && <div className="absolute inset-x-0 bottom-0 mx-5 h-px max-w-[1210px] bg-gray-outline xl:mx-auto" />}
+			</section>
+		</SectionContext.Provider>
 	);
 }
 
