@@ -73,14 +73,16 @@ h6 {
 	@apply font-body font-medium leading-[1.5];
 }
 
+// Todo - check all cases match - leading and tracking
 .text-16 {
 	@include clamp("font-size", rem(15px), rem(16px), $md, $xl);
-	@apply leading-[1.45] tracking-[-0.01em];
+	@apply leading-[1.5] tracking-[0.08px];
 }
 
+// Todo - check all cases match - leading and tracking
 .text-16-med {
 	@include clamp("font-size", rem(15px), rem(16px), $md, $xl);
-	@apply font-medium leading-[1.1];
+	@apply font-medium leading-[1.5] tracking-[0.16px];
 }
 
 .text-sub {
@@ -93,9 +95,10 @@ h6 {
 	@apply leading-[1.5] tracking-[-0.009375em];
 }
 
+// Todo - check all cases match - tracking
 .text-15-med {
 	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
-	@apply font-medium leading-[1.5] tracking-[-0.009375em];
+	@apply font-medium leading-[1.5];
 }
 
 .text-14 {
