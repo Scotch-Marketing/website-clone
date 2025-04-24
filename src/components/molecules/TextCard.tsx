@@ -17,9 +17,10 @@ export type TextCardProps = {
 	className?: string;
 	icon?: ImageProps;
 	options?: {
+		section_max_width?: number;
+		y_spacings?: number;
 		text_alignment?: "left" | "center" | "right";
 		has_mobile_text_alignment?: boolean;
-		y_spacings?: number;
 		subheading_tag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
 		heading_tag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
 		heading_font_size?: string;
@@ -59,9 +60,10 @@ const getAlignmentClasses = (has_mobile_text_alignment: boolean, text_alignment:
 
 function TextCard({ announcement = {}, subheading = "", heading = "", content = "", links = [], className = "", icon, options = {} }: TextCardProps) {
 	const {
+		section_max_width = "",
+		y_spacings = 20,
 		text_alignment = "left",
 		has_mobile_text_alignment = false,
-		y_spacings = 20,
 		subheading_tag = "h2",
 		heading_tag = "h2",
 		heading_font_size = "h2",
@@ -73,6 +75,8 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 	} = options;
 
 	const breakpointCrossed = useBreakpointCrossed();
+
+	const sectionMaxWidthStyle = !breakpointCrossed && section_max_width ? maxWidthProps(section_max_width, text_alignment === "center") : null;
 
 	const spacingStyles = {
 		16: "gap-y-4",
@@ -96,10 +100,10 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 
 	const contentMaxWidthStyle = !breakpointCrossed && content_max_width ? maxWidthProps(content_max_width, text_alignment === "center") : null;
 
-	const hasLinks = links?.length > 0 && links[0]?.link?.url?.length > 0;
+	const hasLinks = links?.length > 0 && links[0]?.link?.link?.url?.length > 0;
 
 	return (
-		<div className={containerClasses}>
+		<div className={containerClasses} {...sectionMaxWidthStyle}>
 			{has_announcement && (
 				<div
 					className={clsx(
