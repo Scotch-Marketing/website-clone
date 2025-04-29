@@ -9,14 +9,22 @@
 	max-width: 1216px;
 }
 
+.container-max-width-1400 {
+	max-width: 1400px;
+}
+
 .container-padding {
-	@apply px-5 lg:px-8;
+	@apply px-5 md:px-8;
 }
 
 .container {
 	@extend .container-base;
 	@extend .container-max-width-1216;
 	@extend .container-padding;
+
+	&-lg {
+		@extend .container-max-width-1400;
+	}
 
 	.container {
 		padding-left: 0 !important;
