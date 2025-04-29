@@ -1,0 +1,65 @@
+import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
+import highlightTextContent from "~/utils/highlightTextContent";
+import Icon from "~/components/atoms/Icon";
+import Asset, { AssetProps } from "~/components/atoms/media/Asset";
+import React from "react";
+
+export type TwoColumnTextAndAssetProps = {
+	text_card?: TextCardProps;
+	asset?: AssetProps;
+};
+
+export default function TwoColumnTextAndAsset({ text_card = { heading: "", snippets: [] }, asset }: TwoColumnTextAndAssetProps) {
+	const isBreakpointPassed = useBreakpointCrossed(640);
+
+	return (
+		<div className="flex flex-col items-center justify-between gap-8 sm:flex-row">
+			<div className="w-full sm:w-2/5 sm:max-w-[25.625rem]">
+				<TextCard {...text_card} asset={asset} isBreakpointPassed={isBreakpointPassed} />
+			</div>
+
+			{!isBreakpointPassed && (
+				<div className="max-w-[33rem] flex-1">
+					<Asset {...asset} />
+				</div>
+			)}
+		</div>
+	);
+}
+
+type TextCardProps = {
+	heading?: string;
+	snippets?: {
+		snippet?: string;
+	}[];
+	asset?: AssetProps;
+	isBreakpointPassed?: boolean;
+};
+
+function TextCard({ heading = "", snippets = [], asset, isBreakpointPassed = false }: TextCardProps) {
+	return (
+		<div className="flex flex-col xl:min-h-[30.3125rem]">
+			<h3 className="text-h5 w-full sm:max-w-[22.5rem]" dangerouslySetInnerHTML={{ __html: heading }} />
+
+			{isBreakpointPassed && (
+				<div className="mt-8">
+					<Asset {...asset} />
+				</div>
+			)}
+
+			<div className="mt-auto w-full space-y-4 pt-6 mdx:max-w-[24.25rem] lg:space-y-7 lg:pt-10">
+				{snippets.map(({ snippet = "" }, index) => (
+					<div key={`snippet-${index}`} className="flex items-start gap-x-2 sm:gap-x-2.5 lg:gap-x-4">
+						<div className="mt-[0.1875rem] flex aspect-[1/1] w-4 shrink-0 items-center justify-center rounded-md bg-orange text-white lg:mt-1">
+							<Icon name="checkMark" />
+						</div>
+
+						{snippet && (
+							<p className="text-15 flex-1 text-gray-40" dangerouslySetInnerHTML={{ __html: highlightTextContent(snippet, "text-black font-medium") }} />
+						)}
+					</div>
+				))}
+			</div>
+		</div>
+	);
+}

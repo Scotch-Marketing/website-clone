@@ -28,7 +28,7 @@ export default function FeaturedAssetAndSnippets({ heading = "", asset, snippets
 								</div>
 
 								{snippet && (
-									<p className="text-15 flex-1 text-gray-60" dangerouslySetInnerHTML={{ __html: highlightTextContent(snippet, "text-black font-medium") }} />
+									<p className="text-15 flex-1 text-gray-40" dangerouslySetInnerHTML={{ __html: highlightTextContent(snippet, "text-black font-medium") }} />
 								)}
 							</div>
 						))}

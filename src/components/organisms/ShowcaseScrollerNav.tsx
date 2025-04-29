@@ -1,11 +1,17 @@
-import { ThreeColumnTilesProps } from "~/components/organisms/ThreeColumnTiles";
-import { FeaturedAssetAndSnippetsProps } from "~/components/organisms/FeaturedAssetAndSnippets";
-import React, { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
+import { ThreeColumnTilesProps } from "~/components/organisms/contentBlocks/ThreeColumnTiles";
+import { FeaturedAssetAndSnippetsProps } from "~/components/organisms/contentBlocks/FeaturedAssetAndSnippets";
+import { TwoColumnTextAndAssetProps } from "~/components/organisms/contentBlocks/TwoColumnTextAndAsset";
+import { TwoColumnCardAndTileProps } from "~/components/organisms/contentBlocks/TwoColumnCardAndTile";
+import DotLabel from "~/components/atoms/global/DotLabel";
 import { useInView } from "motion/react";
+import dynamic from "next/dynamic";
+import React, { useEffect, useRef, useState } from "react";
 
-const FeaturedAssetAndSnippets = dynamic(() => import("~/components/organisms/FeaturedAssetAndSnippets"));
-const ThreeColumnTiles = dynamic(() => import("~/components/organisms/ThreeColumnTiles"));
+const FeaturedAssetAndSnippets = dynamic(() => import("~/components/organisms/contentBlocks/FeaturedAssetAndSnippets"));
+const ThreeColumnTiles = dynamic(() => import("~/components/organisms/contentBlocks/ThreeColumnTiles"));
+const TwoColumnTextAndAsset = dynamic(() => import("~/components/organisms/contentBlocks/TwoColumnTextAndAsset"));
+const TwoColumnCardAndTile = dynamic(() => import("~/components/organisms/contentBlocks/TwoColumnCardAndTile"));
 
 type ShowcaseScrollerNavProps = {
 	layout_blocks: LayoutBlockProps[];
@@ -22,10 +28,10 @@ export default function ShowcaseScrollerNav({ layout_blocks = [] }: ShowcaseScro
 	if (layout_blocks.length === 0) return null;
 
 	return (
-		<div className="flex items-start gap-x-11">
+		<div className="items-start gap-11 lg:flex">
 			<NavList items={layout_blocks.map(({ label }) => label)} activeIndex={activeLayoutBlock} onItemClick={handleNavBtnClick} />
 
-			<div className="flex-1 space-y-16 md:space-y-24 lg:space-y-164">
+			<div className="w-full flex-1 space-y-14 md:space-y-24 lg:space-y-164">
 				{layout_blocks.map((layoutBlock, index) => (
 					<LayoutBlock
 						key={`layoutBlock-${index}`}
@@ -51,14 +57,15 @@ type NavListProps = {
 // Todo - nav list into select on mobile
 function NavList({ items, activeIndex, onItemClick }: NavListProps) {
 	return (
-		<ul className="sticky top-20 hidden w-1/6 max-w-[10.25rem] shrink-0 space-y-3 lg:block">
+		<ul className="sticky top-20 w-1/6 max-w-[10.25rem] shrink-0 space-y-3 max-lg:hidden">
 			{items.map((label, index) => {
 				const isActive = activeIndex === index;
+
 				return (
 					<li key={`navItem-${index}`} className="text-16-med text-gray-60">
 						<button
 							type="button"
-							aria-label={`Navigate to "${label}" section`}
+							aria-label="Navigate to section"
 							className={`group relative transition-[transform,color] duration-300 hover:text-black ${isActive ? "translate-x-[1.1875rem] text-black" : ""}`}
 							onClick={() => onItemClick(index)}
 						>
@@ -67,6 +74,7 @@ function NavList({ items, activeIndex, onItemClick }: NavListProps) {
 									isActive ? "opacity-100" : "opacity-0"
 								}`}
 							/>
+
 							<div>{label}</div>
 						</button>
 					</li>
@@ -78,17 +86,28 @@ function NavList({ items, activeIndex, onItemClick }: NavListProps) {
 
 type LayoutBlockProps = {
 	label: string;
-	layout: "featuredAssetAndSnippets" | "threeColumnTiles";
+	layout: "featuredAssetAndSnippets" | "threeColumnTiles" | "twoColumnTextAndAsset" | "twoColumnCardAndTile";
 	featured_asset_and_snippets?: FeaturedAssetAndSnippetsProps;
 	three_column_tiles?: ThreeColumnTilesProps;
+	two_column_text_and_asset?: TwoColumnTextAndAssetProps;
+	two_column_card_and_tile?: TwoColumnCardAndTileProps;
 	index?: number;
 	setActiveLayoutBlock?: (index: number) => void;
 	sectionRef?: (el: HTMLDivElement | null) => void;
 };
 
-function LayoutBlock({ layout, three_column_tiles, featured_asset_and_snippets, sectionRef, index, setActiveLayoutBlock }: LayoutBlockProps) {
+function LayoutBlock({
+	layout,
+	label,
+	three_column_tiles,
+	featured_asset_and_snippets,
+	two_column_text_and_asset,
+	two_column_card_and_tile,
+	sectionRef,
+	index,
+	setActiveLayoutBlock,
+}: LayoutBlockProps) {
 	const ref = useRef<HTMLDivElement | null>(null);
-
 	const isInView = useInView(ref, {
 		amount: 0.5,
 		once: false,
@@ -106,6 +125,10 @@ function LayoutBlock({ layout, three_column_tiles, featured_asset_and_snippets, 
 		content = <FeaturedAssetAndSnippets {...featured_asset_and_snippets} />;
 	} else if (layout === "threeColumnTiles") {
 		content = <ThreeColumnTiles {...three_column_tiles} />;
+	} else if (layout === "twoColumnTextAndAsset") {
+		content = <TwoColumnTextAndAsset {...two_column_text_and_asset} />;
+	} else if (layout === "twoColumnCardAndTile") {
+		content = <TwoColumnCardAndTile {...two_column_card_and_tile} />;
 	} else {
 		content = <div dangerouslySetInnerHTML={{ __html: "Layout Block does not exist" }} />;
 	}
@@ -116,8 +139,13 @@ function LayoutBlock({ layout, three_column_tiles, featured_asset_and_snippets, 
 				ref.current = el;
 				if (sectionRef) sectionRef(el);
 			}}
+			className="flex flex-col gap-y-5"
 		>
-			{content}
+			<div className="lg:hidden">
+				<DotLabel label={label} />
+			</div>
+
+			<div>{content}</div>
 		</div>
 	);
 }
