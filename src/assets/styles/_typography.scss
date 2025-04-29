@@ -1,4 +1,3 @@
-$xxxs: rem(320px);
 $xxs: rem(400px);
 $xs: rem(480px);
 $sm: rem(640px);
@@ -29,7 +28,7 @@ h6 {
 }
 
 .text-h1 {
-	@include clamp("font-size", rem(34px), rem(54px), $md, $xl);
+	@include clamp("font-size", rem(36px), rem(54px), $md, $xl);
 	@apply leading-[1.1];
 }
 
@@ -49,50 +48,59 @@ h6 {
 // }
 
 .text-h2 {
-	@include clamp("font-size", rem(30px), rem(42px), $md, $xl);
-	@apply leading-[1.1];
+	@include clamp("font-size", rem(28px), rem(48px), $md, $xl);
+	@apply leading-[1.125];
 }
 
 .text-h3 {
-	@include clamp("font-size", rem(28px), rem(38px), $md, $xl);
-	@apply leading-[1.25];
+	@include clamp("font-size", rem(26px), rem(42px), $md, $xl);
+	@apply leading-[1.1];
 }
 
 .text-h4 {
-	@include clamp("font-size", rem(24px), rem(34px), $md, $xl);
+	@include clamp("font-size", rem(24px), rem(38px), $md, $xl);
+	@apply leading-[1.25];
+}
+
+.text-h5 {
+	@include clamp("font-size", rem(22px), rem(34px), $md, $xl);
 	@apply font-semibold leading-[1.17];
 }
 
 .text-18 {
-	@include clamp("font-size", rem(16px), rem(18px), $md, $xl);
-	@apply font-body leading-[1.45] tracking-[-0.01125em];
+	@include clamp("font-size", rem(15px), rem(18px), $md, $xl);
+	@apply leading-[1.45] tracking-[-0.18px];
 }
 
 .text-18-med {
-	@include clamp("font-size", rem(16px), rem(18px), $md, $xl);
-	@apply font-body font-medium leading-[1.5];
+	@include clamp("font-size", rem(15px), rem(18px), $md, $xl);
+	@apply font-medium leading-[1.5];
+}
+
+%text-16-shared {
+	@apply leading-[1.5] tracking-[0.08px];
 }
 
 // Todo - check all cases match - leading and tracking
 .text-16 {
 	@include clamp("font-size", rem(15px), rem(16px), $md, $xl);
-	@apply leading-[1.5] tracking-[0.08px];
+	@extend %text-16-shared;
+}
+
+.text-16-mobSmaller {
+	@include clamp("font-size", rem(13px), rem(16px), $md, $xl);
+	@extend %text-16-shared;
 }
 
 // Todo - check all cases match - leading and tracking
 .text-16-med {
-	@include clamp("font-size", rem(15px), rem(16px), $md, $xl);
-	@apply font-medium leading-[1.5] tracking-[0.16px];
-}
-
-.text-sub {
-	font-size: 0.9375rem;
-	@apply font-body font-medium leading-[1.5] tracking-[-0.009375em];
+	@extend .text-16;
+	@apply font-medium tracking-[0.16px];
 }
 
 .text-15 {
 	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
-	@apply leading-[1.5] tracking-[-0.009375em];
+	@apply leading-[1.5] tracking-[0.075px];
 }
 
 // Todo - check all cases match - tracking
@@ -121,6 +129,11 @@ h6 {
 	@apply font-medium leading-none;
 }
 
+.text-sub {
+	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
+	@apply font-medium leading-[1.5] tracking-[0.075px];
+}
+
 .text-btn {
 	font-size: 0.9375rem;
 	@apply font-heading font-semibold leading-[1.4] tracking-[0.01875em];
@@ -129,6 +142,19 @@ h6 {
 .prose {
 	max-width: 100%;
 	color: inherit;
+}
+
+// Todo - Make these tailwind colors?
+.bg-white {
+	.prose {
+		color: #333333;
+	}
+}
+
+.bg-black {
+	.prose {
+		@apply text-gray-50;
+	}
 }
 
 .content {
