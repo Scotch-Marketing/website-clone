@@ -8,6 +8,7 @@ export type SectionProps = {
 	classnames?: string;
 	inner_spacing?: string;
 	has_container?: boolean;
+	container_size?: "default" | "large";
 	overflow?: boolean;
 	background?: {
 		background_color?: string;

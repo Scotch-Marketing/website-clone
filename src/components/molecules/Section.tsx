@@ -11,40 +11,33 @@ const HomeMastheadDecorations = Dynamic(() => import("~/components/atoms/decorat
 
 const paddingSizes = {
 	top: {
-		0: "",
-		12: "pt-3",
-		16: "md:pt-4",
-		64: "pt-12 md:pt-16",
-		72: "pt-12 md:pt-[72px]",
-		80: "pt-12 md:pt-20",
-		134: "pt-12 md:pt-[134px]",
-		144: "pt-16 md:pt-36",
-		164: "pt-20 md:pt-36 lg:pt-[164px]",
+		none: "pt-0",
+		extraSmall: "pt-8 md:pt-10",
+		small: "pt-12 md:pt-16 lg:pt-88",
+		medium: "pt-12 md:pt-16 lg:pt-32",
+		large: "pt-14 md:pt-20 lg:pt-36",
+		extraLarge: "pt-14 md:pt-24 lg:pt-164",
 	},
 	bottom: {
-		0: "",
-		12: "pb-3",
-		64: "pb-12 md:pb-16",
-		72: "pb-12 md:pb-[72px]",
-		80: "pb-12 md:pb-20",
-		134: "pb-12 md:pb-[134px]",
-		144: "pb-16 md:pb-36",
-		164: "pb-20 md:pb-36 lg:pb-[164px]",
+		none: "pb-0",
+		extraSmall: "pb-8 md:pb-10",
+		small: "pb-12 md:pb-16 lg:pb-88",
+		medium: "pb-12 md:pb-16 lg:pb-32",
+		large: "pb-14 md:pb-20 lg:pb-36",
+		extraLarge: "pb-14 md:pb-24 lg:pb-164",
 	},
 };
 
 const getComponentSpacingClasses = (inner_spacing = "default") => {
 	switch (inner_spacing) {
-		case "32":
-			return "space-y-8";
-		case "46":
-			return "space-y-10 md:space-y-[46px]";
-		case "58":
-			return "space-y-10 md:space-y-[58px]";
-		case "75":
-			return "space-y-12 md:space-y-[75px]";
-		case "101":
-			return "space-y-12 md:space-y-[84px]";
+		case "small":
+			return "space-y-8 md:space-y-12 lg:space-y-52";
+		case "medium":
+			return "space-y-12 md:space-y-14 lg:space-y-24";
+		case "large":
+			return "space-y-14 md:space-y-16 lg:space-y-32";
+		case "extraLarge":
+			return "space-y-14 md:space-y-24 lg:space-y-164";
 		default:
 			return "";
 	}
@@ -84,12 +77,18 @@ function Section(props: SectionProps) {
 		classnames = "",
 		inner_spacing = "",
 		has_container = false,
+		container_size = "default",
 		overflow = false,
 		background,
 		padding_top = "medium",
 		padding_bottom = "medium",
 		has_border_bottom = false,
 	} = props;
+
+	const containerSizeMap = {
+		default: "",
+		large: "container-lg",
+	};
 
 	// Set section outer classes
 	const outerClasses = clsx("relative isolate", classnames, [
@@ -99,7 +98,7 @@ function Section(props: SectionProps) {
 	]);
 
 	// Set section inner classes
-	const innerClasses = clsx([has_container && "container", getComponentSpacingClasses(inner_spacing)]);
+	const innerClasses = clsx([has_container && clsx("container", containerSizeMap[container_size]), getComponentSpacingClasses(inner_spacing)]);
 
 	return (
 		<SectionContext.Provider value={{ backgroundColor: background?.background_color }}>
