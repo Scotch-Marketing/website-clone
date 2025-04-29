@@ -52,7 +52,7 @@ function ExtendedTestimonial({ acf: { quote, author, stat, company } }) {
 			<div
 				className={clsx(
 					"flex flex-1 justify-between gap-x-20 gap-y-10 border-t max-lg:pt-8 max-sm:flex-col",
-					sectionBackgroundColor === "white" ? "border-gray-7" : "border-white/20"
+					sectionBackgroundColor === "white" ? "border-gray-100" : "border-white/20"
 				)}
 			>
 				<div className="pt-8 lg:pl-10 xl:pl-20 xl:pt-[97px]">

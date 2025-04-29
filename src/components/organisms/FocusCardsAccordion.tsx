@@ -40,7 +40,7 @@ export default function FocusCardsAccordion({ heading = "", accordion = { subhea
 						<Icon name="arrowDown" />
 					</div>
 
-					<div className="border-t border-gray-7">
+					<div className="border-t border-gray-100">
 						{accordion?.items?.map((item, index) => (
 							<AccordionItem
 								key={`accordionItem-${index}`}
@@ -162,7 +162,7 @@ function AccordionItem({
 	if (!link?.url || !content) return null;
 
 	return (
-		<motion.div initial={false} animate={buttonAnimate} transition={transition} className="border-b border-gray-7 will-change-transform">
+		<motion.div initial={false} animate={buttonAnimate} transition={transition} className="border-b border-gray-100 will-change-transform">
 			<AccordionItemButton
 				isBelowLaptop={isBelowLaptop}
 				href={link?.url}
