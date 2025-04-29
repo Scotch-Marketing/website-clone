@@ -12,6 +12,8 @@ export type AssetProps = {
 	type: "image";
 	image?: ImageAssetProps;
 	isFill?: boolean;
+	isPriority?: boolean;
+	isRounded?: boolean;
 	className?: string;
 };
 
@@ -40,9 +42,10 @@ type ImageAssetProps = {
 	isFill?: boolean;
 	isPriority?: boolean;
 	isCentered?: boolean;
+	isRounded?: boolean;
 };
 
-function ImageAsset({ image, className = "", isFill = false, isPriority = false, isCentered = false }: ImageAssetProps) {
+function ImageAsset({ image, className = "", isFill = false, isPriority = false, isCentered = false, isRounded = false }: ImageAssetProps) {
 	const [dynamicImage, setDynamicImage] = useState(image?.image);
 	const breakpointCrossed = useBreakpointCrossed(768);
 
@@ -54,5 +57,13 @@ function ImageAsset({ image, className = "", isFill = false, isPriority = false,
 		}
 	}, [breakpointCrossed]);
 
-	return <WpImage fill={isFill} image={dynamicImage} priority={isPriority} className={clsx(className, isCentered && "mx-auto")} max_width={image?.max_width} />;
+	return (
+		<WpImage
+			image={dynamicImage}
+			fill={isFill}
+			priority={isPriority}
+			className={clsx(className, isCentered && "mx-auto", isRounded && "rounded-md")}
+			max_width={image?.max_width}
+		/>
+	);
 }
