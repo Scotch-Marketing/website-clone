@@ -1,7 +1,7 @@
 import TextCard, { TextCardProps } from "~/components/molecules/TextCard";
 import Asset, { AssetProps } from "~/components/atoms/media/Asset";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
-import { LazyMotion, m, domAnimation, useScroll, useTransform, useSpring, useInView } from "motion/react";
+import { LazyMotion, m, domAnimation, useScroll, useTransform, useSpring } from "motion/react";
 import React, { useRef, useMemo } from "react";
 
 type ScrollVisualMastheadProps = {
@@ -38,7 +38,7 @@ export default function ScrollVisualMasthead({ text_card, primary_asset, scroll_
 
 type PrimaryAssetProps = {
 	primary_asset?: ScrollVisualMastheadProps["primary_asset"];
-	springConfig: ReturnType<typeof useMemo>;
+	springConfig?: ReturnType<typeof useMemo>;
 };
 
 function PrimaryAsset({ primary_asset, springConfig }: PrimaryAssetProps) {
