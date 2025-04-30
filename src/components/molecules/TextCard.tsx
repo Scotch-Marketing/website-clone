@@ -1,9 +1,9 @@
-import LinkGroup, { LinkGroupProps } from "~/components/molecules/LinkGroup";
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import maxWidthProps from "~/hooks/maxWidthProps";
+import LinkGroup, { LinkGroupProps } from "~/components/molecules/LinkGroup";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
-import React from "react";
 import clsx from "clsx";
+import React from "react";
 
 export type TextCardProps = {
 	announcement?: {
@@ -105,16 +105,17 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 			{has_announcement && (
 				<div
 					className={clsx(
-						"mb-[7px] inline-flex items-center gap-x-[14px] rounded-full bg-gray-10",
+						"mb-1.5 flex items-center gap-x-3.5 rounded-full bg-gray-10",
 						!has_mobile_text_alignment && "self-center",
 						text_alignment === "left" && "md:self-start",
 						text_alignment === "center" && "md:self-center",
-						announcement?.badge ? "p-[3px] pr-[17px]" : "px-4 py-[3px]"
+						announcement?.badge ? "p-[0.1875rem] pr-[17px]" : "px-4 py-[0.1875rem]"
 					)}
 				>
 					{announcement?.badge && (
 						<div className="text-13-med rounded-full bg-black px-2 py-[5px] text-white" dangerouslySetInnerHTML={{ __html: announcement?.badge }} />
 					)}
+
 					{announcement?.content && <div className="text-13 text-gray-60" dangerouslySetInnerHTML={{ __html: announcement?.content }} />}
 				</div>
 			)}
@@ -132,7 +133,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 
 			{heading && (
 				<HeadingTag
-					className={clsx(`text-${headingFontSizeHandler}`, spacingPresets[y_spacings].headingMarginTop)}
+					className={clsx(`text-${headingFontSizeHandler}`, spacingPresets[y_spacings]?.headingMarginTop)}
 					// "max-md:text-balance"
 					dangerouslySetInnerHTML={{ __html: heading }}
 					{...headingMaxWidthStyle}
@@ -141,7 +142,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 
 			{content && (
 				<div
-					className={clsx("prose", `text-${content_font_size}`, alignmentClasses.content, spacingPresets[y_spacings].contentMarginTop)}
+					className={clsx("prose", `text-${content_font_size}`, alignmentClasses.content, spacingPresets[y_spacings]?.contentMarginTop)}
 					// max-md:text-balance
 					dangerouslySetInnerHTML={{ __html: content }}
 					{...contentMaxWidthStyle}
@@ -151,7 +152,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 			{hasLinks && (
 				<LinkGroup
 					links={links}
-					className={clsx(alignmentClasses.linkGroup, spacingPresets[y_spacings].linksMarginTop)}
+					className={clsx(alignmentClasses.linkGroup, spacingPresets[y_spacings]?.linksMarginTop)}
 					linkClasses={clsx(alignmentClasses.link)}
 				/>
 			)}
