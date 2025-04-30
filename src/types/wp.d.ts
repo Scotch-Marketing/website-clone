@@ -76,10 +76,10 @@ export type WpFooterNav = {
 };
 
 export type WpCallToAction = {
-	heading: string;
-	links: LinkGroupProps["links"];
-	foot_note: string;
-	image: ImageProps;
+	heading?: string;
+	links?: LinkGroupProps["links"];
+	foot_note?: string;
+	image?: ImageProps;
 };
 
 export type WpOptions = {

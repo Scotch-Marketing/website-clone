@@ -12,8 +12,8 @@ export default function Footer({ options, pageOptions }: { options: WpOptions; p
 	const { social_links, legal, footer_nav } = options;
 
 	const isDark = pageOptions?.footer_background_color === "black" || !pageOptions;
-
 	const hasLinks = footer_nav?.items?.length > 0;
+
 	return (
 		<LazyMotion features={domAnimation}>
 			<footer className={clsx("isolate overflow-hidden pb-14 pt-[70px] mdx:pb-[104px]", isDark ? "bg-black" : "bg-white text-black")}>
@@ -57,10 +57,12 @@ export default function Footer({ options, pageOptions }: { options: WpOptions; p
 										/>
 									))}
 								</div>
+
 								<div className={clsx("text-13 max-sm:text-balance max-xs:order-last", isDark ? "text-white/30" : "text-[#999]")}>
 									&copy; Scotch {currentYear}. <span dangerouslySetInnerHTML={{ __html: legal?.content }} />
 								</div>
 							</div>
+
 							<div
 								className={clsx(
 									"hover-blur-group flex shrink-0 divide-x rounded-[3px] ring-1",
@@ -75,6 +77,7 @@ export default function Footer({ options, pageOptions }: { options: WpOptions; p
 								>
 									Connect with us
 								</div>
+
 								{social_links &&
 									social_links?.map((link) => (
 										<a
@@ -91,6 +94,7 @@ export default function Footer({ options, pageOptions }: { options: WpOptions; p
 							</div>
 						</div>
 					</div>
+
 					{isDark ? (
 						<Image
 							src="/images/footer.png"
@@ -119,7 +123,9 @@ export default function Footer({ options, pageOptions }: { options: WpOptions; p
 
 function FooterLink({ link }) {
 	const [isHovered, setIsHovered] = useState(false);
+
 	if (!link.url) return null;
+
 	return (
 		<li key={link.url} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
 			<Link href={link.url} className="text-15-med flex items-center !leading-[1.5] !tracking-normal">
@@ -131,6 +137,7 @@ function FooterLink({ link }) {
 						transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
 					/>
 				)}
+
 				<m.span layout="position" transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} dangerouslySetInnerHTML={{ __html: link.title }} />
 			</Link>
 		</li>
