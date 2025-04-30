@@ -24,3 +24,31 @@ html {
 	// filter: blur(1px);
 	opacity: 0.6;
 }
+
+// Button wave
+.btn {
+	.wave {
+		&::before,
+		&::after {
+			content: "";
+			@apply absolute left-1/2 top-0 size-[200%] -translate-x-1/2;
+		}
+		&::before {
+			@apply rounded-[45%] bg-white/15;
+			animation: wave 5s linear infinite;
+		}
+		&::after {
+			@apply rounded-[40%] bg-white/10;
+			animation: wave 10s linear infinite;
+		}
+	}
+}
+
+@keyframes wave {
+	0% {
+		transform: translate(-50%, -75%) rotate(0deg);
+	}
+	100% {
+		transform: translate(-50%, -75%) rotate(360deg);
+	}
+}
