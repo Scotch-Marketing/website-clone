@@ -31,7 +31,7 @@ const paddingSizes = {
 const getComponentSpacingClasses = (inner_spacing = "default") => {
 	switch (inner_spacing) {
 		case "small":
-			return "space-y-8 md:space-y-12 lg:space-y-52";
+			return "space-y-10 md:space-y-14 lg:space-y-[3.25rem]";
 		case "medium":
 			return "space-y-12 md:space-y-14 lg:space-y-24";
 		case "large":

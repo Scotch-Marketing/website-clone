@@ -1,7 +1,7 @@
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
-import React, { useEffect, useState } from "react";
 import clsx from "clsx";
+import React, { useEffect, useState } from "react";
 
 // import dynamic from "next/dynamic";
 // import Video from "./Video";
