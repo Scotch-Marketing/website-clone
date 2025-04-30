@@ -69,7 +69,7 @@ type ScrollInImagesProps = {
 	bottom_left_image?: ImageProps;
 	bottom_right_image?: ImageProps;
 	textCardRef?: React.RefObject<HTMLDivElement>;
-	springConfig: ReturnType<typeof useMemo>;
+	springConfig?: ReturnType<typeof useMemo>;
 };
 
 function ScrollInImages({ top_left_image, top_right_image, bottom_left_image, bottom_right_image, textCardRef, springConfig }: ScrollInImagesProps) {
