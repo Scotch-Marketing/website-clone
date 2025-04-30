@@ -1,24 +1,32 @@
+import maxWidthProps from "~/hooks/maxWidthProps";
 import { useSectionContext } from "~/components/molecules/Section";
 import Author from "~/components/molecules/Author";
 import TextLink from "~/components/atoms/links/TextLink";
 import Icon from "~/components/atoms/Icon";
-import clsx from "clsx";
 import Link from "next/link";
+import clsx from "clsx";
 import React from "react";
 
-function Testimonial(props) {
-	const { layout = "simple", testimonial = [] } = props;
-	if (testimonial.length === 0) return null;
-	if (layout === "simple") return <SimpleTestimonial {...testimonial[0]} />;
-	if (layout === "extended") return <ExtendedTestimonial {...testimonial[0]} />;
+type TestimonialProps = {
+	layout?: "simple" | "extended";
+	testimonial?: any;
+	quote_max_width?: number | null;
+};
+
+function Testimonial({ layout = "simple", testimonial, quote_max_width = null }: TestimonialProps) {
+	if (layout === "simple") return <SimpleTestimonial {...testimonial} quote_max_width={quote_max_width} />;
+	if (layout === "extended") return <ExtendedTestimonial {...testimonial} />;
 }
 
 export default Testimonial;
 
-function SimpleTestimonial({ acf: { quote, author } }) {
+function SimpleTestimonial({ acf: { quote = "", author }, quote_max_width = null }) {
+	const quoteMaxWidthStyle = quote_max_width ? maxWidthProps(quote_max_width, true) : null;
+
 	return (
-		<div className="mx-auto w-full max-w-[626px] space-y-[33px] border-t border-white/20 pt-14">
-			<div className="mx-auto max-w-[480px] text-center font-heading text-[1.3125rem] leading-[1.3]" dangerouslySetInnerHTML={{ __html: quote }} />
+		<div className="mx-auto flex w-full max-w-[38.625rem] flex-col items-center space-y-8 border-t border-gray-outline pt-[3.625rem]">
+			<div className="text-quote mx-auto text-center" {...quoteMaxWidthStyle} dangerouslySetInnerHTML={{ __html: quote }} />
+
 			<Author {...author} isCentered />
 		</div>
 	);
