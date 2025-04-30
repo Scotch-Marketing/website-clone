@@ -1,4 +1,4 @@
-import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
+import { useSectionContext } from "~/components/molecules/Section";
 import { ThreeColumnTilesProps } from "~/components/organisms/contentBlocks/ThreeColumnTiles";
 import { FeaturedAssetAndSnippetsProps } from "~/components/organisms/contentBlocks/FeaturedAssetAndSnippets";
 import { TwoColumnTextAndAssetProps } from "~/components/organisms/contentBlocks/TwoColumnTextAndAsset";
@@ -6,6 +6,7 @@ import { TwoColumnCardAndTileProps } from "~/components/organisms/contentBlocks/
 import DotLabel from "~/components/atoms/global/DotLabel";
 import { useInView } from "motion/react";
 import dynamic from "next/dynamic";
+import clsx from "clsx";
 import React, { useEffect, useRef, useState } from "react";
 
 const FeaturedAssetAndSnippets = dynamic(() => import("~/components/organisms/contentBlocks/FeaturedAssetAndSnippets"));
@@ -56,17 +57,23 @@ type NavListProps = {
 
 // Todo - nav list into select on mobile
 function NavList({ items, activeIndex, onItemClick }: NavListProps) {
+	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
+
 	return (
 		<ul className="sticky top-20 w-1/6 max-w-[10.25rem] shrink-0 space-y-3 max-lg:hidden">
 			{items.map((label, index) => {
 				const isActive = activeIndex === index;
 
 				return (
-					<li key={`navItem-${index}`} className="text-16-med text-gray-60">
+					<li key={`navItem-${index}`} className={clsx("text-16-med", sectionBackgroundColor === "white" ? "text-gray-60" : "text-gray-light")}>
 						<button
 							type="button"
 							aria-label="Navigate to section"
-							className={`group relative transition-[transform,color] duration-300 hover:text-black ${isActive ? "translate-x-[1.1875rem] text-black" : ""}`}
+							className={clsx(
+								"group relative transition-[transform,color] duration-300",
+								sectionBackgroundColor === "white" ? "hover:text-black" : "hover:text-white",
+								isActive && clsx("translate-x-[1.1875rem]", sectionBackgroundColor === "white" ? "text-black" : "text-white")
+							)}
 							onClick={() => onItemClick(index)}
 						>
 							<div

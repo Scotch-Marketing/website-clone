@@ -1,7 +1,9 @@
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import highlightTextContent from "~/utils/highlightTextContent";
+import { useSectionContext } from "~/components/molecules/Section";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
 import { Swiper, SwiperSlide } from "swiper/react";
+import clsx from "clsx";
 import React from "react";
 
 import "swiper/css";
@@ -26,6 +28,8 @@ type TileProps = {
 };
 
 function Tile({ image, content = "" }: TileProps) {
+	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
+
 	return (
 		<div className="space-y-3 sm:space-y-4 lg:space-y-6">
 			{image?.url && (
@@ -35,7 +39,12 @@ function Tile({ image, content = "" }: TileProps) {
 			)}
 
 			{content && (
-				<p className="text-15 text-gray-40 sm:px-3 xl:px-4" dangerouslySetInnerHTML={{ __html: highlightTextContent(content, "text-black font-medium") }} />
+				<p
+					className={clsx("text-15 sm:px-3 xl:px-4", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")}
+					dangerouslySetInnerHTML={{
+						__html: highlightTextContent(content, clsx("font-medium", sectionBackgroundColor === "white" ? "text-black" : "text-white")),
+					}}
+				/>
 			)}
 		</div>
 	);

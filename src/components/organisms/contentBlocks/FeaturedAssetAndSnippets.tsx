@@ -1,6 +1,8 @@
 import highlightTextContent from "~/utils/highlightTextContent";
+import { useSectionContext } from "~/components/molecules/Section";
 import Icon from "~/components/atoms/Icon";
 import Asset, { AssetProps } from "~/components/atoms/media/Asset";
+import clsx from "clsx";
 import React from "react";
 
 export type FeaturedAssetAndSnippetsProps = {
@@ -12,6 +14,8 @@ export type FeaturedAssetAndSnippetsProps = {
 };
 
 export default function FeaturedAssetAndSnippets({ heading = "", asset, snippets = [] }: FeaturedAssetAndSnippetsProps) {
+	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
+
 	return (
 		<div className="space-y-8 md:space-y-10 lg:space-y-12">
 			{heading && <h2 className="text-h4 w-full max-w-[25.625rem]">{heading}</h2>}
@@ -28,7 +32,12 @@ export default function FeaturedAssetAndSnippets({ heading = "", asset, snippets
 								</div>
 
 								{snippet && (
-									<p className="text-15 flex-1 text-gray-40" dangerouslySetInnerHTML={{ __html: highlightTextContent(snippet, "text-black font-medium") }} />
+									<p
+										className={clsx("text-15 flex-1", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")}
+										dangerouslySetInnerHTML={{
+											__html: highlightTextContent(snippet, clsx("font-medium", sectionBackgroundColor === "white" ? "text-black" : "text-white")),
+										}}
+									/>
 								)}
 							</div>
 						))}

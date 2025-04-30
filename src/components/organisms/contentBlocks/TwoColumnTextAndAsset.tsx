@@ -1,7 +1,9 @@
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import highlightTextContent from "~/utils/highlightTextContent";
+import { useSectionContext } from "~/components/molecules/Section";
 import Icon from "~/components/atoms/Icon";
 import Asset, { AssetProps } from "~/components/atoms/media/Asset";
+import clsx from "clsx";
 import React from "react";
 
 export type TwoColumnTextAndAssetProps = {
@@ -37,6 +39,8 @@ type TextCardProps = {
 };
 
 function TextCard({ heading = "", snippets = [], asset, isBreakpointPassed = false }: TextCardProps) {
+	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
+
 	return (
 		<div className="flex flex-col xl:min-h-[30.3125rem]">
 			<h3 className="text-h5 w-full sm:max-w-[22.5rem]" dangerouslySetInnerHTML={{ __html: heading }} />
@@ -55,7 +59,12 @@ function TextCard({ heading = "", snippets = [], asset, isBreakpointPassed = fal
 						</div>
 
 						{snippet && (
-							<p className="text-15 flex-1 text-gray-40" dangerouslySetInnerHTML={{ __html: highlightTextContent(snippet, "text-black font-medium") }} />
+							<p
+								className={clsx("text-15 flex-1", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")}
+								dangerouslySetInnerHTML={{
+									__html: highlightTextContent(snippet, clsx("font-medium", sectionBackgroundColor === "white" ? "text-black" : "text-white")),
+								}}
+							/>
 						)}
 					</div>
 				))}

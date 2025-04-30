@@ -1,6 +1,8 @@
 import hasAssetContent from "~/utils/hasAssetContent";
 import highlightTextContent from "~/utils/highlightTextContent";
+import { useSectionContext } from "~/components/molecules/Section";
 import Asset, { AssetProps } from "~/components/atoms/media/Asset";
+import clsx from "clsx";
 import React from "react";
 
 export type TwoColumnCardAndTileProps = {
@@ -12,7 +14,7 @@ export type TwoColumnCardAndTileProps = {
 export default function TwoColumnCardAndTile({ heading = "", card, tile }: TwoColumnCardAndTileProps) {
 	return (
 		<div className="space-y-8 md:space-y-10 lg:space-y-12">
-			<div className="text-h5 w-full lg:max-w-[23.75rem]" dangerouslySetInnerHTML={{ __html: heading }} />
+			<h2 className="text-h5 w-full lg:max-w-[22.5rem]" dangerouslySetInnerHTML={{ __html: heading }} />
 
 			<div className="flex flex-col gap-6 sm:flex-row sm:gap-5">
 				<div className="flex-1">
@@ -33,6 +35,8 @@ type CardTileProps = {
 };
 
 function Card({ asset, content = "" }: CardTileProps) {
+	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
+
 	return (
 		<div className="space-y-4 rounded-md bg-black/[0.04] p-6 sm:space-y-8 sm:p-7 md:space-y-12 md:p-10">
 			{hasAssetContent(asset) && (
@@ -43,8 +47,10 @@ function Card({ asset, content = "" }: CardTileProps) {
 
 			{content && (
 				<p
-					className="text-15 w-full max-w-[22.25rem] text-gray-40"
-					dangerouslySetInnerHTML={{ __html: highlightTextContent(content, "text-black font-medium") }}
+					className={clsx("text-15 w-full max-w-[22.25rem]", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")}
+					dangerouslySetInnerHTML={{
+						__html: highlightTextContent(content, clsx("font-medium", sectionBackgroundColor === "white" ? "text-black" : "text-white")),
+					}}
 				/>
 			)}
 		</div>
@@ -52,11 +58,20 @@ function Card({ asset, content = "" }: CardTileProps) {
 }
 
 function Tile({ asset, content = "" }: CardTileProps) {
+	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
+
 	return (
 		<div className="space-y-4 lg:space-y-6 xl:space-y-8">
 			{hasAssetContent(asset) && <Asset {...asset} />}
 
-			{content && <p className="text-15 text-gray-40 sm:px-3" dangerouslySetInnerHTML={{ __html: highlightTextContent(content, "text-black font-medium") }} />}
+			{content && (
+				<p
+					className={clsx("text-15 sm:px-3", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")}
+					dangerouslySetInnerHTML={{
+						__html: highlightTextContent(content, clsx("font-medium", sectionBackgroundColor === "white" ? "text-black" : "text-white")),
+					}}
+				/>
+			)}
 		</div>
 	);
 }

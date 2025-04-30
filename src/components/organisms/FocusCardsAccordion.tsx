@@ -1,5 +1,6 @@
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import { WpLinkType } from "~/types/wp";
+import { useSectionContext } from "~/components/molecules/Section";
 import Icon from "~/components/atoms/Icon";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
 import { AnimatePresence, motion } from "motion/react";
@@ -24,23 +25,23 @@ type FocusCardsAccordionProps = {
 
 export default function FocusCardsAccordion({ heading = "", accordion = { subheading: "", items: [] } }: FocusCardsAccordionProps) {
 	const [activeItem, setActiveItem] = useState<number>(0);
-	// Todo - Revisit breakpoints functionality
-	const isBelowDesktop = useBreakpointCrossed(1279);
-	const isBelowLaptop = useBreakpointCrossed(1023);
+	const isBelowDesktop = useBreakpointCrossed(1280);
+	const isBelowLaptop = useBreakpointCrossed(1024);
+
+	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
 	return (
 		<div className="flex flex-col justify-between gap-12 lg:flex-row">
 			<div className="flex w-full shrink-0 flex-col lg:w-1/3 lg:max-w-[24.5rem]">
-				<div className="text-h3 font-semibold" dangerouslySetInnerHTML={{ __html: heading }} />
+				<h2 className="text-h4" dangerouslySetInnerHTML={{ __html: heading }} />
 
 				<div className="mt-auto space-y-4 pt-10">
-					<div className="flex items-center gap-x-2.5 text-gray-40">
-						{/* Todo - Revisit gray colors */}
+					<div className="flex items-center gap-x-2.5 text-gray-50">
 						<div className="text-14" dangerouslySetInnerHTML={{ __html: accordion?.subheading }} />
 						<Icon name="arrowDown" />
 					</div>
 
-					<div className="border-t border-gray-100">
+					<div className={clsx("border-t", sectionBackgroundColor === "white" ? "border-gray-100" : "border-gray-20")}>
 						{accordion?.items?.map((item, index) => (
 							<AccordionItem
 								key={`accordionItem-${index}`}
@@ -66,6 +67,7 @@ export default function FocusCardsAccordion({ heading = "", accordion = { subhea
 								target={link?.target}
 								className={clsx(
 									"relative block overflow-hidden rounded-[0.625rem] transition-opacity duration-300",
+									sectionBackgroundColor === "white" ? "bg-gray-100" : "bg-gray-20",
 									activeItem === index ? "opacity-100" : "opacity-50"
 								)}
 								onMouseEnter={() => setActiveItem(index)}
@@ -157,12 +159,19 @@ function AccordionItem({
 		marginTop: isBelowDesktop ? "0.5rem" : "0.875rem",
 	};
 
-	const transition = { duration: 0.3, ease: [0.5, 0.16, 0.1, 1] };
+	const transition = { duration: 0.4, ease: [0.5, 0.16, 0.1, 1] };
+
+	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
 	if (!link?.url || !content) return null;
 
 	return (
-		<motion.div initial={false} animate={buttonAnimate} transition={transition} className="border-b border-gray-100 will-change-transform">
+		<motion.div
+			initial={false}
+			animate={buttonAnimate}
+			transition={transition}
+			className={clsx("border-b will-change-transform", sectionBackgroundColor === "white" ? "border-gray-100" : "border-gray-20")}
+		>
 			<AccordionItemButton
 				isBelowLaptop={isBelowLaptop}
 				href={link?.url}
@@ -171,7 +180,9 @@ function AccordionItem({
 				onMouseEnter={() => setActiveItem(index)}
 			>
 				{icon?.url && <WpImage image={icon} className="w-6 shrink-0" />}
-				{link?.title && <div className="text-18-med flex-1 !leading-[1.33] text-black">{link.title}</div>}
+				{link?.title && (
+					<div className={clsx("text-18-med flex-1 !leading-[1.33]", sectionBackgroundColor === "white" ? "text-black" : "text-white")}>{link.title}</div>
+				)}
 			</AccordionItemButton>
 
 			<AnimatePresence>
@@ -183,8 +194,10 @@ function AccordionItem({
 						transition={transition}
 						className="w-full overflow-hidden will-change-transform"
 					>
-						{/* Todo - Revisit gray colors */}
-						<div className="text-16 !leading-[1.5] text-gray-40" dangerouslySetInnerHTML={{ __html: content }} />
+						<div
+							className={clsx("text-16", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")}
+							dangerouslySetInnerHTML={{ __html: content }}
+						/>
 
 						{isBelowLaptop && (
 							<Link key={`image-${index}`} href={link?.url} target={link?.target} className="relative mt-5 block overflow-hidden rounded-[0.625rem]">
