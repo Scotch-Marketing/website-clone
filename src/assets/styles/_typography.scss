@@ -64,7 +64,7 @@ h6 {
 
 .text-h5 {
 	@include clamp("font-size", rem(22px), rem(34px), $md, $xl);
-	@apply font-semibold leading-[1.17];
+	@apply leading-[1.17];
 }
 
 .text-18 {
@@ -119,14 +119,17 @@ h6 {
 	@apply font-medium leading-normal;
 }
 
+%text-13-shared {
+	@apply text-[0.8125rem] leading-[1.5];
+}
+
 .text-13 {
-	font-size: 0.8125rem;
-	@apply leading-none;
+	@extend %text-13-shared;
 }
 
 .text-13-med {
-	font-size: 0.8125rem;
-	@apply font-medium leading-none;
+	@extend %text-13-shared;
+	@apply font-medium;
 }
 
 .text-sub {
@@ -137,6 +140,11 @@ h6 {
 .text-btn {
 	font-size: 0.9375rem;
 	@apply font-heading font-semibold leading-[1.4] tracking-[0.01875em];
+}
+
+.text-quote {
+	@include clamp("font-size", rem(18px), rem(21px), $md, $xl);
+	@apply font-heading leading-[1.3];
 }
 
 .prose {
