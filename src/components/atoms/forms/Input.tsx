@@ -1,13 +1,15 @@
-import { ChangeEvent } from "react";
+import clsx from "clsx";
+import React, { ChangeEvent } from "react";
 
 interface InputProps {
 	id?: string;
 	type?: string;
 	placeholder?: string;
+	className?: string;
 	handleOnChange?: (e: ChangeEvent<HTMLInputElement>) => void;
 }
 
-function Input({ id = "", type = "text", placeholder = "", handleOnChange }: InputProps) {
+export default function Input({ id = "", type = "text", placeholder = "", className = "", handleOnChange }: InputProps) {
 	return (
 		<input
 			id={id}
@@ -15,9 +17,10 @@ function Input({ id = "", type = "text", placeholder = "", handleOnChange }: Inp
 			type={type}
 			placeholder={placeholder}
 			onChange={handleOnChange}
-			className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+			className={clsx(
+				"block border-0 bg-none p-0 !leading-[1.3] text-black outline-0 ring-0 placeholder:text-black/60 focus:outline-0 focus:ring-0",
+				className
+			)}
 		/>
 	);
 }
-
-export default Input;
