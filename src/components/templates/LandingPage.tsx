@@ -1,16 +1,15 @@
 import Dynamic from "next/dynamic";
 
-const Legal = Dynamic(() => import("~/components/templates/Legal"));
-const ResourcesIndex = Dynamic(() => import("~/components/templates/ResourcesIndex"));
+const Legal = Dynamic(() => import("~/components/templates/landing/Legal"));
+const Blog = Dynamic(() => import("~/components/templates/landing/Blog"));
 
-function LandingPage(props) {
-	const { layout, ...rest } = props;
-
+function LandingPage({ layout, legal, blog }) {
 	if (layout === "legal") {
-		return <Legal legal={props?.legal} />;
+		return <Legal {...legal} />;
 	}
-	if (layout === "resources") {
-		return <ResourcesIndex resources={props?.resources} />;
+
+	if (layout === "blog") {
+		return <Blog {...blog} />;
 	}
 
 	return <div dangerouslySetInnerHTML={{ __html: "Landing Page does not exist" }} />;
