@@ -5,7 +5,7 @@
 
 // Global Options
 $GLOBALS['together_options'] = [
-	'permalink_structure' => '/resources/%postname%/'
+	'permalink_structure' => '/blog/%postname%/'
 ];
 
 include "format-media-titles.php";
