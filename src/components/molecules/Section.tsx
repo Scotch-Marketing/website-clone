@@ -13,7 +13,7 @@ const paddingSizes = {
 	top: {
 		none: "pt-0",
 		extraSmall: "pt-8 md:pt-10",
-		small: "pt-12 md:pt-16 lg:pt-88",
+		small: "pt-10 md:pt-16 lg:pt-88",
 		medium: "pt-12 md:pt-16 lg:pt-32",
 		large: "pt-14 md:pt-20 lg:pt-36",
 		extraLarge: "pt-14 md:pt-24 lg:pt-164",
@@ -21,7 +21,7 @@ const paddingSizes = {
 	bottom: {
 		none: "pb-0",
 		extraSmall: "pb-8 md:pb-10",
-		small: "pb-12 md:pb-16 lg:pb-88",
+		small: "pb-10 md:pb-16 lg:pb-88",
 		medium: "pb-12 md:pb-16 lg:pb-32",
 		large: "pb-14 md:pb-20 lg:pb-36",
 		extraLarge: "pb-14 md:pb-24 lg:pb-164",
@@ -43,7 +43,7 @@ const getComponentSpacingClasses = (inner_spacing = "default") => {
 	}
 };
 
-const getSectionColors = (background = "") => {
+export const getSectionColors = (background = "") => {
 	switch (background) {
 		case "black":
 			return "bg-black text-white";
@@ -54,7 +54,7 @@ const getSectionColors = (background = "") => {
 	}
 };
 
-const getSectionPaddingClasses = ({ paddingTop, paddingBottom }) => {
+export const getSectionPaddingClasses = ({ paddingTop, paddingBottom }) => {
 	const top = paddingSizes.top[paddingTop];
 	const bottom = paddingSizes.bottom[paddingBottom];
 	return `${top} ${bottom}`;
