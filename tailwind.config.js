@@ -19,6 +19,7 @@ module.exports = {
 					100: "#EDEDED",
 					outline: "#292929",
 					light: "#868686",
+					lightest: "#F5F5F5",
 				},
 				orange: "#F54900",
 			},
