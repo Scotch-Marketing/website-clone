@@ -11,6 +11,12 @@ function PaginationType() {
 
 	if (!listingContext?.pagination_type) return null;
 	if (searchTerm !== "") return null;
+
+	const totalPosts = listingContext.page?.total_posts || 0;
+	const postsPerPage = listingContext.posts_per_page || 0;
+
+	if (totalPosts <= postsPerPage) return null;
+
 	const Component = PAGINATION_COMPONENTS[listingContext.pagination_type];
 	return <Component />;
 }
