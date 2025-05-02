@@ -53,18 +53,23 @@ h6 {
 }
 
 .text-h3 {
-	@include clamp("font-size", rem(26px), rem(42px), $md, $xl);
+	@include clamp("font-size", rem(24px), rem(42px), $md, $xl);
 	@apply leading-[1.1];
 }
 
 .text-h4 {
-	@include clamp("font-size", rem(24px), rem(38px), $md, $xl);
+	@include clamp("font-size", rem(22px), rem(38px), $md, $xl);
 	@apply leading-[1.25];
 }
 
 .text-h5 {
-	@include clamp("font-size", rem(22px), rem(34px), $md, $xl);
+	@include clamp("font-size", rem(20px), rem(34px), $md, $xl);
 	@apply leading-[1.17];
+}
+
+.text-24-heading {
+	@include clamp("font-size", rem(20px), rem(24px), $md, $xl);
+	@apply font-heading font-semibold leading-[1.25];
 }
 
 .text-18 {
@@ -83,7 +88,7 @@ h6 {
 
 // Todo - check all cases match - leading and tracking
 .text-16 {
-	@include clamp("font-size", rem(15px), rem(16px), $md, $xl);
+	@include clamp("font-size", rem(14px), rem(16px), $md, $xl);
 	@extend %text-16-shared;
 }
 
@@ -99,24 +104,28 @@ h6 {
 }
 
 .text-15 {
-	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
+	@include clamp("font-size", rem(13px), rem(15px), $md, $xl);
 	@apply leading-[1.5] tracking-[0.075px];
 }
 
 // Todo - check all cases match - tracking
 .text-15-med {
-	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
+	@include clamp("font-size", rem(13px), rem(15px), $md, $xl);
 	@apply font-medium leading-[1.5];
 }
 
+%text-14-shared {
+	@include clamp("font-size", rem(13px), rem(14px), $md, $xl);
+	@apply leading-[1.5];
+}
+
 .text-14 {
-	font-size: 0.875rem;
-	@apply leading-normal;
+	@extend %text-14-shared;
 }
 
 .text-14-med {
-	font-size: 0.875rem;
-	@apply font-medium leading-normal;
+	@extend %text-14-shared;
+	@apply font-medium;
 }
 
 %text-13-shared {
@@ -138,7 +147,7 @@ h6 {
 }
 
 .text-btn {
-	font-size: 0.9375rem;
+	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
 	@apply font-heading font-semibold leading-[1.4] tracking-[0.3px];
 }
 
