@@ -2,13 +2,13 @@ import { WpLinkType } from "~/types/wp";
 import Icon from "~/components/atoms/Icon";
 import clsx from "clsx";
 import React from "react";
-import { motion, useAnimationControls } from "motion/react";
+// import { motion, useAnimationControls } from "motion/react";
 
 type ButtonProps = {
 	link?: WpLinkType;
 	button?: {
-		background_color: "orange" | "white" | "black";
-		size: "small" | "default";
+		background_color?: "orange" | "white" | "black";
+		size?: "small" | "default";
 		icon?: "arrow";
 	};
 	className?: string;
@@ -68,13 +68,13 @@ function Button({ link, button, className = "", children, ...other }: ButtonProp
 	const hasIcon = !!button?.icon;
 
 	const classes = clsx(
-		"btn group relative flex items-center overflow-hidden rounded-full bg-orange py-2 ring-1 ring-inset",
+		"btn group relative flex items-center overflow-hidden rounded-full py-1 md:py-2 ring-1 ring-inset",
 		className,
 		backgroundColor === "orange" && "bg-orange ring-orange text-white",
 		backgroundColor === "white" && "bg-white ring-white text-black",
 		backgroundColor === "black" && "bg-black ring-black text-white",
-		buttonSize === "small" && "min-h-[2.1875rem] px-[1.1875rem]",
-		buttonSize === "default" && "min-h-10 px-[1.0625rem]"
+		buttonSize === "small" && "min-h-8 px-3.5 md:min-h-[2.1875rem] md:px-[1.1875rem]",
+		buttonSize === "default" && "min-h-[2.125rem] px-4 md:min-h-10 md:px-[1.0625rem]"
 	);
 
 	// const handleHoverStart = () => controls.start("hover");
@@ -87,10 +87,10 @@ function Button({ link, button, className = "", children, ...other }: ButtonProp
 	// 	</div>
 	// );
 
-	return link?.title ? (
+	return (
 		<div className={classes} {...other}>
 			<div className="relative z-10 flex items-center justify-center gap-x-2.5">
-				<div className="text-btn text-center" dangerouslySetInnerHTML={{ __html: link?.title }} />
+				{link?.title ? <div className="text-btn text-center" dangerouslySetInnerHTML={{ __html: link?.title }} /> : children}
 
 				{hasIcon && (
 					<div className="flex size-4 shrink-0 items-center justify-center rounded-full bg-white/20 text-white">
@@ -100,10 +100,6 @@ function Button({ link, button, className = "", children, ...other }: ButtonProp
 			</div>
 
 			<div className="wave absolute inset-x-0 top-1/2 aspect-[1/1] w-full -translate-y-[calc(50%-40px)] opacity-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.61,1,0.88,1)] group-hover:-translate-y-[calc(50%+8px)] group-hover:opacity-100" />
-		</div>
-	) : (
-		<div className={classes} {...other}>
-			{children}
 		</div>
 	);
 }
