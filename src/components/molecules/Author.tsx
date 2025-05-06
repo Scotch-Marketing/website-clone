@@ -5,13 +5,15 @@ import React from "react";
 
 function Author(props) {
 	const { name = "", role = "", avatar, isCentered = false } = props;
+	const hasAvatar = avatar?.url;
+
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
 	return (
-		<div className={clsx("flex items-center gap-x-6", isCentered && "justify-center")}>
-			<WpImage image={avatar} className="w-[2.375rem] shrink-0 overflow-hidden rounded-lg" />
+		<div className={clsx("flex items-center gap-x-4 lg:gap-x-6", isCentered && "justify-center")}>
+			{hasAvatar && <WpImage image={avatar} className="w-[2.375rem] shrink-0 overflow-hidden rounded-lg" />}
 
-			<div className="flex-1 space-y-px">
+			<div className={clsx("flex-1 space-y-px", !hasAvatar && "text-center")}>
 				{name && (
 					<div
 						className={clsx("text-14-med", sectionBackgroundColor === "white" ? "text-gray-10" : "text-white/90")}
@@ -20,7 +22,7 @@ function Author(props) {
 				)}
 
 				{role && (
-					<div className={clsx("text-14", sectionBackgroundColor === "white" ? "text-gray-40" : "text-white/40")} dangerouslySetInnerHTML={{ __html: role }} />
+					<div className={clsx("text-14", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")} dangerouslySetInnerHTML={{ __html: role }} />
 				)}
 			</div>
 		</div>
