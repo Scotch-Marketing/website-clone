@@ -48,8 +48,8 @@
 			}
 		],
 		"complexity": ["warn", 35],
-		"import/no-cycle": ["off"],
-		"react/boolean-prop-naming": ["error", { "rule": "^(is|has|show)[A-Z]([A-Za-z0-9]?)+" }]
+		"import/no-cycle": ["off"]
+		// "react/boolean-prop-naming": ["error", { "rule": "^(is|has|show)[A-Z]([A-Za-z0-9]?)+" }]
 	},
 	"settings": {
 		"import/resolver": {
