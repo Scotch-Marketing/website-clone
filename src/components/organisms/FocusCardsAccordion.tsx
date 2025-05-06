@@ -200,7 +200,12 @@ function AccordionItem({
 						/>
 
 						{isBelowLaptop && (
-							<Link key={`image-${index}`} href={link?.url} target={link?.target} className="relative mt-5 block overflow-hidden rounded-[0.625rem]">
+							<Link
+								key={`image-${index}`}
+								href={link?.url}
+								target={link?.target}
+								className={clsx("relative mt-5 block overflow-hidden rounded-[0.625rem]", sectionBackgroundColor === "white" ? "bg-gray-100" : "bg-gray-20")}
+							>
 								<WpImage image={image} className="w-full" />
 
 								<div className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full bg-orange text-white transition-opacity duration-300 xl:right-[1.625rem] xl:top-[1.625rem]">

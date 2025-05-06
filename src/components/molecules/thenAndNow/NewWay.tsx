@@ -49,7 +49,7 @@ function NewWay({ new_way }) {
 
 	return (
 		<LazyMotion features={domAnimation}>
-			<div ref={ref} className="relative max-md:py-16 md:pb-36 lg:pb-[164px]">
+			<div ref={ref} className="relative">
 				<div className="min-h-screen_ container mdx:flex mdx:items-center mdx:gap-[207px]">
 					<m.div style={{ opacity: smoothContentOpacity }} className="w-full max-w-[410px] shrink-0 mdx:pt-[410px]">
 						<h3 className="mb-4 flex items-center gap-x-2.5 text-orange">
