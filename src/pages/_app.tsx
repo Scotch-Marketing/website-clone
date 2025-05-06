@@ -1,14 +1,14 @@
 import "~/assets/styles/globals.scss";
 
+import { GlobalContext } from "~/utils/context";
 import Header from "~/components/organisms/global/Header";
 import Footer from "~/components/organisms/global/Footer";
 import CallToAction from "~/components/organisms/global/CallToAction";
-import React from "react";
-import { GoogleTagManager } from "@next/third-parties/google";
+import Script from "next/script";
 import localFont from "next/font/local";
 import { Inter } from "next/font/google";
-
-import Script from "next/script";
+import { GoogleTagManager } from "@next/third-parties/google";
+import React, { useState } from "react";
 import type { WpOptions, WpPage } from "~/types/wp";
 
 type MyAppProps = {
@@ -28,12 +28,14 @@ const mori = localFont({
 const inter = Inter({ subsets: ["latin"] });
 
 export default function MyApp({ Component, pageProps }: MyAppProps) {
+	const [context, setContext] = useState(pageProps);
+
 	if (!pageProps?.options) {
 		return null;
 	}
 
 	return (
-		<>
+		<GlobalContext.Provider value={[context, setContext]}>
 			{/* eslint-disable-next-line react/no-unknown-property */}
 			<style jsx global>{`
 				:root {
@@ -41,25 +43,29 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 					--font-inter: ${inter.style.fontFamily};
 			`}</style>
 
-			<Header options={pageProps.options} pageOptions={pageProps.page?.page_options} />
+			<Header options={context.options} pageOptions={pageProps.page?.page_options} />
+			{/* Todo - what is this? */}
 			<div className="header-padding" />
+
 			<Component {...pageProps} />
 
-			<CallToAction options={pageProps.options} pageOptions={pageProps.page?.page_options} />
-			<Footer options={pageProps.options} pageOptions={pageProps.page?.page_options} />
+			<CallToAction options={context.options} pageOptions={pageProps.page?.page_options} />
+
+			<Footer options={context.options} pageOptions={pageProps.page?.page_options} />
 
 			{process.env.NEXT_PUBLIC_GTM_ID ? <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} /> : null}
+
 			<Script
 				id="QA"
 				strategy="lazyOnload"
 				dangerouslySetInnerHTML={{
 					__html: `(function(k,s) {
-        s=document.createElement('script');s.module=true;s.async=true;
-        s.src="https://cdn.feedbucket.app/assets/feedbucket.js";
-        s.dataset.feedbucket=k;document.head.appendChild(s);
-    })('2CpCKNLk0CbZFHr0FSkI')`,
+        		s=document.createElement('script');s.module=true;s.async=true;
+        		s.src="https://cdn.feedbucket.app/assets/feedbucket.js";
+        		s.dataset.feedbucket=k;document.head.appendChild(s);
+    			})('2CpCKNLk0CbZFHr0FSkI')`,
 				}}
 			/>
-		</>
+		</GlobalContext.Provider>
 	);
 }
