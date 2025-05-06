@@ -51,6 +51,15 @@ if (function_exists('acf_add_options_page')) {
 			'show_in_graphql' => true,
 		]);
 
+		// register site presets page
+		acf_add_options_page([
+			'page_title' => 'Site Presets',
+			'menu_title' => 'Site Presets',
+			'menu_slug' => 'site-presets',
+			'capability' => 'edit_posts',
+			'show_in_graphql' => true,
+		]);
+
 		// register redirects page
 		acf_add_options_page([
 			'page_title' => 'Redirects',
