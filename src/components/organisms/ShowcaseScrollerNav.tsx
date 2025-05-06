@@ -70,7 +70,7 @@ function NavList({ items, activeIndex, onItemClick }: NavListProps) {
 							type="button"
 							aria-label="Navigate to section"
 							className={clsx(
-								"group relative transition-[transform,color] duration-300",
+								"group relative inline-block transition-[transform,color] duration-300",
 								sectionBackgroundColor === "white" ? "hover:text-black" : "hover:text-white",
 								isActive && clsx("translate-x-[1.1875rem]", sectionBackgroundColor === "white" ? "text-black" : "text-white")
 							)}

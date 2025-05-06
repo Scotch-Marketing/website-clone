@@ -15,7 +15,7 @@ export type ThreeColumnTilesProps = {
 export default function ThreeColumnTiles({ heading = "", tiles = [] }: ThreeColumnTilesProps) {
 	return (
 		<div className="space-y-8 md:space-y-10 lg:space-y-12">
-			{heading && <h2 className="text-h4 w-full lg:max-w-[25.625rem]">{heading}</h2>}
+			{heading && <h2 className="text-h5 w-full lg:max-w-[23.75rem]">{heading}</h2>}
 
 			<Tiles tiles={tiles} />
 		</div>

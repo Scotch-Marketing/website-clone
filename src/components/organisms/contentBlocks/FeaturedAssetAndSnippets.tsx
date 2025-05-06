@@ -18,16 +18,16 @@ export default function FeaturedAssetAndSnippets({ heading = "", asset, snippets
 
 	return (
 		<div className="space-y-8 md:space-y-10 lg:space-y-12">
-			{heading && <h2 className="text-h4 w-full max-w-[25.625rem]">{heading}</h2>}
+			{heading && <h2 className="text-h5 w-full max-w-[22.5rem]">{heading}</h2>}
 
-			<div className="space-y-6 lg:space-y-8">
-				<Asset {...asset} />
+			<div className="space-y-6 md:space-y-8 lg:space-y-[3.25rem]">
+				<Asset {...asset} className="rounded-lg" />
 
 				{snippets?.length > 0 && (
 					<div className="grid gap-4 sm:grid-cols-3 sm:gap-6 xl:gap-11">
 						{snippets.map(({ snippet = "" }, index) => (
 							<div key={`snippet-${index}`} className="flex items-start gap-x-2 sm:gap-x-2.5 lg:gap-x-4">
-								<div className="mt-[0.1875rem] flex aspect-[1/1] w-4 shrink-0 items-center justify-center rounded-md bg-orange text-white lg:mt-1">
+								<div className="mt-[0.1875rem] flex aspect-[1/1] w-4 shrink-0 items-center justify-center rounded-md bg-orange text-black lg:mt-1">
 									<Icon name="checkMark" />
 								</div>
 
