@@ -51,6 +51,18 @@ export type WpPage = {
 	page_options?: {
 		footer_background_color: "white" | "black";
 	};
+	categories?: {
+		name?: string;
+		slug?: string;
+	}[];
+	teaser?: string;
+	author?: {
+		name?: string;
+		acf?: {
+			avatar?: ImageProps;
+		};
+	};
+	article_renderer?: any;
 };
 
 export type WpSeo = {
