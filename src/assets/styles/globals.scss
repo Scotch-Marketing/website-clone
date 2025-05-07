@@ -44,12 +44,32 @@ html {
 			@apply absolute left-1/2 top-0 size-[200%] -translate-x-1/2;
 		}
 		&::before {
-			@apply rounded-[45%] bg-white/15;
+			@apply rounded-[45%];
 			animation: wave 5s linear infinite;
 		}
 		&::after {
-			@apply rounded-[40%] bg-white/10;
+			@apply rounded-[40%];
 			animation: wave 10s linear infinite;
+		}
+	}
+	&.bg-white {
+		.wave {
+			&::before {
+				@apply bg-black/10;
+			}
+			&::after {
+				@apply bg-black/5;
+			}
+		}
+	}
+	&:not(.bg-white) {
+		.wave {
+			&::before {
+				@apply bg-white/15;
+			}
+			&::after {
+				@apply bg-white/10;
+			}
 		}
 	}
 }

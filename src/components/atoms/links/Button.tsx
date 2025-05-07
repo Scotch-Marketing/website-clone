@@ -12,6 +12,7 @@ type ButtonProps = {
 		icon?: "arrow";
 	};
 	className?: string;
+	textClassName?: string;
 	children?: React.ReactNode;
 };
 
@@ -60,7 +61,7 @@ type ButtonProps = {
 // 	hover: { scale: 18 },
 // };
 
-function Button({ link, button, className = "", children, ...other }: ButtonProps) {
+function Button({ link, button, className = "", textClassName = "", children, ...other }: ButtonProps) {
 	// const controls = useAnimationControls();
 
 	const backgroundColor = button?.background_color || "orange";
@@ -68,7 +69,7 @@ function Button({ link, button, className = "", children, ...other }: ButtonProp
 	const hasIcon = !!button?.icon;
 
 	const classes = clsx(
-		"btn group relative flex items-center overflow-hidden rounded-full py-1 md:py-2 ring-1 ring-inset",
+		"btn group relative flex items-center overflow-hidden rounded-full py-1 md:py-1.5 ring-1 ring-inset",
 		className,
 		backgroundColor === "orange" && "bg-orange ring-orange text-white",
 		backgroundColor === "white" && "bg-white ring-white text-black",
@@ -90,7 +91,7 @@ function Button({ link, button, className = "", children, ...other }: ButtonProp
 	return (
 		<div className={classes} {...other}>
 			<div className="relative z-10 flex items-center justify-center gap-x-2.5">
-				{link?.title ? <div className="text-btn text-center" dangerouslySetInnerHTML={{ __html: link?.title }} /> : children}
+				{link?.title ? <div className={clsx("text-btn text-center", textClassName)} dangerouslySetInnerHTML={{ __html: link?.title }} /> : children}
 
 				{hasIcon && (
 					<div className="flex size-4 shrink-0 items-center justify-center rounded-full bg-white/20 text-white">
