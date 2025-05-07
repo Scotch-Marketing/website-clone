@@ -14,6 +14,7 @@ export type ArticleRendererProps = {
 const BlockComponents = {
 	text_content: TextContent,
 	image: Image,
+	quote: Quote,
 };
 
 export default function ArticleRenderer({ post_content = [] }: ArticleRendererProps) {
@@ -22,7 +23,7 @@ export default function ArticleRenderer({ post_content = [] }: ArticleRendererPr
 	}
 
 	return (
-		<div className="space-y-12">
+		<div className="space-y-10 md:space-y-12">
 			{post_content.map((block, index) => {
 				const Component = BlockComponents[block.acf_fc_layout];
 
@@ -62,39 +63,30 @@ function Image({ image, is_rounded = true, caption = "" }: ImageBlockProps) {
 	);
 }
 
-// Testimonial
-// type TestimonialBlockProps = {
-// 	testimonial: {
-// 		quote: string;
-// 		author: {
-// 			name?: string;
-// 			job_role?: string;
-// 			avatar?: ImageProps;
-// 		};
-// 	};
-// };
+// Quote
+type QuoteProps = {
+	quote: string;
+	author: {
+		name?: string;
+		job_role?: string;
+		company?: string;
+	};
+};
 
-// function Testimonial({ testimonial }: TestimonialBlockProps) {
-// 	const { quote = "", author } = testimonial;
-// 	const authorName = author?.name || author?.name || "";
-// 	const authorJobRole = author?.job_role || "";
+function Quote({ quote, author }: QuoteProps) {
+	const authorName = author?.name || "";
+	const authorJobRole = author?.job_role || "";
+	const authorCompany = author?.company || "";
 
-// 	return (
-// 		<div className="space-y-6 md:space-y-8">
-// 			<div className="text-20">{quote}</div>
+	return (
+		<div className="space-y-3.5 border-l border-orange px-5 md:space-y-5 md:px-8">
+			<div className="text-article-quote" dangerouslySetInnerHTML={{ __html: quote }} />
 
-// 			<div className="flex items-center justify-end gap-x-3.5 lg:gap-x-[1.125rem]">
-// 				{author?.avatar && (
-// 					<div className="relative aspect-[1/1] w-7 shrink-0 overflow-hidden rounded-full">
-// 						<WpImage image={author?.avatar} isFill />
-// 					</div>
-// 				)}
-
-// 				<div className="flex flex-wrap items-center gap-x-2">
-// 					{authorName && <div className="text-14 text-teal font-medium">{authorName}</div>}
-// 					{authorJobRole && <div className="text-14 text-grey-7">{authorJobRole}</div>}
-// 				</div>
-// 			</div>
-// 		</div>
-// 	);
-// }
+			<div className="text-article-quote-sub text-gray-40">
+				{authorName && <span>{authorName}</span>}
+				{authorJobRole && <span>, {authorJobRole}</span>}
+				{authorCompany && <span> @ {authorCompany}</span>}
+			</div>
+		</div>
+	);
+}
