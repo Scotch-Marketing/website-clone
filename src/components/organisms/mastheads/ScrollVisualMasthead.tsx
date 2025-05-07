@@ -114,7 +114,7 @@ function ScrollInImages({ top_left_image, top_right_image, bottom_left_image, bo
 
 	return (
 		<LazyMotion features={domAnimation}>
-			<div className="max-lg:opacity-40">
+			<div className="max-lg:opacity-30">
 				{hasImage(top_left_image) && (
 					<m.div className="absolute -left-28 -top-7 xl:-left-52" style={{ x: topLeftX, y: topLeftY, rotate: topLeftRotate }}>
 						<WpImage image={top_left_image} className="max-sm:scale-[0.7]" />
