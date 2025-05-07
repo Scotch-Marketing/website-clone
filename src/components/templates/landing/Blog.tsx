@@ -106,7 +106,7 @@ function FeaturedPost({ label = "", label_icon, post = {} }: FeaturedPostProps) 
 							</div>
 						</div>
 
-						<div className="flex w-full shrink-0 flex-col px-1.5 pb-1.5 sm:px-2 sm:pb-3 md:w-[35%] md:max-w-[24.5rem] md:px-0 xl:pb-9">
+						<div className="flex w-full shrink-0 flex-col px-2.5 pb-2.5 sm:pb-3 md:w-[35%] md:max-w-[24.5rem] md:px-0 xl:pb-9">
 							<div className="flex items-center justify-between gap-x-10">
 								<DotLabel label="Blog" />
 

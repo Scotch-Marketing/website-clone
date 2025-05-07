@@ -16,7 +16,7 @@ function ResourceList() {
 			<SearchResults searchTerm={searchTerm} hasPostListings={postListings?.length > 0} className="" />
 
 			{postListings?.length > 0 && (
-				<div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 sm:gap-y-12 lg:gap-x-6 lg:gap-y-[3.75rem]">
+				<div className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:gap-x-6 lg:gap-y-[3.75rem]">
 					{postListings.map((post) => (
 						// if (post_type === "customer") return <PreviewCustomerCard {...post} key={`post-${post.ID}`} />;
 
