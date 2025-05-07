@@ -31,7 +31,7 @@ function Tile({ image, content = "" }: TileProps) {
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
 	return (
-		<div className="space-y-3 sm:space-y-4 lg:space-y-6">
+		<div className="space-y-5 lg:space-y-6">
 			{image?.url && (
 				<div className="relative aspect-[323/400] w-full overflow-hidden rounded-[0.625rem]">
 					<WpImage image={image} className="object-cover" fill />

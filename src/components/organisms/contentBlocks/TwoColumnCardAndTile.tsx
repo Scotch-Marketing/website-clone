@@ -38,7 +38,7 @@ function Card({ asset, content = "" }: CardTileProps) {
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
 	return (
-		<div className="space-y-4 rounded-md bg-black/[0.04] p-6 sm:space-y-8 sm:p-7 md:space-y-12 md:p-10">
+		<div className="space-y-5 rounded-md bg-black/[0.04] p-6 sm:space-y-8 sm:p-7 md:space-y-12 md:p-10">
 			{hasAssetContent(asset) && (
 				<div className="flex items-center justify-center sm:aspect-[516/330]">
 					<Asset {...asset} className="w-full max-w-[25rem] rounded-md sm:rounded-lg" />
@@ -61,7 +61,7 @@ function Tile({ asset, content = "" }: CardTileProps) {
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
 	return (
-		<div className="space-y-4 lg:space-y-6 xl:space-y-8">
+		<div className="space-y-5 lg:space-y-6 xl:space-y-8">
 			{hasAssetContent(asset) && <Asset {...asset} />}
 
 			{content && (
