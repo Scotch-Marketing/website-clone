@@ -1,3 +1,4 @@
+import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import TextCard, { TextCardProps } from "~/components/molecules/TextCard";
 import Asset, { AssetProps } from "~/components/atoms/media/Asset";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
@@ -23,7 +24,7 @@ export default function ScrollVisualMasthead({ text_card, primary_asset, scroll_
 
 	return (
 		<div className="relative mx-auto flex w-full max-w-[51.375rem] flex-col items-center">
-			<div className="relative z-10 space-y-[8.25rem]">
+			<div className="relative z-10 space-y-14 md:space-y-16 lg:space-y-[8.25rem]">
 				<div ref={textCardRef}>
 					<TextCard {...text_card} />
 				</div>
@@ -75,16 +76,20 @@ type ScrollInImagesProps = {
 function ScrollInImages({ top_left_image, top_right_image, bottom_left_image, bottom_right_image, textCardRef, springConfig }: ScrollInImagesProps) {
 	const hasImage = (image: ImageProps) => image?.url;
 
+	const isBreakpointCrossed = useBreakpointCrossed(640);
+
 	const { scrollYProgress } = useScroll({
 		target: textCardRef,
 		offset: ["center center", "end start"],
 	});
 
+	const animationDistance = isBreakpointCrossed ? 20 : 50;
+
 	const transformValues = {
-		topLeft: { x: [0, -50], y: [0, -50], rotate: [0, -8] },
-		topRight: { x: [0, 50], y: [0, -50], rotate: [0, 8] },
-		bottomLeft: { x: [0, -50], y: [0, 50], rotate: [0, 8] },
-		bottomRight: { x: [0, 50], y: [0, 50], rotate: [0, 8] },
+		topLeft: { x: [0, -animationDistance], y: [0, -animationDistance], rotate: [0, -8] },
+		topRight: { x: [0, animationDistance], y: [0, -animationDistance], rotate: [0, 8] },
+		bottomLeft: { x: [0, -animationDistance], y: [0, animationDistance], rotate: [0, 8] },
+		bottomRight: { x: [0, animationDistance], y: [0, animationDistance], rotate: [0, 8] },
 	};
 
 	// Top left
@@ -109,26 +114,31 @@ function ScrollInImages({ top_left_image, top_right_image, bottom_left_image, bo
 
 	return (
 		<LazyMotion features={domAnimation}>
-			{hasImage(top_left_image) && (
-				<m.div className="absolute -left-52 -top-7" style={{ x: topLeftX, y: topLeftY, rotate: topLeftRotate }}>
-					<WpImage image={top_left_image} />
-				</m.div>
-			)}
-			{hasImage(top_right_image) && (
-				<m.div className="absolute -right-60 -top-4" style={{ x: topRightX, y: topRightY, rotate: topRightRotate }}>
-					<WpImage image={top_right_image} />
-				</m.div>
-			)}
-			{hasImage(bottom_left_image) && (
-				<m.div className="absolute -left-60 top-72" style={{ x: bottomLeftX, y: bottomLeftY, rotate: bottomLeftRotate }}>
-					<WpImage image={bottom_left_image} />
-				</m.div>
-			)}
-			{hasImage(bottom_right_image) && (
-				<m.div className="absolute -right-[22.5rem] top-[16.875rem]" style={{ x: bottomRightX, y: bottomRightY, rotate: bottomRightRotate }}>
-					<WpImage image={bottom_right_image} />
-				</m.div>
-			)}
+			<div className="max-lg:opacity-40">
+				{hasImage(top_left_image) && (
+					<m.div className="absolute -left-28 -top-7 xl:-left-52" style={{ x: topLeftX, y: topLeftY, rotate: topLeftRotate }}>
+						<WpImage image={top_left_image} className="max-sm:scale-[0.7]" />
+					</m.div>
+				)}
+				{hasImage(top_right_image) && (
+					<m.div className="absolute -right-32 -top-4 xl:-right-60" style={{ x: topRightX, y: topRightY, rotate: topRightRotate }}>
+						<WpImage image={top_right_image} className="max-sm:scale-[0.7]" />
+					</m.div>
+				)}
+				{hasImage(bottom_left_image) && (
+					<m.div className="absolute -left-32 top-48 lg:top-72 xl:-left-60" style={{ x: bottomLeftX, y: bottomLeftY, rotate: bottomLeftRotate }}>
+						<WpImage image={bottom_left_image} className="max-sm:scale-[0.7]" />
+					</m.div>
+				)}
+				{hasImage(bottom_right_image) && (
+					<m.div
+						className="absolute -right-60 top-48 lg:top-[16.875rem] xl:-right-[22.5rem]"
+						style={{ x: bottomRightX, y: bottomRightY, rotate: bottomRightRotate }}
+					>
+						<WpImage image={bottom_right_image} className="max-sm:scale-[0.7]" />
+					</m.div>
+				)}
+			</div>
 		</LazyMotion>
 	);
 }
