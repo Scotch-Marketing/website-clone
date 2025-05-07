@@ -99,7 +99,7 @@ function Button({ link, button, className = "", children, ...other }: ButtonProp
 				)}
 			</div>
 
-			<div className="wave absolute inset-x-0 top-1/2 aspect-[1/1] w-full -translate-y-[calc(50%-40px)] opacity-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.61,1,0.88,1)] group-hover:-translate-y-[calc(50%+8px)] group-hover:opacity-100" />
+			<div className="wave absolute inset-x-0 top-1/2 aspect-[1/1] w-full -translate-y-[calc(50%-40px)] opacity-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.61,1,0.88,1)] group-hover:-translate-y-[calc(50%+8px)] group-hover:opacity-100 max-sm:hidden" />
 		</div>
 	);
 }
