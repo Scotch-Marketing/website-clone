@@ -27,7 +27,12 @@ export default function FeaturedAssetAndSnippets({ heading = "", asset, snippets
 					<div className="grid gap-4 sm:grid-cols-3 sm:gap-6 xl:gap-11">
 						{snippets.map(({ snippet = "" }, index) => (
 							<div key={`snippet-${index}`} className="flex items-start gap-x-2 sm:gap-x-2.5 lg:gap-x-4">
-								<div className="mt-[0.1875rem] flex aspect-[1/1] w-4 shrink-0 items-center justify-center rounded-md bg-orange text-black lg:mt-1">
+								<div
+									className={clsx(
+										"mt-[0.1875rem] flex aspect-[1/1] w-4 shrink-0 items-center justify-center rounded-md bg-orange lg:mt-1",
+										sectionBackgroundColor === "white" ? "text-white" : "text-black"
+									)}
+								>
 									<Icon name="checkMark" />
 								</div>
 
