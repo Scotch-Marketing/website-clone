@@ -29,7 +29,7 @@ h6 {
 
 .text-h1 {
 	@include clamp("font-size", rem(36px), rem(54px), $md, $xl);
-	@apply leading-[1.1];
+	@apply leading-[1.2] md:leading-[1.1];
 }
 
 // .text-h2 {
@@ -48,28 +48,28 @@ h6 {
 // }
 
 .text-h2 {
-	@include clamp("font-size", rem(28px), rem(48px), $md, $xl);
-	@apply leading-[1.125];
+	@include clamp("font-size", rem(30px), rem(48px), $md, $xl);
+	@apply leading-[1.2] md:leading-[1.125];
 }
 
 .text-h3 {
-	@include clamp("font-size", rem(26px), rem(42px), $md, $xl);
+	@include clamp("font-size", rem(28px), rem(42px), $md, $xl);
 	@apply leading-[1.25] md:leading-[1.1];
 }
 
 .text-h4 {
-	@include clamp("font-size", rem(24px), rem(38px), $md, $xl);
-	@apply leading-[1.25];
+	@include clamp("font-size", rem(26px), rem(38px), $md, $xl);
+	@apply leading-[1.3] md:leading-[1.25];
 }
 
 .text-h5 {
-	@include clamp("font-size", rem(22px), rem(34px), $md, $xl);
-	@apply leading-[1.17];
+	@include clamp("font-size", rem(24px), rem(34px), $md, $xl);
+	@apply leading-[1.3] md:leading-[1.17];
 }
 
 .text-24-heading {
 	@include clamp("font-size", rem(20px), rem(24px), $md, $xl);
-	@apply font-heading font-semibold leading-[1.25];
+	@apply font-heading font-semibold leading-[1.3] md:leading-[1.25];
 }
 
 .text-20 {
