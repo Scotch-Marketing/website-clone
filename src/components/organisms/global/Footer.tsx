@@ -5,6 +5,7 @@ import { m, LazyMotion, domAnimation } from "motion/react";
 import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import React, { useContext, useMemo, useState } from "react";
 
 export default function Footer({ isDark }: { isDark: boolean }) {
@@ -51,7 +52,7 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 									href={link?.url}
 									key={`${link?.url}-${index}`}
 									dangerouslySetInnerHTML={{ __html: link?.title }}
-									className={clsx("text-13 transition-colors duration-200", isDark ? "text-white/30 hover:text-white" : "text-gray-50")}
+									className={clsx("text-13 transition-colors duration-200", isDark ? "text-white/30 hover:text-white" : "text-gray-50 hover:text-black")}
 								/>
 							))}
 
@@ -114,9 +115,12 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 }
 
 function FooterLink({ link }) {
+	const router = useRouter();
 	const [isHovered, setIsHovered] = useState(false);
 
-	if (!link.url) return null;
+	const isActive = router.asPath === link?.url;
+
+	if (!link?.url) return null;
 
 	return (
 		<li className="text-15-med">
@@ -124,8 +128,8 @@ function FooterLink({ link }) {
 				<m.div
 					className="absolute left-0 top-1/2 -mt-1 size-[0.5625rem] shrink-0 origin-center rounded-full bg-orange"
 					animate={{
-						opacity: isHovered ? 1 : 0,
-						scale: isHovered ? 1 : 0.4,
+						opacity: isHovered || isActive ? 1 : 0,
+						scale: isHovered || isActive ? 1 : 0.4,
 					}}
 					transition={{
 						visualDuration: 0.3,
@@ -134,7 +138,10 @@ function FooterLink({ link }) {
 					}}
 				/>
 
-				<div className={clsx("transition-transform duration-200", isHovered && "translate-x-[1.1875rem]")} dangerouslySetInnerHTML={{ __html: link.title }} />
+				<div
+					className={clsx("transition-transform duration-200", (isHovered || isActive) && "translate-x-[1.1875rem]")}
+					dangerouslySetInnerHTML={{ __html: link.title }}
+				/>
 			</Link>
 		</li>
 	);
