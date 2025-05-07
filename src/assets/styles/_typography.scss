@@ -97,11 +97,6 @@ h6 {
 	@extend %text-16-shared;
 }
 
-.text-16-mobSmaller {
-	@include clamp("font-size", rem(13px), rem(16px), $md, $xl);
-	@extend %text-16-shared;
-}
-
 // Todo - check all cases match - leading and tracking
 .text-16-med {
 	@extend .text-16;

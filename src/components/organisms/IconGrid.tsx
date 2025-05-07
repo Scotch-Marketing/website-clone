@@ -62,10 +62,7 @@ function IconGridItem({ icon, subheading = "", content = "" }: IconGridItemProps
 				<div className="text-16-med flex-1" dangerouslySetInnerHTML={{ __html: subheading }} />
 			</div>
 
-			<p
-				className={clsx("text-16-mobSmaller", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")}
-				dangerouslySetInnerHTML={{ __html: content }}
-			/>
+			<p className={clsx("text-16", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")} dangerouslySetInnerHTML={{ __html: content }} />
 		</div>
 	);
 }
