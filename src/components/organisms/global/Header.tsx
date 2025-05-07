@@ -35,7 +35,7 @@ export default function Header({ options, pageOptions }) {
 			setHasScrolled={setHasScrolled}
 		>
 			<div className="container h-full">
-				<div className={clsx("flex h-full items-center justify-between border-b", isDark ? "border-white/[0.11]" : "border-[#FAFAFA]")}>
+				<div className={clsx("flex h-full items-center justify-between border-b", isDark ? "border-white/[0.11]" : "border-gray-lightest")}>
 					<div className="flex items-center gap-x-10 lg:gap-x-[84px]">
 						<Link href="/" aria-label="Back to Home">
 							<Logo className="h-[1.7365rem] w-auto" isDark={!isDark} />

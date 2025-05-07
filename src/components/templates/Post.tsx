@@ -171,19 +171,19 @@ function Sidebar({ article_content = [], resourceContentDefaults, activeSection,
 
 				<div className="flex gap-x-2">
 					<LinkedinShareButton url={shareUrl}>
-						<div className="flex aspect-[1/1] w-[2.125rem] items-center justify-center rounded-md bg-gray-lightest transition-colors duration-300 hover:bg-gray-80">
+						<div className="flex aspect-[1/1] w-[2.125rem] items-center justify-center rounded-md bg-[#F6F6F6] transition-colors duration-300 hover:bg-gray-80">
 							<Icon name="linkedin" />
 						</div>
 					</LinkedinShareButton>
 
 					<TwitterShareButton url={shareUrl}>
-						<div className="flex aspect-[1/1] w-[2.125rem] items-center justify-center rounded-md bg-gray-lightest transition-colors duration-300 hover:bg-gray-80">
+						<div className="flex aspect-[1/1] w-[2.125rem] items-center justify-center rounded-md bg-[#F6F6F6] transition-colors duration-300 hover:bg-gray-80">
 							<Icon name="x" />
 						</div>
 					</TwitterShareButton>
 
 					<FacebookShareButton url={shareUrl}>
-						<div className="flex aspect-[1/1] w-[2.125rem] items-center justify-center rounded-md bg-gray-lightest transition-colors duration-300 hover:bg-gray-80">
+						<div className="flex aspect-[1/1] w-[2.125rem] items-center justify-center rounded-md bg-[#F6F6F6] transition-colors duration-300 hover:bg-gray-80">
 							<Icon name="facebook" />
 						</div>
 					</FacebookShareButton>
