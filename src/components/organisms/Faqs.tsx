@@ -59,7 +59,7 @@ function Faq({ question, answer, index, activeFaq, setActiveFaq }) {
 					// Todo - Check line height and tracking for this - make text-18-mobSmaller?
 					className="text-18-med group flex w-full items-center justify-between gap-x-4 text-left"
 				>
-					<span className="transition-opacity duration-300 group-hover:opacity-75" dangerouslySetInnerHTML={{ __html: question }} />
+					<span className="transition-opacity duration-300 sm:group-hover:opacity-75" dangerouslySetInnerHTML={{ __html: question }} />
 
 					<m.div initial={{ rotate: 0 }} animate={{ rotate: isActiveFaq ? 0 : 180 }} transition={{ duration: 0.4, ease }}>
 						<Icon name="caret" />

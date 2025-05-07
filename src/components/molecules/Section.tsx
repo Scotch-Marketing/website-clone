@@ -15,7 +15,7 @@ const paddingSizes = {
 		extraSmall: "pt-8 md:pt-10",
 		small: "pt-10 md:pt-16 lg:pt-88",
 		medium: "pt-12 md:pt-16 lg:pt-32",
-		large: "pt-14 md:pt-20 lg:pt-36",
+		large: "pt-16 md:pt-20 lg:pt-36",
 		extraLarge: "pt-16 md:pt-24 lg:pt-164",
 	},
 	bottom: {
@@ -23,7 +23,7 @@ const paddingSizes = {
 		extraSmall: "pb-8 md:pb-10",
 		small: "pb-10 md:pb-16 lg:pb-88",
 		medium: "pb-12 md:pb-16 lg:pb-32",
-		large: "pb-14 md:pb-20 lg:pb-36",
+		large: "pb-16 md:pb-20 lg:pb-36",
 		extraLarge: "pb-16 md:pb-24 lg:pb-164",
 	},
 };

@@ -109,18 +109,18 @@ h6 {
 }
 
 .text-15 {
-	@include clamp("font-size", rem(13px), rem(15px), $md, $xl);
+	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
 	@apply leading-[1.5] tracking-[0.075px];
 }
 
 // Todo - check all cases match - tracking
 .text-15-med {
-	@include clamp("font-size", rem(13px), rem(15px), $md, $xl);
+	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
 	@apply font-medium leading-[1.5];
 }
 
 %text-14-shared {
-	@include clamp("font-size", rem(13px), rem(14px), $md, $xl);
+	@include clamp("font-size", rem(14px), rem(14px), $md, $xl);
 	@apply leading-[1.5];
 }
 

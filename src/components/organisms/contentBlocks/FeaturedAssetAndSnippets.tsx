@@ -24,7 +24,7 @@ export default function FeaturedAssetAndSnippets({ heading = "", asset, snippets
 				<Asset {...asset} className="rounded-lg" />
 
 				{snippets?.length > 0 && (
-					<div className="grid gap-5 sm:grid-cols-3 sm:gap-6 xl:gap-11">
+					<div className="grid gap-5 sm:grid-cols-3 sm:gap-7 xl:gap-11">
 						{snippets.map(({ snippet = "" }, index) => (
 							<div key={`snippet-${index}`} className="flex items-start gap-x-2 sm:gap-x-2.5 lg:gap-x-4">
 								<div

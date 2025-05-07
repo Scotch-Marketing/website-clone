@@ -56,7 +56,7 @@ function TextCard({ heading = "", snippets = [], asset, isBreakpointPassed = fal
 					<div key={`snippet-${index}`} className="flex items-start gap-x-2 sm:gap-x-2.5 lg:gap-x-4">
 						<div
 							className={clsx(
-								"mt-[0.1875rem flex aspect-[1/1] w-4 shrink-0 items-center justify-center rounded-md bg-orange text-black lg:mt-1",
+								"mt-[0.1875rem] flex aspect-[1/1] w-4 shrink-0 items-center justify-center rounded-md bg-orange lg:mt-1",
 								sectionBackgroundColor === "white" ? "text-white" : "text-black"
 							)}
 						>
