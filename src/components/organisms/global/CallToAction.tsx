@@ -21,16 +21,11 @@ export default function CallToAction({
 	return (
 		<section ref={ref} className={clsx("md:pt-8", isDark ? "bg-black" : "bg-white")}>
 			<div className="container">
-				<div
-					className={clsx(
-						"overflow-hidden rounded-md ring-1 ring-inset max-md:text-center",
-						isDark ? "bg-gray-5 ring-gray-outline" : "bg-[#FAFAFA] ring-[#FAFAFA]"
-					)}
-				>
-					<div className="flex max-md:flex-col md:items-center md:gap-x-10 xl:gap-x-[101px]">
-						<Asset {...call_to_action} sectionRef={ref} />
+				<div className={clsx("overflow-hidden rounded-md border", isDark ? "border-gray-10 bg-gray-5" : "border-[#FAFAFA] bg-[#FAFAFA]")}>
+					<div className="flex flex-col-reverse items-center md:flex-row">
+						<Asset {...call_to_action} sectionRef={ref} className="w-full shrink-0 md:w-[51%] xl:max-w-[38.625rem]" />
 
-						<TextCard {...call_to_action} sectionRef={ref} isDark={isDark} />
+						<TextCard {...call_to_action} sectionRef={ref} className="flex-1" isDark={isDark} />
 					</div>
 
 					<FootNote {...call_to_action} isDark={isDark} />
@@ -43,9 +38,10 @@ export default function CallToAction({
 type AssetProps = {
 	image?: ImageProps;
 	sectionRef: React.RefObject<HTMLDivElement>;
+	className?: string;
 };
 
-function Asset({ image, sectionRef }: AssetProps) {
+function Asset({ image, sectionRef, className = "" }: AssetProps) {
 	const { scrollYProgress } = useScroll({
 		target: sectionRef,
 		offset: ["start end", "end center"],
@@ -59,16 +55,18 @@ function Asset({ image, sectionRef }: AssetProps) {
 		[]
 	);
 
-	const assetX = useTransform(scrollYProgress, [0, 0.5], [-250, 0]);
+	const assetX = useTransform(scrollYProgress, [0, 0.5], [-150, 0]);
 	const smoothAssetX = useSpring(assetX, springConfig);
 
 	if (!image?.url) return null;
 
 	return (
 		<LazyMotion features={domAnimation}>
-			<m.div className="w-full shrink-0 md:max-w-[50%] xl:max-w-[618px]" style={{ x: smoothAssetX }}>
-				<WpImage image={image} className="w-full" />
-			</m.div>
+			<div className={clsx("bg-black", className)}>
+				<m.div className="max-md:!transform-none" style={{ x: smoothAssetX }}>
+					<WpImage image={image} className="w-full" />
+				</m.div>
+			</div>
 		</LazyMotion>
 	);
 }
@@ -77,10 +75,11 @@ type TextCardProps = {
 	heading?: string;
 	links?: LinkProps[];
 	sectionRef: React.RefObject<HTMLDivElement>;
+	className?: string;
 	isDark?: boolean;
 };
 
-function TextCard({ heading, links = [], sectionRef, isDark = false }: TextCardProps) {
+function TextCard({ heading, links = [], sectionRef, className = "", isDark = false }: TextCardProps) {
 	const isInView = useInView(sectionRef, {
 		once: true,
 		margin: "0px 0px -50% 0px",
@@ -117,31 +116,30 @@ function TextCard({ heading, links = [], sectionRef, isDark = false }: TextCardP
 	return (
 		<LazyMotion features={domAnimation}>
 			<m.div
-				className="mt-8 flex flex-col max-md:order-first max-md:items-center md:mt-5 md:pr-6"
+				className={clsx("flex justify-center px-6 py-8 sm:p-8 lg:p-10", className)}
 				variants={containerVariants}
 				initial="hidden"
 				animate={isInView ? "visible" : "hidden"}
 			>
-				<m.div variants={childVariants}>
-					<div className="mb-6 self-center text-white md:mb-10 md:self-start">
+				<div className="flex w-full max-w-[26.25rem] flex-col items-center text-center md:items-start md:text-left">
+					<m.div className="mb-6 w-9 lg:mb-11" variants={childVariants}>
 						<WaterMark isDark={!isDark} />
-					</div>
-				</m.div>
+					</m.div>
 
-				{heading && (
-					<m.div variants={childVariants}>
-						<h4
-							className={clsx("text-h2 mb-6 max-w-[420px] max-md:px-4 max-2xs:text-[1.75rem] lg:mb-[52px]", isDark ? "text-white" : "text-black")}
+					{heading && (
+						<m.h4
+							className={clsx("text-h3 mb-6 max-md:text-balance lg:mb-[3.25rem]", isDark ? "text-white" : "text-black")}
 							dangerouslySetInnerHTML={{ __html: heading }}
+							variants={childVariants}
 						/>
-					</m.div>
-				)}
+					)}
 
-				{links?.length > 0 && (
-					<m.div variants={childVariants}>
-						<LinkGroup links={links} />
-					</m.div>
-				)}
+					{links?.length > 0 && (
+						<m.div variants={childVariants}>
+							<LinkGroup links={links} />
+						</m.div>
+					)}
+				</div>
 			</m.div>
 		</LazyMotion>
 	);
@@ -158,7 +156,7 @@ function FootNote({ foot_note = "", isDark = false }: FootNoteProps) {
 	return (
 		<div
 			className={clsx("text-15 border-t p-4 text-center", isDark ? "border-gray-outline text-gray-40" : "text-cta-overwrite border-[#EDEDED] text-gray-40")}
-			dangerouslySetInnerHTML={{ __html: highlightTextContent(foot_note, clsx("font-medium", isDark ? "text-white" : "text-black")) }}
+			dangerouslySetInnerHTML={{ __html: highlightTextContent(foot_note, clsx("font-medium max-md:block", isDark ? "text-white" : "text-black")) }}
 		/>
 	);
 }
