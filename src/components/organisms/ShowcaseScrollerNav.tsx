@@ -4,7 +4,7 @@ import { FeaturedAssetAndSnippetsProps } from "~/components/organisms/contentBlo
 import { TwoColumnTextAndAssetProps } from "~/components/organisms/contentBlocks/TwoColumnTextAndAsset";
 import { TwoColumnCardAndTileProps } from "~/components/organisms/contentBlocks/TwoColumnCardAndTile";
 import DotLabel from "~/components/atoms/global/DotLabel";
-import { useInView } from "motion/react";
+import { motion, useInView } from "motion/react";
 import dynamic from "next/dynamic";
 import clsx from "clsx";
 import React, { useEffect, useRef, useState } from "react";
@@ -55,7 +55,7 @@ type NavListProps = {
 	onItemClick: (index: number) => void;
 };
 
-// Todo - nav list into select on mobile
+// Todo - nav list into select on mobile ???
 function NavList({ items, activeIndex, onItemClick }: NavListProps) {
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
@@ -70,19 +70,24 @@ function NavList({ items, activeIndex, onItemClick }: NavListProps) {
 							type="button"
 							aria-label="Navigate to section"
 							className={clsx(
-								"group relative inline-block transition-[transform,color] duration-300",
-								sectionBackgroundColor === "white" ? "hover:text-black" : "hover:text-white",
-								isActive && clsx("translate-x-[1.1875rem]", sectionBackgroundColor === "white" ? "text-black" : "text-white")
+								"group relative inline-block transition-colors duration-300",
+								sectionBackgroundColor === "white" ? clsx("hover:text-black", isActive && "text-black") : clsx("hover:text-white", isActive && "text-white")
 							)}
 							onClick={() => onItemClick(index)}
 						>
-							<div
-								className={`absolute -left-[1.1875rem] top-1/2 aspect-[1/1] w-[0.5625rem] -translate-y-1/2 rounded-full bg-orange transition-opacity duration-300 ${
-									isActive ? "opacity-100" : "opacity-0"
-								}`}
-							/>
+							{isActive && (
+								<motion.div
+									layoutId="navActiveDot"
+									transition={{
+										visualDuration: 0.3,
+										type: "spring",
+										bounce: 0.3,
+									}}
+									className="absolute left-0 top-1/2 -mt-1 aspect-[1/1] w-[0.5625rem] rounded-full bg-orange transition-opacity duration-300"
+								/>
+							)}
 
-							<div>{label}</div>
+							<div className={clsx("transition-transform duration-300", isActive && "translate-x-[1.1875rem]")}>{label}</div>
 						</button>
 					</li>
 				);
