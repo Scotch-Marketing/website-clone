@@ -1,18 +1,20 @@
+import { GlobalContext } from "~/utils/context";
 import Logo from "~/components/atoms/global/Logo";
 import WpImage from "~/components/atoms/media/WpImage";
-import Link from "next/link";
-import Image from "next/image";
-import { useMemo, useState } from "react";
 import { m, LazyMotion, domAnimation } from "motion/react";
 import clsx from "clsx";
-import type { WpOptions } from "~/types/wp";
+import Image from "next/image";
+import Link from "next/link";
+import React, { useContext, useMemo, useState } from "react";
 
-export default function Footer({ options, pageOptions }: { options: WpOptions; pageOptions: { footer_background_color: "white" | "black" } }) {
-	const currentYear = useMemo(() => new Date().getFullYear(), []);
+export default function Footer({ isDark }: { isDark: boolean }) {
+	const [context] = useContext(GlobalContext);
+	const { options = {} } = context || {};
 	const { social_links, legal, footer_nav } = options;
 
-	const isDark = pageOptions?.footer_background_color === "black" || !pageOptions;
 	const hasLinks = footer_nav?.items?.length > 0;
+
+	const currentYear = useMemo(() => new Date().getFullYear(), []);
 
 	return (
 		<LazyMotion features={domAnimation}>

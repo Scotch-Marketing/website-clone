@@ -49,6 +49,7 @@ export type WpPage = {
 	sections: FlexibleContent[];
 	seo: WpSeo;
 	page_options?: {
+		header_background_color: "white" | "black";
 		footer_background_color: "white" | "black";
 	};
 	categories?: {

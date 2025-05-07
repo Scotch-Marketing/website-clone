@@ -8,7 +8,7 @@ import Script from "next/script";
 import localFont from "next/font/local";
 import { Inter } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import type { WpOptions, WpPage } from "~/types/wp";
 
 type MyAppProps = {
@@ -29,6 +29,13 @@ const inter = Inter({ subsets: ["latin"] });
 
 export default function MyApp({ Component, pageProps }: MyAppProps) {
 	const [context, setContext] = useState(pageProps);
+	const headerBackgroundColor = pageProps?.page?.page_options?.header_background_color;
+
+	const [isDark, setIsDark] = useState(headerBackgroundColor === "black");
+
+	useEffect(() => {
+		setIsDark(headerBackgroundColor === "black");
+	}, [headerBackgroundColor]);
 
 	if (!pageProps?.options) {
 		return null;
@@ -41,17 +48,18 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 				:root {
 					--font-mori: ${mori.style.fontFamily};
 					--font-inter: ${inter.style.fontFamily};
+				}
 			`}</style>
 
-			<Header options={context.options} pageOptions={pageProps.page?.page_options} />
+			<Header isDark={isDark} />
 			{/* Todo - what is this? */}
 			<div className="header-padding" />
 
 			<Component {...pageProps} />
 
-			<CallToAction options={context.options} pageOptions={pageProps.page?.page_options} />
+			<CallToAction isDark={isDark} />
 
-			<Footer options={context.options} pageOptions={pageProps.page?.page_options} />
+			<Footer isDark={isDark} />
 
 			{process.env.NEXT_PUBLIC_GTM_ID ? <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} /> : null}
 

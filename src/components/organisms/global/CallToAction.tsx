@@ -1,22 +1,19 @@
+import { GlobalContext } from "~/utils/context";
 import highlightTextContent from "~/utils/highlightTextContent";
-import { WpOptions } from "~/types/wp";
 import WaterMark from "~/components/atoms/global/WaterMark";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
 import LinkGroup from "~/components/molecules/LinkGroup";
 import { LinkProps } from "~/components/atoms/links/Link";
 import { LazyMotion, m, domAnimation, useScroll, useTransform, useSpring, useInView } from "motion/react";
 import clsx from "clsx";
-import React, { useMemo, useRef } from "react";
+import React, { useContext, useMemo, useRef } from "react";
 
-export default function CallToAction({
-	options: { call_to_action },
-	pageOptions,
-}: {
-	options: WpOptions;
-	pageOptions: { footer_background_color: "white" | "black" };
-}) {
+export default function CallToAction({ isDark }: { isDark: boolean }) {
+	const [context] = useContext(GlobalContext);
+	const { options = {} } = context || {};
+	const { call_to_action = {} } = options;
+
 	const ref = useRef<HTMLDivElement>(null);
-	const isDark = pageOptions?.footer_background_color === "black" || !pageOptions;
 
 	return (
 		<section ref={ref} className={clsx("md:pt-8", isDark ? "bg-black" : "bg-white")}>
