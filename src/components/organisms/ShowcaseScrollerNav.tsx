@@ -83,11 +83,11 @@ function NavList({ items, activeIndex, onItemClick }: NavListProps) {
 										type: "spring",
 										bounce: 0.3,
 									}}
-									className="absolute left-0 top-1/2 -mt-1 aspect-[1/1] w-[0.5625rem] rounded-full bg-orange transition-opacity duration-300"
+									className="absolute left-0 top-1/2 -mt-1 size-[0.5625rem] rounded-full bg-orange transition-opacity duration-300"
 								/>
 							)}
 
-							<div className={clsx("transition-transform duration-300", isActive && "translate-x-[1.1875rem]")}>{label}</div>
+							<div className={clsx("transition-transform duration-300", isActive && "translate-x-[1.1875rem]")} dangerouslySetInnerHTML={{ __html: label }} />
 						</button>
 					</li>
 				);

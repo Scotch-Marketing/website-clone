@@ -21,7 +21,6 @@ html {
 }
 
 .hover-blur-group:hover > *:not(:hover) {
-	// filter: blur(1px);
 	opacity: 0.6;
 }
 
