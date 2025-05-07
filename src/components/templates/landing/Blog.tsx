@@ -101,8 +101,8 @@ function FeaturedPost({ label = "", label_icon, post = {} }: FeaturedPostProps) 
 						className="group flex flex-col justify-between gap-4 rounded-lg bg-gray-lightest p-3 transition-colors duration-300 hover:bg-gray-100 sm:gap-5 sm:p-4 md:flex-row md:gap-8 lg:rounded-[0.625rem] lg:p-6"
 					>
 						<div className="flex-1 md:max-w-[44.875rem]">
-							<div className="relative aspect-[718/442] overflow-hidden rounded-lg bg-gray-100 lg:rounded-[0.625rem]">
-								<WpImage image={featured_image} className="object-cover" fill />
+							<div className="relative aspect-[718/442] overflow-hidden rounded-lg bg-gray-20 lg:rounded-[0.625rem]">
+								<WpImage image={featured_image} className="object-cover transition-opacity duration-300 group-hover:opacity-80" fill />
 							</div>
 						</div>
 
@@ -110,7 +110,7 @@ function FeaturedPost({ label = "", label_icon, post = {} }: FeaturedPostProps) 
 							<div className="flex items-center justify-between gap-x-10">
 								<DotLabel label="Blog" />
 
-								<div className="flex size-7 items-center justify-center rounded-full bg-orange text-white sm:size-8 lg:size-10">
+								<div className="flex size-7 items-center justify-center rounded-full bg-orange text-white transition-colors duration-300 group-hover:bg-black sm:size-8 lg:size-10">
 									<div className="w-3.5 sm:w-4 lg:w-[1.125rem]">
 										<Icon name="arrowExternal" />
 									</div>
