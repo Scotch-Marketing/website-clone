@@ -30,12 +30,15 @@ const inter = Inter({ subsets: ["latin"] });
 export default function MyApp({ Component, pageProps }: MyAppProps) {
 	const [context, setContext] = useState(pageProps);
 	const headerBackgroundColor = pageProps?.page?.page_options?.header_background_color;
+	const footerBackgroundColor = pageProps?.page?.page_options?.footer_background_color;
 
-	const [isDark, setIsDark] = useState(headerBackgroundColor === "black");
+	const [isDarkHeader, setIsDarkHeader] = useState(headerBackgroundColor === "black");
+	const [isDarkFooter, setIsDarkFooter] = useState(footerBackgroundColor === "black");
 
 	useEffect(() => {
-		setIsDark(headerBackgroundColor === "black");
-	}, [headerBackgroundColor]);
+		setIsDarkHeader(headerBackgroundColor === "black");
+		setIsDarkFooter(footerBackgroundColor === "black");
+	}, [headerBackgroundColor, footerBackgroundColor]);
 
 	if (!pageProps?.options) {
 		return null;
@@ -51,15 +54,15 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 				}
 			`}</style>
 
-			<Header isDark={isDark} />
+			<Header isDark={isDarkHeader} />
 			{/* Todo - what is this? */}
 			<div className="header-padding" />
 
 			<Component {...pageProps} />
 
-			<CallToAction isDark={isDark} />
+			<CallToAction isDark={isDarkFooter} />
 
-			<Footer isDark={isDark} />
+			<Footer isDark={isDarkFooter} />
 
 			{process.env.NEXT_PUBLIC_GTM_ID ? <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} /> : null}
 
