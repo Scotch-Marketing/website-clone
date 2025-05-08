@@ -181,7 +181,10 @@ function AccordionItem({
 			>
 				{icon?.url && <WpImage image={icon} className="w-6 shrink-0" />}
 				{link?.title && (
-					<div className={clsx("text-18-med flex-1 !leading-[1.33]", sectionBackgroundColor === "white" ? "text-black" : "text-white")}>{link.title}</div>
+					<div
+						className={clsx("text-18-med flex-1 !leading-[1.33]", sectionBackgroundColor === "white" ? "text-black" : "text-white")}
+						dangerouslySetInnerHTML={{ __html: link.title }}
+					/>
 				)}
 			</AccordionItemButton>
 
