@@ -10,10 +10,10 @@ function Author(props) {
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
 	return (
-		<div className={clsx("flex items-center gap-x-4 lg:gap-x-6", isCentered && "justify-center")}>
+		<div className={clsx("flex flex-col items-center gap-2 md:flex-row md:gap-4 lg:gap-x-6", isCentered && "justify-center")}>
 			{hasAvatar && <WpImage image={avatar} className="w-[2.375rem] shrink-0 overflow-hidden rounded-lg" />}
 
-			<div className={clsx("flex-1 space-y-px", !hasAvatar && "text-center")}>
+			<div className={clsx("flex-1 text-center md:space-y-px", hasAvatar && "md:text-left")}>
 				{name && (
 					<div
 						className={clsx("text-14-med", sectionBackgroundColor === "white" ? "text-gray-10" : "text-white/90")}

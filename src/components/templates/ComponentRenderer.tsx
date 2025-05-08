@@ -3,7 +3,7 @@ import Faqs from "~/components/organisms/Faqs";
 import FeaturedResources from "~/components/organisms/FeaturedResources";
 import FeatureTabs from "~/components/organisms/FeatureTabs";
 import FocusCardsAccordion from "~/components/organisms/FocusCardsAccordion";
-import IconGrid from "~/components/organisms/IconGrid";
+import IconGrid from "~/components/organisms/iconGrid/IconGrid";
 import List from "~/components/organisms/List";
 import LogosAndText from "~/components/organisms/LogosAndText";
 import Masthead from "~/components/organisms/Masthead";
