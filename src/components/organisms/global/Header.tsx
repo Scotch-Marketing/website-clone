@@ -47,13 +47,18 @@ export default function Header({ isDark }: { isDark: boolean }) {
 				<div className={clsx("flex h-full items-center justify-between border-b", isDark ? "border-white/[0.11]" : "border-gray-lightest")}>
 					<div className="flex items-center gap-x-10 lg:gap-x-[84px]">
 						<NextLink href="/" aria-label="Back to Home">
-							<Logo className="h-[1.7365rem] w-auto" isDark={!isDark} />
+							<Logo className="h-[1.7365rem] w-auto transition-opacity duration-300 hover:opacity-80" isDark={!isDark} />
 						</NextLink>
 
 						{header_nav?.items?.length > 0 && (
-							<nav className="hidden lg:flex lg:items-center lg:gap-x-[47px]">
+							<nav className="hidden lg:flex lg:items-center lg:gap-x-12">
 								{header_nav.items.map(({ link }) => (
-									<NextLink key={link.url} href={link.url} aria-label={link.title} className="text-14 !leading-none !tracking-[0.00875rem]">
+									<NextLink
+										key={link.url}
+										href={link.url}
+										aria-label={link.title}
+										className="text-14 !leading-none tracking-[0.14px] transition-colors duration-200 hover:text-orange"
+									>
 										{link.title}
 									</NextLink>
 								))}
