@@ -13,6 +13,7 @@ import Tabs from "~/components/organisms/Tabs";
 import Testimonial from "~/components/organisms/Testimonial";
 import TextCard from "~/components/molecules/TextCard";
 import TextCardWithList from "~/components/organisms/TextCardWithList";
+import TextLinkAssetSwitcher from "~/components/organisms/TextLinkAssetSwitcher";
 import ThenAndNow from "~/components/organisms/ThenAndNow";
 import TwoColumnTextAndAsset from "~/components/organisms/TwoColumnTextAndAsset";
 
@@ -32,6 +33,7 @@ const componentMap = {
 	testimonial: Testimonial,
 	text_card: (props) => <TextCard {...props.text_card} />,
 	text_card_with_list: TextCardWithList,
+	text_link_asset_switcher: TextLinkAssetSwitcher,
 	then_and_now: ThenAndNow,
 	two_column_text_and_asset: TwoColumnTextAndAsset,
 
