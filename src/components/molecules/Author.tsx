@@ -22,7 +22,7 @@ function Author(props) {
 				)}
 
 				{role && (
-					<div className={clsx("text-14", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")} dangerouslySetInnerHTML={{ __html: role }} />
+					<div className={clsx("text-14", sectionBackgroundColor === "white" ? "text-gray-50" : "text-white/40")} dangerouslySetInnerHTML={{ __html: role }} />
 				)}
 			</div>
 		</div>

@@ -23,8 +23,15 @@ export default Testimonial;
 function SimpleTestimonial({ acf: { quote = "", author }, quote_max_width = null }) {
 	const quoteMaxWidthStyle = quote_max_width ? maxWidthProps(quote_max_width, true) : null;
 
+	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
+
 	return (
-		<div className="mx-auto flex w-full max-w-[38.625rem] flex-col items-center space-y-6 border-t border-gray-outline pt-8 md:space-y-8 md:pt-[3.625rem]">
+		<div
+			className={clsx(
+				"mx-auto flex w-full max-w-[38.625rem] flex-col items-center space-y-6 border-t pt-8 md:space-y-8 md:pt-[3.625rem]",
+				sectionBackgroundColor === "white" ? "border-gray-100" : "border-gray-outline"
+			)}
+		>
 			<div className="text-quote mx-auto text-center" {...quoteMaxWidthStyle} dangerouslySetInnerHTML={{ __html: quote }} />
 
 			<Author {...author} isCentered />
