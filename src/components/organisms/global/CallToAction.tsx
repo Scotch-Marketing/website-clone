@@ -79,7 +79,7 @@ type TextCardProps = {
 
 function TextCard({ heading, links = [], sectionRef, className = "", isDark = false }: TextCardProps) {
 	const isInView = useInView(sectionRef, {
-		once: true,
+		once: false,
 		margin: "0px 0px -50% 0px",
 	});
 
