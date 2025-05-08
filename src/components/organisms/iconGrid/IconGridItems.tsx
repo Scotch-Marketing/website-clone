@@ -15,7 +15,7 @@ export default function IconGridItems({ items, inlineIcons = false, className = 
 
 	const isInView = useInView(sectionRef, {
 		once: true,
-		margin: "0px 0px -25% 0px",
+		amount: "all",
 	});
 
 	// Todo - Duplicate
