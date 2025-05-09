@@ -124,12 +124,20 @@ type NavGroupProps = NavGroupDataProps & {
 };
 
 function NavGroup({ groupName = "", links = [], index }: NavGroupProps) {
-	const { activeNavGroup, setActiveNavGroup, activeLegalSection } = useLegalContext();
+	const { activeNavGroup, setActiveNavGroup, activeLegalSection, setIsManualScrolling } = useLegalContext();
 
 	const isActiveNavGroup = activeNavGroup === index;
 
 	const handleToggle = () => {
 		setActiveNavGroup(isActiveNavGroup ? null : index);
+	};
+
+	const handleNavClick = () => {
+		setIsManualScrolling(false);
+
+		setTimeout(() => {
+			setIsManualScrolling(true);
+		}, 1000);
 	};
 
 	const ease = [0.5, 0.16, 0.1, 1];
@@ -166,7 +174,7 @@ function NavGroup({ groupName = "", links = [], index }: NavGroupProps) {
 					>
 						<li className="text-16 text-gray-50">
 							{links.map((link, linkIndex) => {
-								const isActiveLink = activeLegalSection === linkIndex;
+								const isActiveLink = activeLegalSection === link;
 
 								return (
 									<Link
@@ -174,22 +182,26 @@ function NavGroup({ groupName = "", links = [], index }: NavGroupProps) {
 										type="button"
 										aria-label="Legal Nav Link"
 										key={`navLink-${linkIndex}`}
-										className={clsx("relative ml-8 block w-full py-3 text-left", isActiveLink && "text-white")}
+										className={clsx(
+											"relative ml-8 block w-[calc(100%-2rem)] py-3 text-left transition-colors duration-200 hover:text-white/80",
+											isActiveLink && "text-white"
+										)}
+										onClick={handleNavClick}
 									>
 										{isActiveLink && (
 											<motion.div
-												layoutId={`navActiveDot-${index}`}
+												layoutId="legalNavActiveDot"
 												transition={{
 													visualDuration: 0.3,
 													type: "spring",
 													bounce: 0.3,
 												}}
-												className="absolute left-0 top-1/2 -mt-1 size-[0.5625rem] rounded-full bg-orange transition-opacity duration-300"
+												className="absolute left-0 top-5 size-[0.5625rem] rounded-full bg-orange transition-opacity duration-300"
 											/>
 										)}
 
 										<div
-											className={clsx("transition-transform duration-300", isActiveLink && "translate-x-[1.1875rem]")}
+											className={clsx("transition-[margin-left] duration-300", isActiveLink && "ml-[1.1875rem]")}
 											dangerouslySetInnerHTML={{ __html: link }}
 										/>
 									</Link>
@@ -210,7 +222,7 @@ type LegalGroupProps = {
 
 function LegalGroup({ sections = [], index }: LegalGroupProps) {
 	const legalGroupRef = useRef<HTMLDivElement | null>(null);
-	const { setActiveNavGroup } = useLegalContext();
+	const { setActiveNavGroup, isManualScrolling } = useLegalContext();
 
 	const isInView = useInView(legalGroupRef, {
 		once: false,
@@ -218,13 +230,13 @@ function LegalGroup({ sections = [], index }: LegalGroupProps) {
 	});
 
 	useEffect(() => {
-		if (isInView) {
+		if (isInView && isManualScrolling) {
 			setActiveNavGroup(index);
 		}
 	}, [isInView]);
 
 	return (
-		<div ref={legalGroupRef}>
+		<div ref={legalGroupRef} className="space-y-20">
 			{sections.map((section, sectionIndex) => (
 				<LegalSection key={`legalSection-${sectionIndex}`} {...section} index={sectionIndex} className="scroll-mt-10" />
 			))}
@@ -254,7 +266,7 @@ function LegalSection({ label = "", text_content = "", className = "", index }: 
 
 	useEffect(() => {
 		if (isInView) {
-			setActiveLegalSection(index);
+			setActiveLegalSection(label);
 		}
 	}, [isInView]);
 

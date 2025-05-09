@@ -7,8 +7,10 @@ type LegalContextType = {
 	setActiveNavLink: (link: number) => void;
 	activeLegalGroup: number;
 	setActiveLegalGroup: (group: number) => void;
-	activeLegalSection: number;
-	setActiveLegalSection: (section: number) => void;
+	activeLegalSection: string;
+	setActiveLegalSection: (section: string) => void;
+	isManualScrolling: boolean;
+	setIsManualScrolling: (isScrolling: boolean) => void;
 };
 
 const LegalContext = createContext<LegalContextType | undefined>(undefined);
@@ -26,8 +28,8 @@ export function LegalProvider({ children }: { children: React.ReactNode }) {
 	const [activeNavGroup, setActiveNavGroup] = useState(0);
 	const [activeNavLink, setActiveNavLink] = useState(0);
 	const [activeLegalGroup, setActiveLegalGroup] = useState(0);
-	const [activeLegalSection, setActiveLegalSection] = useState(0);
-
+	const [activeLegalSection, setActiveLegalSection] = useState("");
+	const [isManualScrolling, setIsManualScrolling] = useState(true);
 	return (
 		<LegalContext.Provider
 			value={{
@@ -39,6 +41,8 @@ export function LegalProvider({ children }: { children: React.ReactNode }) {
 				setActiveLegalGroup,
 				activeLegalSection,
 				setActiveLegalSection,
+				isManualScrolling,
+				setIsManualScrolling,
 			}}
 		>
 			{children}
