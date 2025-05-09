@@ -158,7 +158,7 @@ function Sidebar({ article_content = [], resourceContentDefaults, activeSection,
 					<ul className="space-y-3">
 						{navLinks.map((link, index) => (
 							<li key={`sidebarNavItem-${index}`} className="text-14 tracking-[-0.14px]] !leading-[1.45]">
-								<a
+								<Link
 									href={`#${slugify(link)}`}
 									className={clsx(
 										"inline-block transition-colors duration-300 hover:text-black",
@@ -166,7 +166,7 @@ function Sidebar({ article_content = [], resourceContentDefaults, activeSection,
 									)}
 								>
 									{link}
-								</a>
+								</Link>
 							</li>
 						))}
 					</ul>

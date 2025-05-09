@@ -180,6 +180,11 @@ h6 {
 	@apply leading-[1.5] tracking-[0.08px];
 }
 
+.text-legal-body {
+	@include clamp("font-size", rem(15px), rem(18px), $md, $xl);
+	@apply leading-[1.5] tracking-[-0.03px];
+}
+
 .text-article-quote {
 	@include clamp("font-size", rem(18px), rem(24px), $md, $xl);
 	@apply font-medium leading-[1.4];
@@ -210,6 +215,7 @@ h6 {
 		h5,
 		h6 {
 			@apply font-body font-medium first:mt-0;
+			color: inherit;
 		}
 		h1,
 		h2 {
@@ -240,6 +246,32 @@ h6 {
 					background-size: 16px 17px;
 				}
 			}
+		}
+	}
+	&.prose-legal {
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			@apply font-body font-semibold first:mt-0;
+			color: inherit;
+		}
+		h1,
+		h2 {
+			@apply text-h4 mb-8 mt-12;
+		}
+		h3 {
+			@apply text-24-heading mb-6 mt-8;
+		}
+		h4,
+		h5,
+		h6 {
+			@apply text-20-heading mb-6 mt-8;
+		}
+		p {
+			@apply text-legal-body text-white/60;
 		}
 	}
 }

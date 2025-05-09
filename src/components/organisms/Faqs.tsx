@@ -61,7 +61,7 @@ function Faq({ question, answer, index, activeFaq, setActiveFaq }) {
 				>
 					<span className="transition-opacity duration-300 sm:group-hover:opacity-75" dangerouslySetInnerHTML={{ __html: question }} />
 
-					<m.div initial={{ rotate: 0 }} animate={{ rotate: isActiveFaq ? 0 : 180 }} transition={{ duration: 0.4, ease }}>
+					<m.div initial={{ rotate: 0 }} animate={{ rotate: isActiveFaq ? 0 : 180 }} transition={{ duration: 0.4, ease }} className="w-5 text-orange">
 						<Icon name="caret" />
 					</m.div>
 				</button>

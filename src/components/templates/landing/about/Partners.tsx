@@ -88,7 +88,9 @@ export default function Partners({ heading = "", logos: partnerLogos = [] }: Par
 					{heading && <div className="text-15 text-center text-white/60" dangerouslySetInnerHTML={{ __html: heading }} />}
 
 					{isBreakpointCrossed ? (
-						<div className={clsx("logo-marquee", sectionBackgroundColor === "white" ? "before:from-white" : "before:from-black")}>
+						<div
+							className={clsx("logo-marquee", sectionBackgroundColor === "white" ? "before:from-white after:from-white" : "before:from-black after:from-black")}
+						>
 							<Marquee speed={40} gradient={false}>
 								{[...logos, ...logos, ...logos]?.map(({ logo }, index) => (
 									<div key={`logo-${index}`} className="mx-8">

@@ -1,5 +1,3 @@
-import { useRouter } from "next/router";
-
 export function getFirstCategory(categories = []) {
 	return categories.length > 0 ? categories[0] : null;
 }

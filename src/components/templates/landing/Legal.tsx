@@ -1,11 +1,268 @@
-function Legal({ legal }) {
+import slugify from "~/utils/slugify";
+import { getFormattedDate } from "~/utils/resources";
+import { getSectionPaddingClasses, getSectionColors } from "~/components/molecules/Section";
+import Icon from "~/components/atoms/Icon";
+import { LegalProvider, useLegalContext } from "~/components/templates/landing/legal/LegalContext";
+import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
+import { m, AnimatePresence, LazyMotion, domAnimation, useInView, motion } from "motion/react";
+import clsx from "clsx";
+import Link from "next/link";
+import React, { useEffect, useRef } from "react";
+
+type LegalProps = {
+	masthead: {
+		heading: string;
+		last_updated?: LastUpdatedProps;
+	};
+	content?: {
+		name?: string;
+		sections?: LegalSectionDataProps[];
+	}[];
+};
+
+export default function Legal({ masthead, content = [] }: LegalProps) {
+	const { heading: mainHeading, last_updated } = masthead || {};
+
+	const navGroups =
+		content
+			?.filter(({ sections }) => sections?.length > 0)
+			.map(({ name, sections }) => ({
+				groupName: name,
+				links: sections.filter((section) => section.label).map((section) => section.label),
+			}))
+			.filter((group) => group.links.length > 0) || [];
+
+	const legalGroups =
+		content
+			?.filter(({ sections }) => sections?.length > 0)
+			.map(({ sections }) => ({
+				sections: sections.map((section) => ({
+					label: section.label,
+					text_content: section.text_content,
+				})),
+			})) || [];
+
 	return (
-		<section>
-			<div className="container">
-				<div className="mdx:text-h2 text-h3" dangerouslySetInnerHTML={{ __html: legal?.title }} />
-			</div>
-		</section>
+		<LegalProvider>
+			<>
+				<section className={getSectionColors("black")}>
+					<div className="container">
+						<div className="border-b border-gray-20 py-[6.125rem]">
+							<h1 className="text-h1" dangerouslySetInnerHTML={{ __html: mainHeading }} />
+						</div>
+					</div>
+				</section>
+
+				<section className={clsx(getSectionColors("black"), getSectionPaddingClasses({ paddingTop: "medium", paddingBottom: "medium" }))}>
+					<div className="container">
+						<div className="flex items-start justify-between gap-x-12">
+							<Nav navGroups={navGroups} className="sticky top-20 w-1/4 max-w-[17.875rem] shrink-0" />
+
+							<div className="max-w-[46rem] flex-1 space-y-12">
+								<LastUpdated {...last_updated} />
+
+								{legalGroups.length > 0 && (
+									<div className="space-y-20">
+										{legalGroups.map(({ sections }, index) => (
+											<LegalGroup key={`legalGroup-${index}`} sections={sections} index={index} />
+										))}
+									</div>
+								)}
+							</div>
+						</div>
+					</div>
+				</section>
+			</>
+		</LegalProvider>
 	);
 }
 
-export default Legal;
+type LastUpdatedProps = {
+	icon?: ImageProps;
+	pre_text?: string;
+	date?: string;
+};
+
+function LastUpdated({ icon, pre_text, date }: LastUpdatedProps) {
+	if (!date) return null;
+
+	const formattedDate = getFormattedDate(date);
+
+	return (
+		<div className="flex items-center gap-x-2.5">
+			{icon?.url && <WpImage image={icon} className="w-5 shrink-0 md:w-6" />}
+
+			<div className="text-15-med" dangerouslySetInnerHTML={{ __html: `${pre_text} ${formattedDate}` }} />
+		</div>
+	);
+}
+
+type NavGroupDataProps = {
+	groupName?: string;
+	links?: string[];
+};
+
+type NavProps = {
+	navGroups: NavGroupDataProps[];
+	className?: string;
+};
+
+function Nav({ navGroups = [], className = "" }: NavProps) {
+	return (
+		<LazyMotion features={domAnimation}>
+			<div className={className}>
+				{navGroups.map((navGroup, index) => (
+					<NavGroup key={`navGroup-${index}`} {...navGroup} index={index} />
+				))}
+			</div>
+		</LazyMotion>
+	);
+}
+
+type NavGroupProps = NavGroupDataProps & {
+	index: number;
+};
+
+function NavGroup({ groupName = "", links = [], index }: NavGroupProps) {
+	const { activeNavGroup, setActiveNavGroup, activeLegalSection } = useLegalContext();
+
+	const isActiveNavGroup = activeNavGroup === index;
+
+	const handleToggle = () => {
+		setActiveNavGroup(isActiveNavGroup ? null : index);
+	};
+
+	const ease = [0.5, 0.16, 0.1, 1];
+
+	return (
+		<div className="border-t border-white/20">
+			<button
+				type="button"
+				aria-label="Toggle nav group"
+				aria-controls={`navGroup-${index}`}
+				aria-expanded={isActiveNavGroup}
+				onClick={handleToggle}
+				className="flex w-full items-center gap-x-6 p-4 pr-0 text-left"
+			>
+				<span
+					className={clsx("text-16 flex-1 text-gray-50 transition-colors duration-200 hover:text-white/80", isActiveNavGroup && "font-medium !text-white")}
+					dangerouslySetInnerHTML={{ __html: groupName }}
+				/>
+
+				<m.div initial={{ rotate: 0 }} animate={{ rotate: isActiveNavGroup ? 0 : 180 }} transition={{ duration: 0.4, ease }} className="w-3 text-gray-50">
+					<Icon name="caret" />
+				</m.div>
+			</button>
+
+			<AnimatePresence>
+				{isActiveNavGroup && (
+					<m.ul
+						layout="position"
+						initial={{ height: 0, opacity: 0 }}
+						animate={{ height: "auto", opacity: 1 }}
+						exit={{ height: 0, opacity: 0 }}
+						transition={{ duration: 0.4, ease }}
+						className="overflow-hidden"
+					>
+						<li className="text-16 text-gray-50">
+							{links.map((link, linkIndex) => {
+								const isActiveLink = activeLegalSection === linkIndex;
+
+								return (
+									<Link
+										href={`#${slugify(link)}`}
+										type="button"
+										aria-label="Legal Nav Link"
+										key={`navLink-${linkIndex}`}
+										className={clsx("relative ml-8 block w-full py-3 text-left", isActiveLink && "text-white")}
+									>
+										{isActiveLink && (
+											<motion.div
+												layoutId={`navActiveDot-${index}`}
+												transition={{
+													visualDuration: 0.3,
+													type: "spring",
+													bounce: 0.3,
+												}}
+												className="absolute left-0 top-1/2 -mt-1 size-[0.5625rem] rounded-full bg-orange transition-opacity duration-300"
+											/>
+										)}
+
+										<div
+											className={clsx("transition-transform duration-300", isActiveLink && "translate-x-[1.1875rem]")}
+											dangerouslySetInnerHTML={{ __html: link }}
+										/>
+									</Link>
+								);
+							})}
+						</li>
+					</m.ul>
+				)}
+			</AnimatePresence>
+		</div>
+	);
+}
+
+type LegalGroupProps = {
+	sections: LegalSectionDataProps[];
+	index: number;
+};
+
+function LegalGroup({ sections = [], index }: LegalGroupProps) {
+	const legalGroupRef = useRef<HTMLDivElement | null>(null);
+	const { setActiveNavGroup } = useLegalContext();
+
+	const isInView = useInView(legalGroupRef, {
+		once: false,
+		amount: 0.5,
+	});
+
+	useEffect(() => {
+		if (isInView) {
+			setActiveNavGroup(index);
+		}
+	}, [isInView]);
+
+	return (
+		<div ref={legalGroupRef}>
+			{sections.map((section, sectionIndex) => (
+				<LegalSection key={`legalSection-${sectionIndex}`} {...section} index={sectionIndex} className="scroll-mt-10" />
+			))}
+		</div>
+	);
+}
+
+type LegalSectionDataProps = {
+	label?: string;
+	text_content?: string;
+};
+
+type LegalSectionProps = LegalSectionDataProps & {
+	index: number;
+	className?: string;
+};
+
+function LegalSection({ label = "", text_content = "", className = "", index }: LegalSectionProps) {
+	const { setActiveLegalSection } = useLegalContext();
+
+	const legalSectionRef = useRef<HTMLDivElement | null>(null);
+
+	const isInView = useInView(legalSectionRef, {
+		once: false,
+		amount: 0.5,
+	});
+
+	useEffect(() => {
+		if (isInView) {
+			setActiveLegalSection(index);
+		}
+	}, [isInView]);
+
+	if (!text_content) return null;
+
+	return (
+		<div ref={legalSectionRef} id={slugify(label)} className={className}>
+			<div className="prose-legal prose" dangerouslySetInnerHTML={{ __html: text_content }} />
+		</div>
+	);
+}
