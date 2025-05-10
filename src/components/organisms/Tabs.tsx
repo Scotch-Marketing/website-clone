@@ -60,7 +60,7 @@ function Tabs(props) {
 								</div>
 								<div>
 									<div className="mb-[13px]">
-										<span className="text-h1 font-medium tracking-[-0.0675rem] text-white" dangerouslySetInnerHTML={{ __html: quote?.stat?.stat }} />{" "}
+										<span className="text-h1 font-medium tracking-[1.08px] text-white" dangerouslySetInnerHTML={{ __html: quote?.stat?.stat }} />{" "}
 										<span className="text-16-med text-white" dangerouslySetInnerHTML={{ __html: quote?.stat?.content }} />
 									</div>
 									<div className="text-16-med text-white">{quote?.content}</div>
