@@ -1,3 +1,4 @@
+import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import React, { createContext, useContext, useState } from "react";
 
 type LegalContextType = {
@@ -11,6 +12,7 @@ type LegalContextType = {
 	setActiveLegalSection: (section: string) => void;
 	isManualScrolling: boolean;
 	setIsManualScrolling: (isScrolling: boolean) => void;
+	isBreakpointCrossed: boolean;
 };
 
 const LegalContext = createContext<LegalContextType | undefined>(undefined);
@@ -30,6 +32,9 @@ export function LegalProvider({ children }: { children: React.ReactNode }) {
 	const [activeLegalGroup, setActiveLegalGroup] = useState(0);
 	const [activeLegalSection, setActiveLegalSection] = useState("");
 	const [isManualScrolling, setIsManualScrolling] = useState(true);
+
+	const isBreakpointCrossed = useBreakpointCrossed(1024);
+
 	return (
 		<LegalContext.Provider
 			value={{
@@ -43,6 +48,7 @@ export function LegalProvider({ children }: { children: React.ReactNode }) {
 				setActiveLegalSection,
 				isManualScrolling,
 				setIsManualScrolling,
+				isBreakpointCrossed,
 			}}
 		>
 			{children}

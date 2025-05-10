@@ -1,3 +1,4 @@
+import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import slugify from "~/utils/slugify";
 import { getFormattedDate } from "~/utils/resources";
 import { getSectionPaddingClasses, getSectionColors } from "~/components/molecules/Section";
@@ -8,6 +9,7 @@ import { m, AnimatePresence, LazyMotion, domAnimation, useInView, motion } from 
 import clsx from "clsx";
 import Link from "next/link";
 import React, { useEffect, useRef } from "react";
+import { useRouter } from "next/router";
 
 type LegalProps = {
 	masthead: {
@@ -35,7 +37,8 @@ export default function Legal({ masthead, content = [] }: LegalProps) {
 	const legalGroups =
 		content
 			?.filter(({ sections }) => sections?.length > 0)
-			.map(({ sections }) => ({
+			.map(({ name, sections }) => ({
+				groupName: name,
 				sections: sections.map((section) => ({
 					label: section.label,
 					text_content: section.text_content,
@@ -47,24 +50,26 @@ export default function Legal({ masthead, content = [] }: LegalProps) {
 			<>
 				<section className={getSectionColors("black")}>
 					<div className="container">
-						<div className="border-b border-gray-20 py-[6.125rem]">
+						<div className="space-y-4 border-gray-20 pt-12 sm:space-y-5 md:pt-14 lg:border-b lg:py-20 xl:py-[6.125rem]">
 							<h1 className="text-h1" dangerouslySetInnerHTML={{ __html: mainHeading }} />
+
+							<LastUpdated {...last_updated} isMobile />
 						</div>
 					</div>
 				</section>
 
-				<section className={clsx(getSectionColors("black"), getSectionPaddingClasses({ paddingTop: "medium", paddingBottom: "medium" }))}>
+				<section className={clsx("py-12 md:py-16 lg:py-20 xl:py-32", getSectionColors("black"))}>
 					<div className="container">
-						<div className="flex items-start justify-between gap-x-12">
-							<Nav navGroups={navGroups} className="sticky top-20 w-1/4 max-w-[17.875rem] shrink-0" />
+						<div className="flex flex-col items-start justify-between gap-8 md:gap-10 lg:flex-row lg:gap-12 xl:pr-11">
+							<Nav navGroups={navGroups} className="w-full shrink-0 lg:w-1/4 lg:max-w-[18.875rem] xl:sticky xl:top-20" />
 
 							<div className="max-w-[46rem] flex-1 space-y-12">
 								<LastUpdated {...last_updated} />
 
 								{legalGroups.length > 0 && (
-									<div className="space-y-20">
-										{legalGroups.map(({ sections }, index) => (
-											<LegalGroup key={`legalGroup-${index}`} sections={sections} index={index} />
+									<div className="space-y-10 sm:space-y-14 lg:space-y-20">
+										{legalGroups.map((legalGroup, index) => (
+											<LegalGroup key={`legalGroup-${index}`} {...legalGroup} index={index} />
 										))}
 									</div>
 								)}
@@ -81,17 +86,20 @@ type LastUpdatedProps = {
 	icon?: ImageProps;
 	pre_text?: string;
 	date?: string;
+	isMobile?: boolean;
 };
 
-function LastUpdated({ icon, pre_text, date }: LastUpdatedProps) {
+function LastUpdated({ icon, pre_text, date, isMobile = false }: LastUpdatedProps) {
+	const { isBreakpointCrossed } = useLegalContext();
+
 	if (!date) return null;
+	if (isMobile !== isBreakpointCrossed) return null;
 
 	const formattedDate = getFormattedDate(date);
 
 	return (
 		<div className="flex items-center gap-x-2.5">
 			{icon?.url && <WpImage image={icon} className="w-5 shrink-0 md:w-6" />}
-
 			<div className="text-15-med" dangerouslySetInnerHTML={{ __html: `${pre_text} ${formattedDate}` }} />
 		</div>
 	);
@@ -108,6 +116,27 @@ type NavProps = {
 };
 
 function Nav({ navGroups = [], className = "" }: NavProps) {
+	const router = useRouter();
+	const { isBreakpointCrossed } = useLegalContext();
+
+	const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+		const groupName = event.target.value;
+
+		router.push(`#${slugify(groupName)}`);
+	};
+
+	if (isBreakpointCrossed) {
+		return (
+			<select onChange={handleChange} className="form-select-bordered form-select w-full">
+				{navGroups.map(({ groupName }, index) => (
+					<option key={`mobileNavGroupName-${index}`} value={groupName}>
+						{groupName}
+					</option>
+				))}
+			</select>
+		);
+	}
+
 	return (
 		<LazyMotion features={domAnimation}>
 			<div className={className}>
@@ -170,7 +199,7 @@ function NavGroup({ groupName = "", links = [], index }: NavGroupProps) {
 						animate={{ height: "auto", opacity: 1 }}
 						exit={{ height: 0, opacity: 0 }}
 						transition={{ duration: 0.4, ease }}
-						className="overflow-hidden"
+						className="overflow-y-clip"
 					>
 						<li className="text-16 text-gray-50">
 							{links.map((link, linkIndex) => {
@@ -183,7 +212,7 @@ function NavGroup({ groupName = "", links = [], index }: NavGroupProps) {
 										aria-label="Legal Nav Link"
 										key={`navLink-${linkIndex}`}
 										className={clsx(
-											"relative ml-8 block w-[calc(100%-2rem)] py-3 text-left transition-colors duration-200 hover:text-white/80",
+											"relative ml-6 block w-[calc(100%-2rem)] py-2 text-left transition-colors duration-200 hover:text-white/80 xl:ml-8 xl:py-3",
 											isActiveLink && "text-white"
 										)}
 										onClick={handleNavClick}
@@ -196,12 +225,12 @@ function NavGroup({ groupName = "", links = [], index }: NavGroupProps) {
 													type: "spring",
 													bounce: 0.3,
 												}}
-												className="absolute left-0 top-5 size-[0.5625rem] rounded-full bg-orange transition-opacity duration-300"
+												className="absolute left-0 top-4 size-[0.5625rem] rounded-full bg-orange transition-opacity duration-300 xl:top-5"
 											/>
 										)}
 
 										<div
-											className={clsx("transition-[margin-left] duration-300", isActiveLink && "ml-[1.1875rem]")}
+											className={clsx("transition-transform duration-300", isActiveLink && "translate-x-[1.1875rem]")}
 											dangerouslySetInnerHTML={{ __html: link }}
 										/>
 									</Link>
@@ -216,11 +245,12 @@ function NavGroup({ groupName = "", links = [], index }: NavGroupProps) {
 }
 
 type LegalGroupProps = {
+	groupName?: string;
 	sections: LegalSectionDataProps[];
 	index: number;
 };
 
-function LegalGroup({ sections = [], index }: LegalGroupProps) {
+function LegalGroup({ groupName = "", sections = [], index }: LegalGroupProps) {
 	const legalGroupRef = useRef<HTMLDivElement | null>(null);
 	const { setActiveNavGroup, isManualScrolling } = useLegalContext();
 
@@ -236,7 +266,7 @@ function LegalGroup({ sections = [], index }: LegalGroupProps) {
 	}, [isInView]);
 
 	return (
-		<div ref={legalGroupRef} className="space-y-20">
+		<div ref={legalGroupRef} className="space-y-10 sm:space-y-14 lg:space-y-20" id={slugify(groupName)}>
 			{sections.map((section, sectionIndex) => (
 				<LegalSection key={`legalSection-${sectionIndex}`} {...section} index={sectionIndex} className="scroll-mt-10" />
 			))}

@@ -260,15 +260,15 @@ h6 {
 		}
 		h1,
 		h2 {
-			@apply text-h4 mb-8 mt-12;
+			@apply text-h4 mb-3 mt-9 sm:mb-4 lg:mb-8 lg:mt-12;
 		}
 		h3 {
-			@apply text-24-heading mb-6 mt-8;
+			@apply text-24-heading mb-3 mt-7 sm:mb-4 lg:mb-6 lg:mt-8;
 		}
 		h4,
 		h5,
 		h6 {
-			@apply text-20-heading mb-6 mt-8;
+			@apply text-20-heading mb-4 mt-6 lg:mb-6 lg:mt-8;
 		}
 		p {
 			@apply text-legal-body text-white/60;
