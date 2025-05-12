@@ -30,7 +30,7 @@ export default function IconGridItem({ icon, subheading = "", content = "", inli
 	return (
 		<div className="space-y-1 sm:space-y-1.5 mdx:space-y-3">
 			<div className="flex items-center gap-x-2 sm:gap-x-2.5 lg:gap-x-3.5">
-				<WpImage image={icon} className="w-[1.5625rem] shrink-0" />
+				<WpImage image={icon} className="w-[1.5625rem] shrink-0" priority />
 
 				<div className="text-16-med flex-1" dangerouslySetInnerHTML={{ __html: subheading }} />
 			</div>
