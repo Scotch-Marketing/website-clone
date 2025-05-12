@@ -67,6 +67,11 @@ h6 {
 	@apply leading-[1.3] md:leading-[1.17];
 }
 
+.text-28-heading {
+	@include clamp("font-size", rem(24px), rem(28px), $md, $xl);
+	@apply font-heading font-semibold leading-[1.3] md:leading-[1.25];
+}
+
 .text-24-heading {
 	@include clamp("font-size", rem(20px), rem(24px), $md, $xl);
 	@apply font-heading font-semibold leading-[1.3] md:leading-[1.25];
