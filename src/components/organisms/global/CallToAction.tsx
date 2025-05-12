@@ -80,9 +80,11 @@ type TextCardProps = {
 };
 
 function TextCard({ heading, links = [], sectionRef, className = "", isDark = false }: TextCardProps) {
-	const isInView = useInView(sectionRef, {
+	const textCardRef = useRef<HTMLDivElement>(null);
+
+	const isInView = useInView(textCardRef, {
 		once: false,
-		margin: "0px 0px -50% 0px",
+		amount: 0.8,
 	});
 
 	const containerVariants = {
@@ -116,6 +118,7 @@ function TextCard({ heading, links = [], sectionRef, className = "", isDark = fa
 	return (
 		<LazyMotion features={domAnimation}>
 			<m.div
+				ref={textCardRef}
 				className={clsx("flex justify-center px-6 py-8 sm:p-8 lg:p-10", className)}
 				variants={containerVariants}
 				initial="hidden"
