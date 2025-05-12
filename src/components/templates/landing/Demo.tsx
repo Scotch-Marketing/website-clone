@@ -1,0 +1,153 @@
+import highlightTextContent from "~/utils/highlightTextContent";
+import Logo from "~/components/atoms/global/Logo";
+import Author from "~/components/molecules/Author";
+import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
+import Button from "~/components/atoms/links/Button";
+import Icon from "~/components/atoms/Icon";
+import { domAnimation, LazyMotion, m } from "motion/react";
+import clsx from "clsx";
+import Link from "next/link";
+import React from "react";
+
+type DemoProps = {
+	text_card: TextCardProps;
+	testimonial: TestimonialProps;
+	form_container: FormContainerProps;
+};
+
+export default function Demo({ text_card, testimonial, form_container }: DemoProps) {
+	return (
+		<section className="min-h-screen overflow-hidden py-10 md:py-16 lg:py-[4.25rem]">
+			<div className="container">
+				<div className="relative w-full">
+					<div className="relative z-10 flex flex-col gap-16 md:flex-row md:gap-5">
+						<div className="flex w-full flex-col justify-between gap-y-10 pr-3 sm:gap-y-12 md:w-1/2 md:max-w-[35rem] lg:gap-y-16 lg:pr-4 xl:gap-y-20">
+							<Link href="/" aria-label="Back to Home" className="block transition-opacity duration-300 hover:opacity-80">
+								<Logo className="w-28" />
+							</Link>
+
+							<TextCard {...text_card} className="w-full max-w-[27.625rem]" />
+
+							<Testimonial {...testimonial} />
+						</div>
+
+						<FormContainer {...form_container} className="flex-1" />
+					</div>
+
+					<LazyMotion features={domAnimation}>
+						<m.div
+							initial={{ opacity: 0, x: -100 }}
+							animate={{ opacity: 1, x: 0 }}
+							transition={{ stiffness: 60, damping: 20, duration: 1.2 }}
+							className="absolute -bottom-44 -left-10 aspect-[470/590] w-96 max-md:hidden xl:-bottom-52 xl:-left-36 xl:w-[29.375rem]"
+						>
+							<WpImage image={{ url: "/images/demo-bottle.png", alt: "Demo Bottle" }} fill />
+						</m.div>
+					</LazyMotion>
+				</div>
+			</div>
+		</section>
+	);
+}
+
+type TextCardProps = {
+	heading: string;
+	list?: {
+		list_item?: string;
+	}[];
+	className?: string;
+};
+
+function TextCard({ heading, list = [], className }: TextCardProps) {
+	return (
+		<div className={clsx("space-y-6 md:space-y-8 lg:space-y-12", className)}>
+			<h1 className="text-h2" dangerouslySetInnerHTML={{ __html: heading }} />
+
+			{list.length > 0 && (
+				<ul className="space-y-3">
+					{list.map(
+						({ list_item = "" }, index) =>
+							list_item && (
+								<li key={`listItem-${index}`} className="text-18 flex items-start gap-x-2 text-white sm:gap-x-2.5 lg:gap-x-4">
+									<div className="mt-[0.1875rem] flex size-4 shrink-0 items-center justify-center rounded-md bg-orange text-black lg:mt-[0.3125rem]">
+										<Icon name="checkMark" />
+									</div>
+
+									<span className="flex-1" dangerouslySetInnerHTML={{ __html: list_item }} />
+								</li>
+							)
+					)}
+				</ul>
+			)}
+		</div>
+	);
+}
+
+type TestimonialProps = {
+	quote?: string;
+	author?: {
+		avatar?: ImageProps;
+		name?: string;
+		job_role?: string;
+	};
+};
+
+function Testimonial({ quote = "", author = {} }: TestimonialProps) {
+	return (
+		<div className="space-y-6 border-t border-gray-20 pt-6 md:pt-8 lg:space-y-10 lg:px-8 lg:py-12 xl:space-y-16 xl:px-10 xl:py-[3.375rem]">
+			{quote && <p className="text-20 !leading-[1.45] text-white md:!leading-[1.3]" dangerouslySetInnerHTML={{ __html: quote }} />}
+
+			<Author {...author} />
+		</div>
+	);
+}
+
+type FormContainerProps = {
+	heading?: string;
+	content?: string;
+	className?: string;
+};
+
+function FormContainer({ heading = "", content = "", className = "" }: FormContainerProps) {
+	return (
+		<div
+			className={clsx(
+				"flex flex-col gap-y-6 rounded-lg bg-gray-10 p-6 md:rounded-[0.625rem] md:p-8 lg:gap-y-8 lg:p-12 xl:gap-y-9 xl:px-[3.75rem] xl:py-20",
+				className
+			)}
+		>
+			<div className="space-y-2 lg:space-y-3">
+				<h2 className="text-28-heading" dangerouslySetInnerHTML={{ __html: heading }} />
+
+				<p className="text-16 text-white/60" dangerouslySetInnerHTML={{ __html: highlightTextContent(content, "text-white font-medium") }} />
+			</div>
+
+			<Form className="flex-1" />
+		</div>
+	);
+}
+
+type FormProps = {
+	className?: string;
+};
+
+function Form({ className = "" }: FormProps) {
+	return (
+		<div className={clsx("flex flex-col gap-y-8", className)}>
+			<div className="space-y-5 xl:space-y-7">
+				<Input type="text" placeholder="Full Name" />
+				<Input type="email" placeholder="Email address" />
+				<Input type="text" placeholder="Store name" />
+				<Input type="tel" placeholder="Phone number" />
+			</div>
+
+			<button type="submit" className="mt-auto block w-full">
+				<Button button={{ icon: "arrow", size: "large" }} link={{ title: "Talk to sales" }} />
+			</button>
+		</div>
+	);
+}
+
+function Input({ type = "text", placeholder = "" }) {
+	return <input type={type} placeholder={placeholder} className="form-input" />;
+}
