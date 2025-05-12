@@ -7,7 +7,7 @@ import React from "react";
 type ButtonProps = {
 	link?: WpLinkType;
 	button?: {
-		background_color?: "orange" | "white" | "black";
+		background_color?: "orange" | "white" | "black" | "gray-10";
 		size?: "small" | "large" | "default";
 		icon?: "arrow";
 		count?: number;
@@ -76,6 +76,7 @@ function Button({ link, button, className = "", textClassName = "", children, ..
 		backgroundColor === "orange" && "bg-orange ring-orange text-white",
 		backgroundColor === "white" && "bg-white ring-white text-black",
 		backgroundColor === "black" && "bg-black ring-black text-white",
+		backgroundColor === "gray-10" && "bg-gray-10 ring-gray-10 text-white",
 		buttonSize === "small" && "min-h-8 px-3.5 md:min-h-[2.1875rem] md:px-[1.1875rem]",
 		buttonSize === "large" && "px-4 min-h-10 lg:min-h-12 md:px-[1.0625rem]",
 		buttonSize === "default" && "min-h-[2.125rem] px-4 md:min-h-10 md:px-[1.0625rem]",
