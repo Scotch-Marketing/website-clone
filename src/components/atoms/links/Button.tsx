@@ -8,7 +8,7 @@ type ButtonProps = {
 	link?: WpLinkType;
 	button?: {
 		background_color?: "orange" | "white" | "black";
-		size?: "small" | "default";
+		size?: "small" | "large" | "default";
 		icon?: "arrow";
 		count?: number;
 	};
@@ -71,12 +71,13 @@ function Button({ link, button, className = "", textClassName = "", children, ..
 	const hasCount = !!button?.count;
 
 	const classes = clsx(
-		"btn group relative flex items-center overflow-hidden rounded-full py-1 md:py-1.5 ring-1 ring-inset",
+		"btn group relative flex items-center justify-center overflow-hidden rounded-full py-1 md:py-1.5 ring-1 ring-inset",
 		className,
 		backgroundColor === "orange" && "bg-orange ring-orange text-white",
 		backgroundColor === "white" && "bg-white ring-white text-black",
 		backgroundColor === "black" && "bg-black ring-black text-white",
 		buttonSize === "small" && "min-h-8 px-3.5 md:min-h-[2.1875rem] md:px-[1.1875rem]",
+		buttonSize === "large" && "min-h-[2.125rem] px-4 md:min-h-10 lg:min-h-12 md:px-[1.0625rem]",
 		buttonSize === "default" && "min-h-[2.125rem] px-4 md:min-h-10 md:px-[1.0625rem]",
 		hasCount && "!pr-[0.4375rem]"
 	);
