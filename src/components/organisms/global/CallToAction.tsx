@@ -24,7 +24,7 @@ export default function CallToAction({ isDark }: { isDark: boolean }) {
 					<div className="flex flex-col-reverse items-center md:flex-row">
 						<Asset {...call_to_action} sectionRef={ref} className="w-full shrink-0 md:w-[51%] xl:max-w-[38.625rem]" isDark={isDark} />
 
-						<TextCard {...call_to_action} sectionRef={ref} className="flex-1" isDark={isDark} />
+						<TextCard {...call_to_action} className="flex-1" isDark={isDark} />
 					</div>
 
 					<FootNote {...call_to_action} isDark={isDark} overriddenFootnote={override_call_to_action && overridden_call_to_action?.foot_note} />
@@ -74,12 +74,11 @@ function Asset({ image, sectionRef, className = "", isDark = false }: AssetProps
 type TextCardProps = {
 	heading?: string;
 	links?: LinkProps[];
-	sectionRef: React.RefObject<HTMLDivElement>;
 	className?: string;
 	isDark?: boolean;
 };
 
-function TextCard({ heading, links = [], sectionRef, className = "", isDark = false }: TextCardProps) {
+function TextCard({ heading, links = [], className = "", isDark = false }: TextCardProps) {
 	const textCardRef = useRef<HTMLDivElement>(null);
 
 	const isInView = useInView(textCardRef, {

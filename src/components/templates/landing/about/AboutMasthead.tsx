@@ -70,7 +70,7 @@ function ImageGrid({ image_grid = [] }: ImageGridProps) {
 				{image_grid.map(({ image }, index) => (
 					<SwiperSlide key={`image-${index}`} className="!h-auto">
 						<div className="relative min-h-52 overflow-hidden rounded-md">
-							<WpImage image={image} className="object-cover" fill />
+							<WpImage image={image} className="object-cover" fill priority />
 						</div>
 					</SwiperSlide>
 				))}
