@@ -26,8 +26,8 @@ export default function IconGridItems({ items, inlineIcons = false, className = 
 		visible: {
 			opacity: 1,
 			transition: {
-				staggerChildren: 0.1,
-				opacity: { duration: 1 },
+				staggerChildren: 0.14,
+				opacity: { duration: 1.2 },
 			},
 		},
 	};
