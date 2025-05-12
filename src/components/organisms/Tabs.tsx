@@ -1,8 +1,9 @@
-import WpImage from "~/components/atoms/media/WpImage";
 import useAutoSlider from "~/hooks/useAutoSlider";
-import { useRef, useState } from "react";
+import RollingStat from "~/components/atoms/global/RollingStat";
+import WpImage from "~/components/atoms/media/WpImage";
 import { AnimatePresence, m, LazyMotion, domAnimation } from "motion/react";
 import clsx from "clsx";
+import React, { useRef, useState } from "react";
 
 const EASE_OUT_SPRING = [0.34, 0.95, 0.64, 1];
 const EASE_OUT_SOFT = [0.22, 1, 0.36, 1];
@@ -53,16 +54,19 @@ function Tabs(props) {
 					{quote?.image && (
 						<div className="relative isolate aspect-[392/518] w-full shrink-0 overflow-hidden rounded-[10px] max-mdx:order-first max-mdx:hidden mdx:max-w-[30%] xl:max-w-[392px]">
 							<WpImage image={quote.image} fill className="-z-10 object-cover object-top" />
-							<div className="flex h-full flex-col justify-between gap-y-4 bg-black/40 p-6 xl:px-[30px] xl:py-[39px]">
-								<div>
-									{/* {quote.name && <p className="text-16-med mb-1.5 text-white" dangerouslySetInnerHTML={{ __html: quote.name }} />}
-									{quote.role && <p className="text-16-med text-white/80" dangerouslySetInnerHTML={{ __html: quote.role }} />} */}
-								</div>
-								<div>
-									<div className="mb-[13px]">
-										<span className="text-h1 font-medium tracking-[1.08px] text-white" dangerouslySetInnerHTML={{ __html: quote?.stat?.stat }} />{" "}
+
+							<div className="flex h-full flex-col gap-y-4 bg-black/40 p-6 xl:px-[30px] xl:py-[39px]">
+								{/* <div>
+									{quote.name && <p className="text-16-med mb-1.5 text-white" dangerouslySetInnerHTML={{ __html: quote.name }} />}
+									{quote.role && <p className="text-16-med text-white/80" dangerouslySetInnerHTML={{ __html: quote.role }} />}
+								</div> */}
+
+								<div className="mt-auto">
+									<div className="mb-3">
+										<span className="text-h1 font-medium tracking-[-1.08px] text-white" dangerouslySetInnerHTML={{ __html: quote?.stat?.stat }} />{" "}
 										<span className="text-16-med text-white" dangerouslySetInnerHTML={{ __html: quote?.stat?.content }} />
 									</div>
+
 									<div className="text-16-med text-white">{quote?.content}</div>
 								</div>
 							</div>
