@@ -122,7 +122,7 @@ function FeaturedPost({ label = "", label_icon, post = {} }: FeaturedPostProps) 
 
 								{/* Todo - Dynamic */}
 								<p
-									className="text-15"
+									className="text-15 text-gray-40"
 									dangerouslySetInnerHTML={{ __html: "Optional subtitle or description text for this blog that should be longer and take up two lines." }}
 								/>
 							</div>

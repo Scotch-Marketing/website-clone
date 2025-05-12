@@ -1,6 +1,8 @@
 import clsx from "clsx";
 import React, { ChangeEvent } from "react";
 
+// Todo - Keep this separate in resources OR combine with demo form
+
 interface InputProps {
 	id?: string;
 	type?: string;
