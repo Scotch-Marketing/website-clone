@@ -156,8 +156,6 @@ type FootNoteProps = {
 function FootNote({ foot_note = "", isDark = false, overriddenFootnote = "" }: FootNoteProps) {
 	if (!overriddenFootnote && !foot_note) return null;
 
-	console.log(overriddenFootnote);
-
 	return (
 		<div
 			className={clsx("text-15 border-t p-4 text-center", isDark ? "border-gray-outline text-gray-40" : "text-cta-overwrite border-[#EDEDED] text-gray-40")}

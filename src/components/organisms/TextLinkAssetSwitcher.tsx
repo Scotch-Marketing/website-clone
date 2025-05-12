@@ -1,11 +1,11 @@
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import Icon from "~/components/atoms/Icon";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
+import DotLabel from "~/components/atoms/global/DotLabel";
 import { AnimatePresence, domAnimation, LazyMotion, m } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import clsx from "clsx";
 import React, { useState } from "react";
-import type { Swiper as SwiperType } from "swiper";
 
 import "swiper/css";
 
@@ -25,52 +25,50 @@ export default function TextLinkAssetSwitcher({ heading = "", items = [] }: Text
 
 	if (isMobile) {
 		return (
-			<div className="space-y-5">
-				<div className="space-y-8">
-					<h2 className="text-h4" dangerouslySetInnerHTML={{ __html: heading }} />
+			<div className="space-y-8">
+				<div className="space-y-5">
+					<LazyMotion features={domAnimation}>
+						<AnimatePresence mode="wait" initial={false}>
+							{items.map(
+								({ label = "" }, index) =>
+									label &&
+									activeItem === index && (
+										<m.div
+											key={`label-${index}`}
+											initial={{ opacity: 0 }}
+											animate={{ opacity: 1 }}
+											exit={{ opacity: 0 }}
+											transition={{
+												duration: 0.3,
+											}}
+											className="will-change-transform"
+										>
+											<DotLabel label={label} />
+										</m.div>
+									)
+							)}
+						</AnimatePresence>
+					</LazyMotion>
 
-					<Swiper
-						slidesPerView={1.2}
-						speed={600}
-						spaceBetween={20}
-						grabCursor
-						onSlideChange={(swiperInstance) => setActiveItem(swiperInstance.activeIndex)}
-						className="w-full !overflow-visible"
-					>
-						{items.map(({ image }, index) => (
-							<SwiperSlide key={`image-${index}`} className="!h-auto">
-								<div className="overflow-hidden rounded-[0.625rem] bg-gray-5">
-									<WpImage image={image} className="w-full" />
-								</div>
-							</SwiperSlide>
-						))}
-					</Swiper>
+					<h2 className="text-h3" dangerouslySetInnerHTML={{ __html: heading }} />
 				</div>
 
-				<LazyMotion features={domAnimation}>
-					<AnimatePresence mode="popLayout" initial={false}>
-						{items.map(
-							({ label = "" }, index) =>
-								label &&
-								activeItem === index && (
-									<m.div
-										key={`label-${index}`}
-										initial={{ opacity: 0, x: -10 }}
-										animate={{ opacity: 1, x: 0 }}
-										exit={{ opacity: 0, x: 10 }}
-										transition={{
-											type: "spring",
-											stiffness: 250,
-											damping: 40,
-											mass: 0.6,
-										}}
-										className="text-center font-heading text-[0.9375rem] font-semibold leading-none tracking-[0.2px] text-gray-20 will-change-transform"
-										dangerouslySetInnerHTML={{ __html: label }}
-									/>
-								)
-						)}
-					</AnimatePresence>
-				</LazyMotion>
+				<Swiper
+					slidesPerView={1.2}
+					speed={600}
+					spaceBetween={20}
+					grabCursor
+					onSlideChange={(swiperInstance) => setActiveItem(swiperInstance.activeIndex)}
+					className="w-full !overflow-visible"
+				>
+					{items.map(({ image }, index) => (
+						<SwiperSlide key={`image-${index}`} className="!h-auto">
+							<div className="overflow-hidden rounded-[0.625rem] bg-gray-5">
+								<WpImage image={image} className="w-full" />
+							</div>
+						</SwiperSlide>
+					))}
+				</Swiper>
 			</div>
 		);
 	}
