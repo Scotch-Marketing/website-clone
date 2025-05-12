@@ -181,7 +181,7 @@ function AccordionItem({
 				href={link?.url}
 				target={link?.target}
 				className="flex w-full items-center gap-x-3 text-left xl:gap-x-4"
-				onMouseEnter={() => setActiveItem(isActive ? null : index)}
+				onMouseEnter={() => setActiveItem(isBelowLaptop ? (isActive ? null : index) : index)}
 			>
 				{icon?.url && <WpImage image={icon} className="w-6 shrink-0" />}
 				{link?.title && (
