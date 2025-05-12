@@ -77,7 +77,7 @@ function Button({ link, button, className = "", textClassName = "", children, ..
 		backgroundColor === "white" && "bg-white ring-white text-black",
 		backgroundColor === "black" && "bg-black ring-black text-white",
 		buttonSize === "small" && "min-h-8 px-3.5 md:min-h-[2.1875rem] md:px-[1.1875rem]",
-		buttonSize === "large" && "min-h-[2.125rem] px-4 md:min-h-10 lg:min-h-12 md:px-[1.0625rem]",
+		buttonSize === "large" && "px-4 min-h-10 lg:min-h-12 md:px-[1.0625rem]",
 		buttonSize === "default" && "min-h-[2.125rem] px-4 md:min-h-10 md:px-[1.0625rem]",
 		hasCount && "!pr-[0.4375rem]"
 	);
