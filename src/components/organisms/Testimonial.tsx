@@ -3,6 +3,7 @@ import { useSectionContext } from "~/components/molecules/Section";
 import Author from "~/components/molecules/Author";
 import TextLink from "~/components/atoms/links/TextLink";
 import Icon from "~/components/atoms/Icon";
+import RollingStat from "~/components/atoms/global/RollingStat";
 import Link from "next/link";
 import clsx from "clsx";
 import React from "react";
@@ -39,30 +40,32 @@ function SimpleTestimonial({ acf: { quote = "", author }, quote_max_width = null
 	);
 }
 
-function ExtendedTestimonial({ acf: { quote, author, stat, company } }) {
-	const direction = stat?.direction;
+function ExtendedTestimonial({ acf: { quote, author, stat: statCard, company } }) {
+	const { content = "", stat, direction = "up", support_content = "" } = statCard;
+	const statText = stat?.stat;
 
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
 	return (
 		<div className="flex flex-col gap-x-5 gap-y-8 sm:gap-y-10 lg:flex-row">
 			<div className="flex w-full shrink-0 flex-col justify-between gap-y-4 rounded-[0.625rem] bg-gray-5 p-6 sm:gap-y-6 md:p-7 lg:max-w-[18.125rem] lg:gap-y-8 xl:min-h-[23.625rem]">
-				<div className="text-15-med text-white/70" dangerouslySetInnerHTML={{ __html: stat?.content }} />
+				{content && <div className="text-15-med text-white/70" dangerouslySetInnerHTML={{ __html: content }} />}
 
-				<div className="space-y-1">
-					<div className="flex items-start gap-x-2">
-						<div
-							className="font-heading text-[5rem] font-semibold leading-none tracking-[4px] text-white md:text-[6.125rem]"
-							dangerouslySetInnerHTML={{ __html: stat?.stat }}
-						/>
+				{statText && (
+					<div className="space-y-1">
+						<div className="flex items-start gap-x-2">
+							<div className="font-heading text-[5rem] font-semibold leading-none tracking-[4px] text-white md:text-[6.125rem]">
+								<RollingStat {...stat} />
+							</div>
 
-						<div className="mt-3 flex size-5 shrink-0 items-center justify-center rounded-full bg-orange text-black">
-							<Icon name={direction === "up" ? "arrowUp" : direction === "down" ? "arrowDown" : null} />
+							<div className="mt-3 flex size-5 shrink-0 items-center justify-center rounded-full bg-orange text-black">
+								<Icon name={direction === "up" ? "arrowUp" : direction === "down" ? "arrowDown" : null} />
+							</div>
 						</div>
-					</div>
 
-					<div className="text-15-med text-white" dangerouslySetInnerHTML={{ __html: stat?.support_content }} />
-				</div>
+						{support_content && <div className="text-15-med text-white" dangerouslySetInnerHTML={{ __html: support_content }} />}
+					</div>
+				)}
 			</div>
 
 			<div
