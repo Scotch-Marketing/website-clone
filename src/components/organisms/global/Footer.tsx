@@ -68,7 +68,7 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 							)}
 						>
 							{/* Todo - dynamic */}
-							<div className={clsx("text-13 px-3 py-2 !leading-none md:px-[0.5625rem] md:py-1", isDark ? "text-white/50" : "text-gray-20")}>
+							<div className={clsx("text-13 my-auto px-3 py-2 !leading-none md:px-[0.5625rem] md:py-1", isDark ? "text-white/50" : "text-gray-20")}>
 								Connect with us
 							</div>
 
