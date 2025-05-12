@@ -63,11 +63,14 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 
 						<div
 							className={clsx(
-								"flex shrink-0 items-center divide-x rounded-[0.1875rem] border",
+								"flex shrink-0 divide-x rounded-[0.1875rem] border",
 								isDark ? "divide-white/[.16] border-white/[.16] bg-black" : "divide-gray-100 border-gray-100 bg-white"
 							)}
 						>
-							<div className={clsx("text-13 px-[0.5625rem] py-1 !leading-none", isDark ? "text-white/50" : "text-gray-20")}>Connect with us</div>
+							{/* Todo - dynamic */}
+							<div className={clsx("text-13 px-3 py-2 !leading-none md:px-[0.5625rem] md:py-1", isDark ? "text-white/50" : "text-gray-20")}>
+								Connect with us
+							</div>
 
 							{social_links?.length > 0 && (
 								<div className={clsx("hover-blur-group flex divide-x", isDark ? "divide-white/[.16]" : "divide-gray-100")}>
@@ -78,7 +81,7 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 											target="_blank"
 											aria-label={link.title}
 											rel="noopener noreferrer"
-											className="flex size-6 items-center justify-center transition-opacity duration-300"
+											className="flex size-7 h-full items-center justify-center transition-opacity duration-300 md:size-6"
 										>
 											<WpImage image={link.icon} className={clsx("h-3 w-auto", !isDark && "invert")} />
 										</Link>
