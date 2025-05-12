@@ -1,4 +1,5 @@
 import highlightTextContent from "~/utils/highlightTextContent";
+import { WpLinkType } from "~/types/wp";
 import Logo from "~/components/atoms/global/Logo";
 import Author from "~/components/molecules/Author";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
@@ -7,7 +8,7 @@ import Icon from "~/components/atoms/Icon";
 import { domAnimation, LazyMotion, m } from "motion/react";
 import clsx from "clsx";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 
 type DemoProps = {
 	text_card: TextCardProps;
@@ -103,35 +104,43 @@ function Testimonial({ quote = "", author = {} }: TestimonialProps) {
 }
 
 type FormContainerProps = {
-	heading?: string;
-	content?: string;
+	form?: FormProps;
+	success?: SuccessProps;
 	className?: string;
 };
 
-function FormContainer({ heading = "", content = "", className = "" }: FormContainerProps) {
+function FormContainer({ form, success, className = "" }: FormContainerProps) {
+	const [isSubmitted, setIsSubmitted] = useState(false);
+
+	return <div className={className}>{isSubmitted ? <Success {...success} /> : <Form {...form} setIsSubmitted={setIsSubmitted} />}</div>;
+}
+
+type FormProps = {
+	heading?: string;
+	content?: string;
+	setIsSubmitted: (isSubmitted: boolean) => void;
+};
+
+function Form({ heading = "", content = "", setIsSubmitted }: FormProps) {
 	return (
-		<div
-			className={clsx(
-				"flex flex-col gap-y-6 rounded-lg bg-gray-10 p-6 md:rounded-[0.625rem] md:p-8 lg:gap-y-8 lg:p-12 xl:gap-y-9 xl:px-[3.75rem] xl:py-20",
-				className
-			)}
-		>
+		<div className="flex h-full flex-col gap-y-6 rounded-lg bg-gray-10 p-6 md:rounded-[0.625rem] md:p-8 lg:gap-y-8 lg:p-12 xl:gap-y-9 xl:px-[3.75rem] xl:py-20">
 			<div className="space-y-2 lg:space-y-3">
 				<h2 className="text-28-heading" dangerouslySetInnerHTML={{ __html: heading }} />
 
 				<p className="text-16 text-white/60" dangerouslySetInnerHTML={{ __html: highlightTextContent(content, "text-white font-medium") }} />
 			</div>
 
-			<Form className="flex-1" />
+			<FormFields className="flex-1" setIsSubmitted={setIsSubmitted} />
 		</div>
 	);
 }
 
-type FormProps = {
+type FormFieldsProps = {
 	className?: string;
+	setIsSubmitted: (isSubmitted: boolean) => void;
 };
 
-function Form({ className = "" }: FormProps) {
+function FormFields({ className = "", setIsSubmitted }: FormFieldsProps) {
 	return (
 		<div className={clsx("flex flex-col gap-y-9", className)}>
 			<div className="space-y-5 xl:space-y-7">
@@ -154,7 +163,7 @@ function Form({ className = "" }: FormProps) {
 				</div>
 			</div>
 
-			<button type="submit" className="mt-auto block w-full">
+			<button type="submit" className="mt-auto block w-full" onClick={() => setIsSubmitted(true)}>
 				<Button button={{ icon: "arrow", size: "large" }} link={{ title: "Talk to sales" }} />
 			</button>
 		</div>
@@ -173,5 +182,38 @@ function Select({ name = "" }) {
 			<option value="Option 2">Option 2</option>
 			<option value="Option 3">Option 3</option>
 		</select>
+	);
+}
+
+type SuccessProps = {
+	icon?: ImageProps;
+	heading?: string;
+	link?: WpLinkType;
+	image?: ImageProps;
+};
+
+function Success({ icon, heading = "", link, image }: SuccessProps) {
+	return (
+		<div className="flex h-full flex-col rounded-lg bg-gray-10 md:rounded-[0.625rem]">
+			<div className="flex flex-1 flex-col justify-center px-6 py-10 md:p-8 md:!pb-0 lg:p-12 xl:p-[3.75rem]">
+				<div className="flex flex-col items-center text-center">
+					{icon?.url && <WpImage image={icon} className="mb-5 w-8 lg:mb-7" />}
+
+					{heading && <h2 className="text-h5 text-gray-40" dangerouslySetInnerHTML={{ __html: highlightTextContent(heading, "text-white block") }} />}
+
+					{link?.url && (
+						<Link href={link.url} className="mt-5 inline-block lg:mt-7">
+							<Button button={{ background_color: "gray-10", icon: "arrow" }} link={{ title: link.title }} />
+						</Link>
+					)}
+				</div>
+			</div>
+
+			{image?.url && (
+				<div className="pl-6 md:pl-8 lg:pl-12 xl:pl-[3.75rem]">
+					<WpImage image={image} />
+				</div>
+			)}
+		</div>
 	);
 }
