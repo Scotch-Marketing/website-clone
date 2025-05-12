@@ -1,6 +1,7 @@
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import highlightTextContent from "~/utils/highlightTextContent";
 import { getSectionColors, getSectionPaddingClasses } from "~/components/molecules/Section";
+import WpImage from "~/components/atoms/media/WpImage";
 import DotLabel from "~/components/atoms/global/DotLabel";
 import { domAnimation, LazyMotion, m, useScroll, useSpring, useTransform } from "motion/react";
 import clsx from "clsx";
@@ -13,11 +14,32 @@ export type OurStoryProps = {
 };
 
 export default function OurStory({ label = "", heading = "", story_blocks = [] }: OurStoryProps) {
+	const ref = useRef<HTMLDivElement>(null);
+
+	const springConfig = useMemo(
+		() => ({
+			stiffness: 90,
+			damping: 40,
+		}),
+		[]
+	);
+
+	const { scrollYProgress } = useScroll({
+		target: ref,
+		offset: ["center end", "center center"],
+	});
+
+	const leftImageX = useSpring(useTransform(scrollYProgress, [0, 1], [-64, 0]), springConfig);
+	const leftImageRotate = useSpring(useTransform(scrollYProgress, [0, 1], [-2, 0]), springConfig);
+
+	const rightImageX = useSpring(useTransform(scrollYProgress, [0, 1], [64, 0]), springConfig);
+	const rightImageRotate = useSpring(useTransform(scrollYProgress, [0, 1], [2, 0]), springConfig);
+
 	return (
 		<section className={clsx(getSectionColors("black"), getSectionPaddingClasses({ paddingTop: "large", paddingBottom: "none" }))}>
 			<div className="container">
-				<div className={clsx("w-full border-b border-[#4D4D4D]", getSectionPaddingClasses({ paddingTop: "none", paddingBottom: "large" }))}>
-					<div className="mx-auto w-full max-w-[27.5rem]">
+				<div ref={ref} className={clsx("relative w-full border-b border-[#4D4D4D]", getSectionPaddingClasses({ paddingTop: "none", paddingBottom: "large" }))}>
+					<div className="relative z-10 mx-auto w-full max-w-[27.5rem]">
 						{label && <DotLabel label={label} />}
 
 						{heading && <h2 className="text-h5 mt-5 lg:mt-[2.375rem]" dangerouslySetInnerHTML={{ __html: heading }} />}
@@ -28,6 +50,19 @@ export default function OurStory({ label = "", heading = "", story_blocks = [] }
 							</div>
 						)}
 					</div>
+
+					<LazyMotion features={domAnimation}>
+						<m.div className="absolute -top-14 left-0 aspect-[256/410] w-64 max-lg:hidden xl:-left-20" style={{ x: leftImageX, rotate: leftImageRotate }}>
+							<WpImage image={{ url: "/images/about-bottle-left.png", alt: "About Bottle Left" }} fill />
+						</m.div>
+
+						<m.div
+							className="absolute -right-16 bottom-16 aspect-[424/480] w-[26.5rem] max-lg:hidden xl:-right-44"
+							style={{ x: rightImageX, rotate: rightImageRotate }}
+						>
+							<WpImage image={{ url: "/images/about-bottle-right.png", alt: "About Bottle Right" }} fill />
+						</m.div>
+					</LazyMotion>
 				</div>
 			</div>
 		</section>
