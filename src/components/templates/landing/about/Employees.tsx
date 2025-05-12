@@ -15,7 +15,9 @@ export default function Employees({ heading = "", employees = [] }: EmployeesPro
 		<section className={clsx(getSectionColors("black"), getSectionPaddingClasses({ paddingTop: "extraSmall", paddingBottom: "extraSmall" }))}>
 			<div className="container">
 				<div className="flex flex-col gap-10 sm:gap-12 lg:flex-row lg:items-start lg:gap-8">
-					{heading && <h2 className="text-h5 w-full shrink-0 lg:w-1/3 lg:max-w-[23.125rem]" dangerouslySetInnerHTML={{ __html: heading }} />}
+					{heading && (
+						<h2 className="text-h5 w-full shrink-0 lg:sticky lg:top-20 lg:w-1/3 lg:max-w-[23.125rem]" dangerouslySetInnerHTML={{ __html: heading }} />
+					)}
 
 					{employees.length > 0 && (
 						<div className="grid flex-1 grid-cols-2 gap-3.5 sm:gap-x-5 sm:gap-y-6">
