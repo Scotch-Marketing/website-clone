@@ -51,6 +51,8 @@ export type WpPage = {
 	page_options?: {
 		header_background_color: "white" | "black";
 		footer_background_color: "white" | "black";
+		exclude_header?: boolean;
+		exclude_footer?: boolean;
 	};
 	categories?: {
 		name?: string;

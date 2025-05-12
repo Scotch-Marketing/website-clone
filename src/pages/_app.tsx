@@ -31,6 +31,8 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 	const [context, setContext] = useState(pageProps);
 	const headerBackgroundColor = pageProps?.page?.page_options?.header_background_color;
 	const footerBackgroundColor = pageProps?.page?.page_options?.footer_background_color;
+	const excludeHeader = pageProps?.page?.page_options?.exclude_header;
+	const excludeFooter = pageProps?.page?.page_options?.exclude_footer;
 
 	const [isDarkHeader, setIsDarkHeader] = useState(headerBackgroundColor === "black");
 	const [isDarkFooter, setIsDarkFooter] = useState(footerBackgroundColor === "black");
@@ -54,15 +56,24 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 				}
 			`}</style>
 
-			<Header isDark={isDarkHeader} />
-			{/* Todo - what is this? */}
-			<div className="header-padding" />
+			{!excludeHeader && (
+				<>
+					<Header isDark={isDarkHeader} />
+
+					{/* Todo - what is this? */}
+					<div className="header-padding" />
+				</>
+			)}
 
 			<Component {...pageProps} />
 
-			<CallToAction isDark={isDarkFooter} />
+			{!excludeFooter && (
+				<>
+					<CallToAction isDark={isDarkFooter} />
 
-			<Footer isDark={isDarkFooter} />
+					<Footer isDark={isDarkFooter} />
+				</>
+			)}
 
 			{process.env.NEXT_PUBLIC_GTM_ID ? <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} /> : null}
 
