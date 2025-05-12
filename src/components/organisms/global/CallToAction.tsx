@@ -10,8 +10,10 @@ import React, { useContext, useMemo, useRef } from "react";
 
 export default function CallToAction({ isDark }: { isDark: boolean }) {
 	const [context] = useContext(GlobalContext);
-	const { options = {} } = context || {};
+	const { options = {}, page = {} } = context || {};
 	const { call_to_action = {} } = options;
+	const { page_options = {} } = page;
+	const { override_call_to_action = false, call_to_action: overridden_call_to_action = { foot_note: "" } } = page_options;
 
 	const ref = useRef<HTMLDivElement>(null);
 
@@ -25,7 +27,7 @@ export default function CallToAction({ isDark }: { isDark: boolean }) {
 						<TextCard {...call_to_action} sectionRef={ref} className="flex-1" isDark={isDark} />
 					</div>
 
-					<FootNote {...call_to_action} isDark={isDark} />
+					<FootNote {...call_to_action} isDark={isDark} overriddenFootnote={override_call_to_action && overridden_call_to_action?.foot_note} />
 				</div>
 			</div>
 		</section>
@@ -146,15 +148,20 @@ function TextCard({ heading, links = [], sectionRef, className = "", isDark = fa
 type FootNoteProps = {
 	foot_note?: string;
 	isDark?: boolean;
+	overriddenFootnote?: string;
 };
 
-function FootNote({ foot_note = "", isDark = false }: FootNoteProps) {
-	if (!foot_note) return null;
+function FootNote({ foot_note = "", isDark = false, overriddenFootnote = "" }: FootNoteProps) {
+	if (!overriddenFootnote && !foot_note) return null;
+
+	console.log(overriddenFootnote);
 
 	return (
 		<div
 			className={clsx("text-15 border-t p-4 text-center", isDark ? "border-gray-outline text-gray-40" : "text-cta-overwrite border-[#EDEDED] text-gray-40")}
-			dangerouslySetInnerHTML={{ __html: highlightTextContent(foot_note, clsx("font-medium max-md:block", isDark ? "text-white" : "text-black")) }}
+			dangerouslySetInnerHTML={{
+				__html: highlightTextContent(overriddenFootnote || foot_note, clsx("font-medium max-md:block", isDark ? "text-white" : "text-black")),
+			}}
 		/>
 	);
 }
