@@ -133,12 +133,25 @@ type FormProps = {
 
 function Form({ className = "" }: FormProps) {
 	return (
-		<div className={clsx("flex flex-col gap-y-8", className)}>
+		<div className={clsx("flex flex-col gap-y-9", className)}>
 			<div className="space-y-5 xl:space-y-7">
-				<Input type="text" placeholder="Full Name" />
-				<Input type="email" placeholder="Email address" />
-				<Input type="text" placeholder="Store name" />
-				<Input type="tel" placeholder="Phone number" />
+				<Input type="text" name="full_name" placeholder="Full Name" />
+				<Input type="email" name="email" placeholder="Email address" />
+				<Input type="text" name="store_name" placeholder="Store name" />
+				<Input type="tel" name="phone_number" placeholder="Phone number" />
+				<Select name="State" />
+
+				<div className="sch-form-checkbox !mt-7">
+					<input type="checkbox" name="terms" id="terms" />
+
+					<label htmlFor="terms">
+						I confirm that I agree to Scotch’s{" "}
+						<Link href="/#" className="underline underline-offset-[3px] transition-colors duration-200 hover:text-white">
+							Privacy policy
+						</Link>{" "}
+						and terms.
+					</label>
+				</div>
 			</div>
 
 			<button type="submit" className="mt-auto block w-full">
@@ -148,6 +161,17 @@ function Form({ className = "" }: FormProps) {
 	);
 }
 
-function Input({ type = "text", placeholder = "" }) {
-	return <input type={type} placeholder={placeholder} className="form-input" />;
+function Input({ type = "text", name = "", placeholder = "" }) {
+	return <input type={type} name={name} placeholder={placeholder} className="sch-form-input" />;
+}
+
+function Select({ name = "" }) {
+	return (
+		<select className="sch-form-select select-default w-full">
+			<option value="">{name}</option>
+			<option value="Option 1">Option 1</option>
+			<option value="Option 2">Option 2</option>
+			<option value="Option 3">Option 3</option>
+		</select>
+	);
 }

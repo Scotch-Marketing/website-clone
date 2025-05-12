@@ -160,7 +160,7 @@ function Sidebar({ nav = [], className = "", isMobile = false }: SidebarProps) {
 					<select
 						value={nav.find((navItem) => navItem.link?.url === router.asPath)?.link?.url || ""}
 						onChange={handlePageChange}
-						className="form-select w-full sm:max-w-52"
+						className="sch-form-select select-box sm:max-w-52"
 					>
 						{nav.map(({ link }, index) => (
 							<option key={`sidebarMobileNavItem-${index}`} value={link.url}>

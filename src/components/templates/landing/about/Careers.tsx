@@ -59,11 +59,11 @@ function OpenRoles({ label = "" }: OpenRolesProps) {
 				{label && <DotLabel label={label} />}
 
 				<div className="flex gap-x-2.5">
-					<select className="form-select-bordered form-select max-sm:flex-1">
+					<select className="sch-form-select select-box-dark max-sm:flex-1">
 						<option value="">Departments</option>
 					</select>
 
-					<select className="form-select-bordered form-select max-sm:flex-1">
+					<select className="sch-form-select select-box-dark max-sm:flex-1">
 						<option value="">Location</option>
 					</select>
 				</div>

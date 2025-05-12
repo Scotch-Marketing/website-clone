@@ -127,7 +127,7 @@ function Nav({ navGroups = [], className = "" }: NavProps) {
 
 	if (isBreakpointCrossed) {
 		return (
-			<select onChange={handleChange} className="form-select-bordered form-select w-full">
+			<select onChange={handleChange} className="sch-form-select select-box-dark w-full">
 				{navGroups.map(({ groupName }, index) => (
 					<option key={`mobileNavGroupName-${index}`} value={groupName}>
 						{groupName}

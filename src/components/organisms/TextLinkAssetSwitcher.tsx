@@ -29,7 +29,7 @@ export default function TextLinkAssetSwitcher({ heading = "", items = [] }: Text
 				<h2 className="text-h4 text-white" dangerouslySetInnerHTML={{ __html: heading }} />
 
 				{isMobile ? (
-					<select onChange={handleChange} className="form-select-bordered form-select w-full">
+					<select onChange={handleChange} className="sch-form-select select-box-dark w-full">
 						{items.map(({ label }, index) => (
 							<option key={`mobileNavLabel-${index}`} value={index}>
 								{label}
