@@ -36,7 +36,7 @@ export default function OurStory({ label = "", heading = "", story_blocks = [] }
 	const rightImageRotate = useSpring(useTransform(scrollYProgress, [0, 1], [2, 0]), springConfig);
 
 	return (
-		<section className={clsx(getSectionColors("black"), getSectionPaddingClasses({ paddingTop: "large", paddingBottom: "none" }))}>
+		<section className={clsx("overflow-hidden", getSectionColors("black"), getSectionPaddingClasses({ paddingTop: "large", paddingBottom: "none" }))}>
 			<div className="container">
 				<div ref={ref} className={clsx("relative w-full border-b border-[#4D4D4D]", getSectionPaddingClasses({ paddingTop: "none", paddingBottom: "large" }))}>
 					<div className="relative z-10 mx-auto w-full max-w-[27.5rem]">
