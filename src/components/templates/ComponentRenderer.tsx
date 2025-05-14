@@ -6,6 +6,7 @@ import FocusCardsAccordion from "~/components/organisms/FocusCardsAccordion";
 import IconGrid from "~/components/organisms/iconGrid/IconGrid";
 import List from "~/components/organisms/List";
 import LogosAndText from "~/components/organisms/LogosAndText";
+import LogoBanner from "~/components/organisms/LogoBanner";
 import Masthead from "~/components/organisms/Masthead";
 import Pos from "~/components/organisms/Pos";
 import ShowcaseScrollerNav from "~/components/organisms/ShowcaseScrollerNav";
@@ -26,6 +27,7 @@ const componentMap = {
 	icon_grid: IconGrid,
 	list: List,
 	logos_and_text: LogosAndText,
+	logo_banner: LogoBanner,
 	masthead: Masthead,
 	pos: Pos,
 	showcase_scroller_nav: ShowcaseScrollerNav,

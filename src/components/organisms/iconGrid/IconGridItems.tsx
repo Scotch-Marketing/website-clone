@@ -9,7 +9,7 @@ import React from "react";
 
 import "swiper/css";
 
-export default function IconGridItems({ items, inlineIcons = false, className = "" }: IconGridItemsProps & { className?: string }) {
+export default function IconGridItems({ items, inlineIcons = false, className = "", isAutoWidth = false }: IconGridItemsProps) {
 	const isBreakpointCrossed = useBreakpointCrossed(768);
 	const { sectionRef } = useIconGridContext();
 
@@ -51,9 +51,9 @@ export default function IconGridItems({ items, inlineIcons = false, className = 
 
 	if (isBreakpointCrossed) {
 		return (
-			<Swiper slidesPerView={1.2} speed={600} spaceBetween={28} grabCursor className="w-full !overflow-visible">
+			<Swiper slidesPerView={isAutoWidth ? "auto" : 1.2} speed={600} spaceBetween={isAutoWidth ? 48 : 28} grabCursor className="w-full !overflow-visible">
 				{items.map((item, index) => (
-					<SwiperSlide key={`iconGridItem-${index}`} className="!h-auto">
+					<SwiperSlide key={`iconGridItem-${index}`} className={clsx("!h-auto", isAutoWidth && "!w-auto")}>
 						<IconGridItem {...item} />
 					</SwiperSlide>
 				))}

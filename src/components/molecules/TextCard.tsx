@@ -10,6 +10,7 @@ export type TextCardProps = {
 		badge?: string;
 		content?: string;
 	};
+	image?: ImageProps;
 	subheading?: string;
 	heading?: string;
 	content?: string;
@@ -29,6 +30,7 @@ export type TextCardProps = {
 		content_max_width?: number;
 		has_announcement?: boolean;
 		has_icon?: boolean;
+		has_image?: boolean;
 	};
 };
 
@@ -58,7 +60,7 @@ const getAlignmentClasses = (has_mobile_text_alignment: boolean, text_alignment:
 	content: clsx(!has_mobile_text_alignment && "mx-auto", text_alignment === "left" && "md:text-left md:mx-0"),
 });
 
-function TextCard({ announcement = {}, subheading = "", heading = "", content = "", links = [], className = "", icon, options = {} }: TextCardProps) {
+function TextCard({ announcement = {}, image, subheading = "", heading = "", content = "", links = [], className = "", icon, options = {} }: TextCardProps) {
 	const {
 		section_max_width = "",
 		y_spacings = "normal",
@@ -72,6 +74,7 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 		content_max_width = null,
 		has_announcement = false,
 		has_icon = false,
+		has_image = false,
 	} = options;
 
 	const breakpointCrossed = useBreakpointCrossed();
@@ -80,9 +83,9 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 
 	const spacingPresets = {
 		normal: {
-			headingMarginTop: "mt-5 md:mt-7",
-			contentMarginTop: "mt-3.5 md:mt-5",
-			linksMarginTop: "mt-6",
+			headingMarginTop: "mt-5 md:mt-7 first:mt-0",
+			contentMarginTop: "mt-3.5 md:mt-5 first:mt-0",
+			linksMarginTop: "mt-6 first:mt-0",
 		},
 	};
 
@@ -117,6 +120,12 @@ function TextCard({ announcement = {}, subheading = "", heading = "", content = 
 					)}
 
 					{announcement?.content && <div className="text-13 text-gray-60" dangerouslySetInnerHTML={{ __html: announcement?.content }} />}
+				</div>
+			)}
+
+			{has_image && (
+				<div className="text-card-image mx-auto mb-6 w-11 md:mb-11 md:w-[3.125rem]">
+					<WpImage image={image} />
 				</div>
 			)}
 

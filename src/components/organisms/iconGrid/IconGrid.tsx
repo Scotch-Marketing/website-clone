@@ -8,6 +8,7 @@ import "swiper/css";
 
 const IconGridDefault = Dynamic(() => import("~/components/organisms/iconGrid/IconGridDefault"));
 const IconGridInlineContent = Dynamic(() => import("~/components/organisms/iconGrid/IconGridInlineContent"));
+const IconGridInlineHeading = Dynamic(() => import("~/components/organisms/iconGrid/IconGridInlineHeading"));
 const IconGridAdvanced = Dynamic(() => import("~/components/organisms/iconGrid/IconGridAdvanced"));
 const IconGridStickyLabel = Dynamic(() => import("~/components/organisms/iconGrid/IconGridStickyLabel"));
 
@@ -23,7 +24,7 @@ export default function IconGrid(props: IconGridProps) {
 		default: IconGridDefault,
 		advanced: IconGridAdvanced,
 		inlineContent: IconGridInlineContent,
-		inlineHeading: IconGridDefault,
+		inlineHeading: IconGridInlineHeading,
 		stickyLabel: IconGridStickyLabel,
 	};
 

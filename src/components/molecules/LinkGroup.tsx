@@ -10,8 +10,8 @@ export type LinkGroupProps = {
 
 function LinkGroup({ links, className = "", linkClasses = "" }: LinkGroupProps) {
 	return (
-		<div className={clsx("flex flex-col gap-x-2 gap-y-3 xs:flex-row xs:items-center xs:gap-x-[1.0625rem]", className)}>
-			{links?.map(({ link }, i) => <Link key={`linkGroupItem-${i}`} {...link} className={clsx(linkClasses, links.length > 1 ? "w-full xs:w-auto" : "")} />)}
+		<div className={clsx("flex flex-col items-center gap-3 xs:flex-row xs:gap-[1.0625rem]", className)}>
+			{links?.map(({ link }, i) => <Link key={`linkGroupItem-${i}`} {...link} className={clsx(linkClasses, links.length > 1 ? "w-auto" : "")} />)}
 		</div>
 	);
 }

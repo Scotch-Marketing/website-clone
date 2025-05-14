@@ -101,13 +101,11 @@ h6 {
 	@apply leading-[1.5] tracking-[0.08px];
 }
 
-// Todo - check all cases match - leading and tracking
 .text-16 {
 	@include clamp("font-size", rem(14px), rem(16px), $md, $xl);
 	@extend %text-16-shared;
 }
 
-// Todo - check all cases match - leading and tracking
 .text-16-med {
 	@extend .text-16;
 	@apply font-medium tracking-[0.16px];
@@ -118,7 +116,6 @@ h6 {
 	@apply leading-[1.5] tracking-[0.075px];
 }
 
-// Todo - check all cases match - tracking
 .text-15-med {
 	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
 	@apply font-medium leading-[1.5];

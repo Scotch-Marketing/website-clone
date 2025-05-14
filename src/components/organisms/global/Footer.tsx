@@ -23,7 +23,7 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 				<div className="container relative xl:pt-[4.375rem]">
 					<div className="flex flex-col gap-x-20 gap-y-8 sm:flex-row md:gap-x-[6.75rem]">
 						<Link href="/" aria-label="Back to Home">
-							<Logo className="h-7 w-auto" isDark={!isDark} />
+							<Logo className="h-7 w-auto transition-opacity duration-300 hover:opacity-80" isDark={!isDark} />
 						</Link>
 
 						{hasLinks && (
@@ -129,7 +129,7 @@ function FooterLink({ link }) {
 		<li className="text-15-med">
 			<Link href={link.url} className="relative inline-block" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
 				<m.div
-					className="absolute left-0 top-1/2 -mt-1 size-[0.5625rem] shrink-0 origin-center rounded-full bg-orange"
+					className="absolute left-0 top-1/2 -mt-1 size-[0.5625rem] origin-center rounded-full bg-orange"
 					animate={{
 						opacity: isHovered || isActive ? 1 : 0,
 						scale: isHovered || isActive ? 1 : 0.4,
@@ -137,7 +137,7 @@ function FooterLink({ link }) {
 					transition={{
 						visualDuration: 0.3,
 						type: "spring",
-						bounce: 0.5,
+						bounce: 0.4,
 					}}
 				/>
 

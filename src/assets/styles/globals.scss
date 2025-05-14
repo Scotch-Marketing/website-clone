@@ -24,6 +24,11 @@ html {
 	opacity: 0.5;
 }
 
+// Text Card
+.text-card-image + * {
+	@apply mt-0 #{!important};
+}
+
 // Forms
 .sch-form-input,
 .sch-form-select {

@@ -25,14 +25,14 @@ function FeatureImage({ items, activeItem }) {
 	const currentItem = items[activeItem];
 
 	return (
-		<div className="mx-auto aspect-[850/547] w-full max-w-[850px]" style={{ perspective: "800px" }}>
+		<div className="mx-auto aspect-[850/547] w-full max-w-[53.125rem]" style={{ perspective: "800px" }}>
 			<m.div
 				animate={{ rotateX: currentItem?.is_angled ? 8 : 0 }}
 				transition={{
 					duration: 0.6,
 					ease: [0.32, 0.72, 0, 1],
 				}}
-				className="aspect-[850/547] w-full rounded-2xl bg-black p-2.5 ring-2 ring-inset ring-gray-light sm:p-4"
+				className="aspect-[850/547] w-full rounded-xl bg-black p-2.5 ring-2 ring-inset ring-gray-light sm:rounded-2xl sm:p-4"
 			>
 				<AnimatePresence mode="popLayout">
 					<m.div
@@ -41,7 +41,7 @@ function FeatureImage({ items, activeItem }) {
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
 						transition={{
-							duration: 0.6,
+							duration: 1,
 							ease: [0.32, 0.72, 0, 1],
 						}}
 						className="h-full w-full rounded-lg bg-white"
@@ -56,14 +56,14 @@ function FeatureImage({ items, activeItem }) {
 
 function MobileNav({ items, activeItem, setActiveItem }) {
 	return (
-		<div className="mb-8 flex items-center justify-center gap-x-1 gap-y-2 pt-4 max-2xs:flex-col sm:hidden sm:gap-x-2">
+		<div className="mb-8 flex items-center justify-center gap-x-2 gap-y-2 pt-4 max-2xs:flex-col sm:hidden">
 			{items.map((item, index) => (
 				<button
 					key={`mobile-nav-item-${item.label}`}
 					type="button"
 					onClick={() => setActiveItem(index)}
 					className={clsx(
-						"text-15-med rounded-md px-1.5 py-[0.34375rem] ring-1 ring-inset ring-white/[0.16] max-sm:text-[0.8125rem] sm:px-[13px]",
+						"text-15-med rounded-md px-[0.8125rem] py-1.5 ring-1 ring-inset ring-white/[0.16] transition-colors duration-200 max-sm:text-[0.8125rem]",
 						activeItem === index ? "bg-gray-10" : "bg-black/[0.84]"
 					)}
 				>

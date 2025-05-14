@@ -85,15 +85,16 @@ function OldWay({ old_way }) {
 						);
 					})}
 
-					<div className="container flex items-center max-md:py-16 md:sticky md:top-0 md:min-h-screen">
+					<div className="container flex items-center max-md:pb-16 max-md:pt-6 md:sticky md:top-0 md:min-h-screen">
 						<div className="mx-auto grid grid-cols-12 gap-x-6 md:max-w-[70%] mdx:max-w-full">
 							<div className="col-span-12 mdx:col-span-7 mdx:col-start-3">
-								<h3 className="mb-6 flex items-center gap-x-2.5 text-orange">
+								<div className="mb-6 flex items-center gap-x-2.5 text-orange">
 									<span className="size-[9px] rounded-full bg-orange" />
-									<span className="text-15-med !leading-normal" dangerouslySetInnerHTML={{ __html: old_way?.heading }} />
-								</h3>
+									<span className="text-15-med" dangerouslySetInnerHTML={{ __html: old_way?.heading }} />
+								</div>
+
 								<div
-									className="text-h4 content font-heading font-semibold !leading-[1.25] text-white/40"
+									className="text-h5 content font-heading font-semibold !leading-[1.25] text-white/40"
 									dangerouslySetInnerHTML={{ __html: old_way?.content }}
 								/>
 							</div>

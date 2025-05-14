@@ -15,7 +15,7 @@ export default function CallToAction({ isDark }: { isDark: boolean }) {
 	const { page_options = {} } = page;
 	const { override_call_to_action = false, call_to_action: overridden_call_to_action = { foot_note: "" } } = page_options;
 
-	const ref = useRef<HTMLDivElement>(null);
+	const ref = useRef();
 
 	return (
 		<section ref={ref} className={clsx("md:pt-8", isDark ? "bg-black" : "bg-white")}>

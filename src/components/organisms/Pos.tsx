@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-
+import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import WpImage from "~/components/atoms/media/WpImage";
 import clsx from "clsx";
 import { useScroll, m, useTransform, useSpring, LazyMotion, domAnimation } from "motion/react";
@@ -7,10 +7,13 @@ import { useMemo, useRef } from "react";
 
 function Pos({ products = [] }) {
 	const ref = useRef<HTMLDivElement>(null);
+	const isBreakpointCrossed = useBreakpointCrossed(1024);
+
 	const { scrollYProgress } = useScroll({
 		target: ref,
 		offset: ["start end", "end end"],
 	});
+
 	const springConfig = useMemo(
 		() => ({
 			stiffness: 70,
@@ -20,12 +23,15 @@ function Pos({ products = [] }) {
 		}),
 		[]
 	);
-	if (!products.length) return null;
+
+	const animationDistance = isBreakpointCrossed ? 20 : 50;
 
 	const transformValues = {
-		asset0: { x: [50, 0], rotate: [-8, 0] },
-		asset1: { x: [-50, 0], rotate: [8, 0] },
+		asset0: { x: [animationDistance, 0], rotate: [-8, 0] },
+		asset1: { x: [-animationDistance, 0], rotate: [8, 0] },
 	};
+
+	if (!products.length) return null;
 
 	return (
 		<LazyMotion features={domAnimation}>

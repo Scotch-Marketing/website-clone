@@ -12,6 +12,8 @@ export type IconGridItemProps = {
 export type IconGridItemsProps = {
 	items: IconGridItemProps[];
 	inlineIcons?: boolean;
+	className?: string;
+	isAutoWidth?: boolean;
 };
 
 export type IconGridProps = {
