@@ -88,6 +88,7 @@ function Section(props: SectionProps) {
 	const containerSizeMap = {
 		default: "",
 		large: "container-lg",
+		small: "container-sm",
 	};
 
 	// Set section outer classes

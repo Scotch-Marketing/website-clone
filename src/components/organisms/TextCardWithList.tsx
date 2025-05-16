@@ -1,17 +1,35 @@
 import WpImage from "~/components/atoms/media/WpImage";
-import TextCard from "~/components/molecules/TextCard";
+import { useSectionContext } from "~/components/molecules/Section";
+import highlightTextContent from "~/utils/highlightTextContent";
+import clsx from "clsx";
 
 function TextCardWithList(props) {
-	const { text_card, list } = props;
-	return (
-		<div className="flex justify-between gap-y-6 max-mdx:flex-col mdx:items-end">
-			<TextCard {...text_card} className="pb-1.5 mdx:max-w-[320px] lg:max-w-[390px]" />
+	const { heading, content, list } = props;
+	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
-			<ul className="grid gap-x-5 gap-y-4 xs:grid-cols-3 mdx:gap-x-0 lg:flex xl:gap-x-[45px]">
+	return (
+		<div className="flex flex-col items-start justify-between gap-y-6 rounded-[8px] border-y border-[#4D4D4D] py-8 md:py-20">
+			{heading && (
+				<h2
+					className={clsx("text-h5 w-full max-w-[22.25rem]", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")}
+					dangerouslySetInnerHTML={{
+						__html: highlightTextContent(heading, clsx("font-semibold block", sectionBackgroundColor === "white" ? "text-black" : "text-white")),
+					}}
+				/>
+			)}
+			{content && (
+				<p
+					className={clsx("text-15 w-full max-w-[22.25rem]", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")}
+					dangerouslySetInnerHTML={{
+						__html: highlightTextContent(content, clsx("font-medium", sectionBackgroundColor === "white" ? "text-black" : "text-white")),
+					}}
+				/>
+			)}
+			<ul className="grid grid-cols-1 gap-x-16 gap-y-3 xs:grid-cols-2 xs:gap-y-5">
 				{list.map(({ item, icon }, i) => (
-					<li key={`list-item-${i}`} className="flex flex-col gap-x-2 gap-y-3 max-xs:flex-row max-xs:items-center max-xs:justify-center">
+					<li key={`list-item-${i}`} className="flex flex-row items-center gap-x-3">
 						<WpImage image={icon} />
-						<p className="text-16 text-gray-60 max-sm:text-balance max-2xs:text-[0.875rem] xs:max-w-[180px]" dangerouslySetInnerHTML={{ __html: item }} />
+						<p className="text-16 text-white max-sm:text-balance max-2xs:text-[0.875rem] xs:max-w-[180px]" dangerouslySetInnerHTML={{ __html: item }} />
 					</li>
 				))}
 			</ul>
