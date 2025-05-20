@@ -68,7 +68,7 @@ export default function FocusCardsAccordion({ heading = "", accordion = { subhea
 								className={clsx(
 									"relative block overflow-hidden rounded-[0.625rem] transition-opacity duration-300",
 									sectionBackgroundColor === "white" ? "bg-gray-100" : "bg-gray-20",
-									activeItem === index ? "opacity-100" : "opacity-50"
+									activeItem === index ? "opacity-100" : "opacity-40"
 								)}
 								onMouseEnter={() => setActiveItem(index)}
 							>
