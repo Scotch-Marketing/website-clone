@@ -28,10 +28,6 @@ export default function FocusCardsAccordion({ heading = "", accordion = { subhea
 	const isBelowDesktop = useBreakpointCrossed(1280);
 	const isBelowLaptop = useBreakpointCrossed(1024);
 
-	useEffect(() => {
-		setActiveItem(isBelowLaptop ? null : 0);
-	}, [isBelowLaptop]);
-
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
 	return (
