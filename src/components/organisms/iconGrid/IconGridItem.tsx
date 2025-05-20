@@ -29,18 +29,23 @@ export default function IconGridItem({ icon, subheading = "", content = "", inli
 
 	return (
 		<div className="space-y-1 sm:space-y-1.5 mdx:space-y-3">
-			<div className="flex items-center gap-x-2 sm:gap-x-2.5 lg:gap-x-3.5">
+			<div className={clsx("flex gap-x-2 sm:gap-x-2.5 lg:gap-x-3.5", subheading.length > 25 ? "items-start" : "items-center")}>
 				<WpImage image={icon} className="w-[1.5625rem] shrink-0" priority />
-
-				<div className="text-16-med flex-1" dangerouslySetInnerHTML={{ __html: subheading }} />
+				<div
+					className="text-16-med flex-1 md:max-w-[14.8125rem]"
+					dangerouslySetInnerHTML={{
+						__html: highlightTextContent(subheading, clsx("font-medium", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")),
+					}}
+				/>
 			</div>
-
-			<p
-				className={clsx("text-16", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")}
-				dangerouslySetInnerHTML={{
-					__html: highlightTextContent(content, clsx("font-medium", sectionBackgroundColor === "white" ? "text-black" : "text-white")),
-				}}
-			/>
+			{content && (
+				<p
+					className={clsx("text-16", sectionBackgroundColor === "white" ? "text-gray-40" : "text-gray-50")}
+					dangerouslySetInnerHTML={{
+						__html: highlightTextContent(content, clsx("font-medium", sectionBackgroundColor === "white" ? "text-black" : "text-white")),
+					}}
+				/>
+			)}
 		</div>
 	);
 }
