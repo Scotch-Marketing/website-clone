@@ -1,0 +1,50 @@
+import { useHeaderContext } from "~/components/organisms/global/Header";
+import { WpLinkType } from "~/types/wp";
+import HeaderSubmenu, { HeaderSubmenuItemProps } from "~/components/organisms/global/HeaderSubmenu";
+import clsx from "clsx";
+import NextLink from "next/link";
+import React from "react";
+
+type HeaderNavLinkProps = {
+	link: WpLinkType;
+	has_submenu: boolean;
+	submenu: HeaderSubmenuItemProps[];
+	index: number;
+};
+
+export default function HeaderNavLink({ link, has_submenu = false, submenu = [], index }: HeaderNavLinkProps) {
+	const { title, url, target = "_self" } = link;
+	const { isSubmenuOpen, setIsSubmenuOpen, activeNavItem, setActiveNavItem } = useHeaderContext();
+
+	const isSubmenuActive = isSubmenuOpen && activeNavItem === index;
+
+	const handleClick = () => {
+		if (activeNavItem === index) {
+			setIsSubmenuOpen(false);
+			setActiveNavItem(null);
+		} else {
+			setIsSubmenuOpen(true);
+			setActiveNavItem(index);
+		}
+	};
+
+	const linkClasses = "text-14 !leading-none tracking-[0.14px] transition-colors duration-200 hover:text-orange";
+
+	return (
+		<li className="relative flex items-center">
+			{has_submenu ? (
+				<>
+					<button type="button" className={clsx(linkClasses, isSubmenuActive && "text-orange")} onClick={handleClick}>
+						{title}
+					</button>
+
+					<HeaderSubmenu submenu={submenu} />
+				</>
+			) : (
+				<NextLink href={url} target={target} className={linkClasses}>
+					{title}
+				</NextLink>
+			)}
+		</li>
+	);
+}
