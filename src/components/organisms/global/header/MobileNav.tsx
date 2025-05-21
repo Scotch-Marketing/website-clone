@@ -13,6 +13,8 @@ type MobileNavProps = {
 };
 
 export default function MobileNav({ header_nav }: MobileNavProps) {
+	const { setIsMobileNavOpen } = useHeaderContext();
+
 	useLockBodyScroll();
 
 	return (
@@ -26,30 +28,54 @@ export default function MobileNav({ header_nav }: MobileNavProps) {
 					duration: 0.3,
 					ease: "easeInOut",
 				}}
-				className="fixed inset-x-0 top-[var(--header-height)] z-50 h-[calc(100vh-var(--header-height))] w-full overflow-scroll bg-black lg:hidden"
+				className="fixed inset-x-0 top-[var(--header-height)] z-50 flex h-[calc(100vh-var(--header-height))] w-full flex-col gap-y-16 overflow-scroll bg-black lg:hidden"
 			>
-				<div className="container">
-					<nav>
-						<ul>
-							{header_nav?.items?.map((navItem, index) => (
-								<m.li
-									key={navItem?.link?.title}
-									initial={{ opacity: 0, x: -40 }}
-									animate={{ opacity: 1, x: 0 }}
-									exit={{ opacity: 0, x: -40 }}
-									transition={{
-										delay: 0.06 * index,
-										type: "spring",
-										stiffness: 100,
-										damping: 20,
-									}}
-									className="overflow-hidden border-b border-gray-10 will-change-transform"
-								>
-									<MobileNavLink navItem={navItem} />
-								</m.li>
-							))}
-						</ul>
-					</nav>
+				<div className="w-full flex-1">
+					<div className="container">
+						<nav>
+							<ul>
+								{header_nav?.items?.map((navItem, index) => (
+									<m.li
+										key={navItem?.link?.title}
+										initial={{ opacity: 0, x: -40 }}
+										animate={{ opacity: 1, x: 0 }}
+										exit={{ opacity: 0, x: -40 }}
+										transition={{
+											delay: 0.06 * index,
+											type: "spring",
+											stiffness: 100,
+											damping: 20,
+										}}
+										className="overflow-hidden border-b border-gray-10 will-change-transform"
+									>
+										<MobileNavLink navItem={navItem} />
+									</m.li>
+								))}
+							</ul>
+						</nav>
+					</div>
+				</div>
+
+				<div className="w-full border-t border-gray-10">
+					<div className="container">
+						<div className="grid grid-cols-2 gap-x-3.5 py-6">
+							<Link
+								href="/#"
+								className="block rounded-full bg-gray-10 p-3 text-center text-[0.9375rem] font-medium leading-[1.4] tracking-[0.3px] text-white"
+								onClick={() => setIsMobileNavOpen(false)}
+							>
+								<span dangerouslySetInnerHTML={{ __html: "Login" }} />
+							</Link>
+
+							<Link
+								href="/book-a-demo/"
+								className="block rounded-full bg-white p-3 text-center text-[0.9375rem] font-medium leading-[1.4] tracking-[0.3px] text-gray-10"
+								onClick={() => setIsMobileNavOpen(false)}
+							>
+								<span dangerouslySetInnerHTML={{ __html: "Book a demo" }} />
+							</Link>
+						</div>
+					</div>
 				</div>
 			</m.div>
 		</LazyMotion>
