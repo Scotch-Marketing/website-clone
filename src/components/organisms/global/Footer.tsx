@@ -73,7 +73,7 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 							</div>
 
 							{social_links?.length > 0 && (
-								<div className={clsx("hover-blur-group flex divide-x", isDark ? "divide-white/[.16]" : "divide-gray-100")}>
+								<div className={clsx("flex divide-x", isDark ? "divide-white/[.16]" : "divide-gray-100")}>
 									{social_links?.map((link) => (
 										<Link
 											key={`socialLink-${link.url}`}
@@ -81,7 +81,7 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 											target="_blank"
 											aria-label={link.title}
 											rel="noopener noreferrer"
-											className="flex size-7 h-full items-center justify-center transition-opacity duration-300 md:size-6"
+											className="flex size-7 h-full items-center justify-center transition-opacity duration-300 hover:opacity-70 md:size-6"
 										>
 											<WpImage image={link.icon} className={clsx("h-3 w-auto", !isDark && "invert")} />
 										</Link>
