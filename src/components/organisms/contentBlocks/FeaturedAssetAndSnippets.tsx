@@ -21,7 +21,7 @@ export default function FeaturedAssetAndSnippets({ heading = "", asset, snippets
 			{heading && <h2 className="text-h5 w-full max-w-[22.5rem]">{heading}</h2>}
 
 			<div className="space-y-6 md:space-y-8 lg:space-y-[3.25rem]">
-				<Asset {...asset} className="rounded-lg" />
+				<Asset {...asset} className={asset?.isRounded && "lg:!rounded-lg"} />
 
 				{snippets?.length > 0 && (
 					<div className="grid gap-5 sm:grid-cols-3 sm:gap-7 xl:gap-11">
