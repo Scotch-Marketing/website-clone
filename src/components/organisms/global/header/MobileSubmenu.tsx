@@ -49,6 +49,7 @@ export default function MobileSubmenu({ navItem, buttonClasses = "" }: MobileSub
 			</button>
 
 			<AnimatePresence>
+				{/* Todo - border in the correct place */}
 				{isMobileSubmenuOpen && (
 					<motion.div initial={contentInitial} animate={contentAnimate} exit={contentInitial} transition={transition} className="border-t border-gray-10">
 						{navItem?.submenu?.map(({ icon, link }) => (

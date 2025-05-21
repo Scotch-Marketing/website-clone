@@ -34,16 +34,18 @@ export default function HeaderNavLink({ link, has_submenu = false, submenu = [],
 		<li className="relative flex items-center">
 			{has_submenu ? (
 				<>
-					<button type="button" className={clsx(linkClasses, isSubmenuActive && "text-orange")} onClick={handleClick}>
-						{title}
-					</button>
+					<button
+						type="button"
+						aria-label="Toggle submenu drop down"
+						className={clsx(linkClasses, isSubmenuActive && "text-orange")}
+						dangerouslySetInnerHTML={{ __html: title }}
+						onClick={handleClick}
+					/>
 
 					<HeaderSubmenu submenu={submenu} />
 				</>
 			) : (
-				<NextLink href={url} target={target} className={linkClasses}>
-					{title}
-				</NextLink>
+				<NextLink href={url} target={target} className={linkClasses} dangerouslySetInnerHTML={{ __html: title }} />
 			)}
 		</li>
 	);
