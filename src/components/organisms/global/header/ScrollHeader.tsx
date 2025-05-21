@@ -33,7 +33,7 @@ function ScrollHeader({ children, className, setHasScrolled, hasScrolled, scroll
 			className={clsx(
 				"fixed left-0 right-0 top-0 z-50 transition-all duration-300",
 				!isHeaderVisible && "-translate-y-full",
-				hasScrolled && scrolledClass,
+				// hasScrolled && scrolledClass,
 				className
 			)}
 		>

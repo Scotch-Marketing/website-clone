@@ -114,7 +114,7 @@ export default function Header({ isDark = false }: HeaderProps) {
 						)}
 					>
 						<div className="flex gap-x-10 lg:gap-x-[84px]">
-							<NextLink href="/" aria-label="Back to Home" className="block self-center">
+							<NextLink href="/" aria-label="Back to Home" className="block self-center" onClick={() => setIsMobileNavOpen(false)}>
 								<Logo className="h-[1.7365rem] w-auto transition-opacity duration-300 hover:opacity-80" isDark={!isDark && !isMobileNavOpen} />
 							</NextLink>
 
