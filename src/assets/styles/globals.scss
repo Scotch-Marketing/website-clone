@@ -9,15 +9,20 @@
 html {
 	@apply bg-black;
 	scroll-behavior: smooth;
+	// Todo - remove and check anchors throughout?
 	scroll-padding-top: 100px;
 }
 
-.header-height {
-	@apply h-16 lg:h-[60px];
+:root {
+	--header-height: 4rem;
+
+	@media (min-width: 1024px) {
+		--header-height: 3.75rem;
+	}
 }
 
 .header-padding {
-	@apply pt-16 lg:pt-[60px];
+	@apply pt-[var(--header-height)];
 }
 
 .hover-blur-group:hover > *:not(:hover) {

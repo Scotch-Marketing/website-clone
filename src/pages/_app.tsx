@@ -1,7 +1,7 @@
 import "~/assets/styles/globals.scss";
 
 import { GlobalContext } from "~/utils/context";
-import Header from "~/components/organisms/global/Header";
+import Header from "~/components/organisms/global/header/Header";
 import Footer from "~/components/organisms/global/Footer";
 import CallToAction from "~/components/organisms/global/CallToAction";
 import Script from "next/script";

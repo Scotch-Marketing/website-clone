@@ -2,8 +2,10 @@ import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import { GlobalContext } from "~/utils/context";
 import Logo from "~/components/atoms/global/Logo";
 import Link from "~/components/atoms/links/Link";
-import ScrollHeader from "~/components/organisms/global/ScrollHeader";
-import HeaderNavLink from "~/components/organisms/global/HeaderNavLink";
+import ScrollHeader from "~/components/organisms/global/header/ScrollHeader";
+import HeaderNavLink from "~/components/organisms/global/header/HeaderNavLink";
+import MobileNav from "~/components/organisms/global/header/MobileNav";
+import { AnimatePresence, LazyMotion, domAnimation, m } from "motion/react";
 import clsx from "clsx";
 import router from "next/router";
 import NextLink from "next/link";
@@ -15,14 +17,15 @@ type HeaderProps = {
 
 type HeaderContextType = {
 	isDark: boolean;
+	isHeaderVisible: boolean;
+	setIsHeaderVisible: (isHeaderVisible: boolean) => void;
 	isSubmenuOpen: boolean;
 	setIsSubmenuOpen: (isSubmenuOpen: boolean) => void;
 	activeNavItem: number | null;
 	setActiveNavItem: (activeNavItem: number | null) => void;
 	handleCloseSubmenu: () => void;
-	// handleCloseMobileNav: () => void;
-	// showMobileNav: boolean;
-	// setShowMobileNav: (showMobileNav: boolean) => void;
+	isMobileNavOpen: boolean;
+	setIsMobileNavOpen: (isMobileNavOpen: boolean) => void;
 };
 
 const HeaderContext = createContext<HeaderContextType | null>(null);
@@ -40,9 +43,11 @@ export default function Header({ isDark = false }: HeaderProps) {
 	const { options = {} } = context || {};
 	const { header_buttons = { links: [] }, header_nav = { items: [] } } = options;
 
+	const [hasScrolled, setHasScrolled] = useState(false);
+	const [isHeaderVisible, setIsHeaderVisible] = useState(true);
 	const [isSubmenuOpen, setIsSubmenuOpen] = useState(false);
 	const [activeNavItem, setActiveNavItem] = useState(null);
-	const [hasScrolled, setHasScrolled] = useState(false);
+	const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
 	const handleCloseSubmenu = () => {
 		setIsSubmenuOpen(false);
@@ -84,26 +89,32 @@ export default function Header({ isDark = false }: HeaderProps) {
 		<HeaderContext.Provider
 			value={{
 				isDark,
+				isHeaderVisible,
+				setIsHeaderVisible,
 				isSubmenuOpen,
 				setIsSubmenuOpen,
 				activeNavItem,
 				setActiveNavItem,
 				handleCloseSubmenu,
-				// handleCloseMobileNav,
-				// showMobileNav,
-				// setShowMobileNav,
+				isMobileNavOpen,
+				setIsMobileNavOpen,
 			}}
 		>
 			<ScrollHeader
-				className={clsx("header-height", isDark ? "bg-black text-white" : "bg-white text-black")}
+				className={clsx("h-[var(--header-height)]", isDark || isMobileNavOpen ? "bg-black text-white" : "bg-white text-black")}
 				hasScrolled={hasScrolled}
 				setHasScrolled={setHasScrolled}
 			>
 				<div className="container h-full">
-					<div className={clsx("flex h-full justify-between border-b", isDark ? "border-white/[0.11]" : "border-gray-lightest")}>
+					<div
+						className={clsx(
+							"flex h-full justify-between border-b transition-colors duration-300",
+							isDark || isMobileNavOpen ? "border-white/[0.11]" : "border-gray-lightest"
+						)}
+					>
 						<div className="flex gap-x-10 lg:gap-x-[84px]">
 							<NextLink href="/" aria-label="Back to Home" className="block self-center">
-								<Logo className="h-[1.7365rem] w-auto transition-opacity duration-300 hover:opacity-80" isDark={!isDark} />
+								<Logo className="h-[1.7365rem] w-auto transition-opacity duration-300 hover:opacity-80" isDark={!isDark && !isMobileNavOpen} />
 							</NextLink>
 
 							{header_nav?.items?.length > 0 && (
@@ -118,7 +129,7 @@ export default function Header({ isDark = false }: HeaderProps) {
 						</div>
 
 						{isBreakpointCrossed ? (
-							<BurgerIcon />
+							<HeaderBurgerButton />
 						) : (
 							headerLinks.length > 0 && (
 								<div className="flex items-center gap-x-3">
@@ -131,18 +142,40 @@ export default function Header({ isDark = false }: HeaderProps) {
 					</div>
 				</div>
 			</ScrollHeader>
+
+			<AnimatePresence>{isMobileNavOpen && <MobileNav header_nav={header_nav} />}</AnimatePresence>
 		</HeaderContext.Provider>
 	);
 }
 
-function BurgerIcon() {
+function HeaderBurgerButton() {
+	const { isMobileNavOpen, setIsMobileNavOpen } = useHeaderContext();
+
+	const iconProps = {
+		initial: { opacity: 0 },
+		animate: { opacity: 1 },
+		exit: { opacity: 0 },
+		transition: { duration: 0.15 },
+	};
+
 	return (
-		<div className="w-6">
-			<svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-				<path d="M4 5H21" stroke="currentColor" />
-				<path d="M4 12H21" stroke="currentColor" />
-				<path d="M4 19H21" stroke="currentColor" />
-			</svg>
-		</div>
+		<LazyMotion features={domAnimation}>
+			<button type="button" aria-label="Toggle Mobile Navigation" className="w-6" onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}>
+				<AnimatePresence mode="wait">
+					{isMobileNavOpen ? (
+						<m.svg key="close" width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...iconProps}>
+							<path d="M19.875 4.125L4.125 19.875" stroke="white" strokeWidth="1.2" strokeLinecap="square" strokeLinejoin="round" />
+							<path d="M19.875 19.875L4.125 4.125" stroke="white" strokeWidth="1.2" strokeLinecap="square" strokeLinejoin="round" />
+						</m.svg>
+					) : (
+						<m.svg key="menu" width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...iconProps}>
+							<path d="M4 5H21" stroke="currentColor" />
+							<path d="M4 12H21" stroke="currentColor" />
+							<path d="M4 19H21" stroke="currentColor" />
+						</m.svg>
+					)}
+				</AnimatePresence>
+			</button>
+		</LazyMotion>
 	);
 }

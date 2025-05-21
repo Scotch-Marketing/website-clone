@@ -1,6 +1,6 @@
-import { useHeaderContext } from "~/components/organisms/global/Header";
+import { useHeaderContext } from "~/components/organisms/global/header/Header";
 import { WpLinkType } from "~/types/wp";
-import HeaderSubmenu, { HeaderSubmenuItemProps } from "~/components/organisms/global/HeaderSubmenu";
+import HeaderSubmenu, { HeaderSubmenuItemProps } from "~/components/organisms/global/header/HeaderSubmenu";
 import clsx from "clsx";
 import NextLink from "next/link";
 import React from "react";

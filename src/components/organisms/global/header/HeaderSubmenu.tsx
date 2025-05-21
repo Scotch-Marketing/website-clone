@@ -1,5 +1,5 @@
 import { WpLinkType } from "~/types/wp";
-import { useHeaderContext } from "~/components/organisms/global/Header";
+import { useHeaderContext } from "~/components/organisms/global/header/Header";
 import Icon from "~/components/atoms/Icon";
 import { AnimatePresence, domAnimation, LazyMotion, m, motion } from "motion/react";
 import { useClickAway } from "@uidotdev/usehooks";
@@ -17,7 +17,7 @@ type HeaderSubmenuProps = {
 };
 
 export default function HeaderSubmenu({ submenu = [] }: HeaderSubmenuProps) {
-	const { isDark, isSubmenuOpen, setIsSubmenuOpen, setActiveNavItem } = useHeaderContext();
+	const { isDark, isHeaderVisible, isSubmenuOpen, setIsSubmenuOpen, setActiveNavItem } = useHeaderContext();
 	const [activeSubmenuNavItem, setActiveSubmenuNavItem] = useState<number | null>(null);
 
 	// Todo - Revisit this
@@ -37,13 +37,13 @@ export default function HeaderSubmenu({ submenu = [] }: HeaderSubmenuProps) {
 			<m.div
 				ref={ref}
 				initial={{ opacity: 0 }}
-				animate={{ opacity: isSubmenuOpen ? 1 : 0 }}
+				animate={{ opacity: isSubmenuOpen && isHeaderVisible ? 1 : 0 }}
 				transition={{ duration: 0.3 }}
 				className={clsx("absolute left-0 top-full z-10 min-w-[19.5rem] pt-3", isSubmenuOpen ? "pointer-events-auto" : "pointer-events-none")}
 			>
 				<div className={clsx("rounded-xl border p-2", isDark ? "border-gray-10 bg-black" : "border-[#EDEDED] bg-white")}>
 					<div className={clsx("overflow-hidden rounded-md p-3", isDark ? "bg-gray-10" : "bg-[#F5F5F5]")}>
-						<ul className="space-y-0">
+						<ul className="space-y-2">
 							{submenu.map(({ link, description }, index) => (
 								<m.li
 									key={link?.title}
@@ -54,7 +54,7 @@ export default function HeaderSubmenu({ submenu = [] }: HeaderSubmenuProps) {
 											delay: 0.06 * index,
 											type: "spring",
 											stiffness: 100,
-											damping: 30,
+											damping: 20,
 										},
 									}}
 									className="will-change-transform"

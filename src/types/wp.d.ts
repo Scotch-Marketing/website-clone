@@ -1,3 +1,4 @@
+import { HeaderSubmenuItemProps } from "~/components/organisms/global/header/HeaderSubmenu";
 import type { ImageProps } from "~/components/atoms/media/WpImage";
 import type { LinkGroupProps } from "~/components/molecules/LinkGroup";
 
@@ -78,6 +79,8 @@ export type WpSeo = {
 export type WpHeaderNav = {
 	items: {
 		link: WpLinkType;
+		has_submenu?: boolean;
+		sub_menu?: HeaderSubmenuItemProps[];
 	}[];
 };
 
