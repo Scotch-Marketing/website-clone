@@ -27,7 +27,7 @@ export default function IconGridInlineContent({ options, maxWidthStyle = {}, ...
 			<IconGridLabel {...label} className="shrink-0" />
 
 			<div className="space-y-3 lg:space-y-3.5">
-				{highlightedHeading && <h2 className="text-h3" dangerouslySetInnerHTML={{ __html: highlightedHeading }} />}
+				{highlightedHeading && <h2 className="text-h5" dangerouslySetInnerHTML={{ __html: highlightedHeading }} />}
 
 				<div className="items-start justify-between gap-y-12 space-y-8 md:space-y-10 lg:space-y-14 xl:flex xl:space-y-0">
 					<div className="w-full max-w-2xl shrink-0 space-y-3 lg:space-y-3.5 xl:w-1/3 xl:max-w-[20.75rem] xl:space-y-5">
