@@ -82,7 +82,6 @@ export default function Header({ isDark = false }: HeaderProps) {
 									? "black"
 									: "white",
 						},
-						textClassName: index !== header_buttons.links.length - 1 && "!font-normal",
 					},
 				}))
 			: [];
