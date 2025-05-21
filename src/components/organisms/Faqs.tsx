@@ -4,7 +4,7 @@ import { m, LazyMotion, domAnimation, AnimatePresence, useInView } from "motion/
 import clsx from "clsx";
 import React, { useEffect, useRef, useState } from "react";
 
-// Todo - tidy this up
+// Todo - tidy this up - include heading in here for both layouts, no text card
 
 export default function Faqs({ heading, layout = "oneColumn", faqs }) {
 	const [activeFaq, setActiveFaq] = useState<number | null>(null);

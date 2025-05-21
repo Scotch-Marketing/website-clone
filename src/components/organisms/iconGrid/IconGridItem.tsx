@@ -8,6 +8,8 @@ import React from "react";
 export default function IconGridItem({ icon, subheading = "", content = "", inlineIcon = false }: IconGridItemProps) {
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
+	// Todo - Revisit recent change
+
 	if (inlineIcon) {
 		return (
 			<div className="flex items-start gap-x-2 sm:gap-x-2.5 lg:gap-x-4">
