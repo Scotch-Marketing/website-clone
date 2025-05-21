@@ -42,7 +42,7 @@ function Introduction({ subheading = "", subheading_icon, heading = "" }: Introd
 				{subheading && <div className="text-sub" dangerouslySetInnerHTML={{ __html: subheading }} />}
 			</div>
 
-			{heading && <h2 className="text-h5 text-gray-40" dangerouslySetInnerHTML={{ __html: highlightTextContent(heading, "text-white") }} />}
+			{heading && <h2 className="text-h5 text-gray-40 md:!leading-[1.45]" dangerouslySetInnerHTML={{ __html: highlightTextContent(heading, "text-white") }} />}
 		</div>
 	);
 }
