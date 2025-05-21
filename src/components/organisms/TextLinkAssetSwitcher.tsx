@@ -25,8 +25,10 @@ export default function TextLinkAssetSwitcher({ heading = "", items = [] }: Text
 
 	if (isMobile) {
 		return (
-			<div className="space-y-8">
+			<div className="space-y-7">
 				<div className="space-y-5">
+					<h2 className="text-h3" dangerouslySetInnerHTML={{ __html: heading }} />
+
 					<LazyMotion features={domAnimation}>
 						<AnimatePresence mode="wait" initial={false}>
 							{items.map(
@@ -49,8 +51,6 @@ export default function TextLinkAssetSwitcher({ heading = "", items = [] }: Text
 							)}
 						</AnimatePresence>
 					</LazyMotion>
-
-					<h2 className="text-h3" dangerouslySetInnerHTML={{ __html: heading }} />
 				</div>
 
 				<Swiper
