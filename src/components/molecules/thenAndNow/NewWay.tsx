@@ -49,10 +49,10 @@ function NewWay({ new_way }) {
 
 	return (
 		<LazyMotion features={domAnimation}>
-			<div ref={ref} className="relative space-y-10 max-sm:pt-8">
+			<div ref={ref} className="relative space-y-10 max-sm:pt-16">
 				<div className="container relative z-10 min-h-screen mdx:flex mdx:items-center mdx:gap-[207px]">
 					<m.div style={{ opacity: smoothContentOpacity }} className="w-full max-w-[25.625rem] shrink-0 mdx:pt-48">
-						<div className="mb-4 flex items-center gap-x-2.5 text-orange">
+						<div className="mb-6 flex items-center gap-x-2.5 text-orange md:mb-5">
 							<span className="size-[9px] rounded-full bg-orange" />
 							<span className="text-15-med" dangerouslySetInnerHTML={{ __html: new_way?.heading }} />
 						</div>

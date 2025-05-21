@@ -85,7 +85,7 @@ function OldWay({ old_way }) {
 						);
 					})}
 
-					<div className="container flex items-center max-md:pb-16 max-md:pt-6 md:sticky md:top-0 md:min-h-screen">
+					<div className="container flex items-center max-md:pb-10 max-md:pt-6 md:sticky md:top-0 md:min-h-screen">
 						<div className="mx-auto grid grid-cols-12 gap-x-6 md:max-w-[70%] mdx:max-w-full">
 							<div className="col-span-12 mdx:col-span-7 mdx:col-start-3">
 								<div className="mb-6 flex items-center gap-x-2.5 text-orange">
