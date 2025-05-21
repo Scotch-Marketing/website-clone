@@ -27,7 +27,7 @@ export default function CallToAction({ isDark }: { isDark: boolean }) {
 						<TextCard {...call_to_action} className="flex-1" isDark={isDark} />
 					</div>
 
-					<FootNote {...call_to_action} isDark={isDark} overriddenFootnote={override_call_to_action && overridden_call_to_action?.foot_note} />
+					{/* <FootNote {...call_to_action} isDark={isDark} overriddenFootnote={override_call_to_action && overridden_call_to_action?.foot_note} /> */}
 				</div>
 			</div>
 		</section>
