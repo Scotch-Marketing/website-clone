@@ -1,21 +1,27 @@
+import { GlobalContext } from "~/utils/context";
 import { useHeaderContext } from "~/components/organisms/global/header/Header";
-import MobileSubmenu from "~/components/organisms/global/header/MobileSubmenu";
 import { HeaderSubmenuItemProps } from "~/components/organisms/global/header/HeaderSubmenu";
 import Icon from "~/components/atoms/Icon";
 import { m, LazyMotion, domAnimation } from "motion/react";
 import { useLockBodyScroll } from "@uidotdev/usehooks";
 import Link from "next/link";
-import React from "react";
-import type { WpHeaderNav, WpLinkType } from "~/types/wp";
+import dynamic from "next/dynamic";
+import clsx from "clsx";
+import React, { useContext } from "react";
+import type { WpLinkType } from "~/types/wp";
 
-type MobileNavProps = {
-	header_nav: WpHeaderNav;
-};
+const MobileSubmenu = dynamic(() => import("~/components/organisms/global/header/MobileSubmenu"));
 
-export default function MobileNav({ header_nav }: MobileNavProps) {
+export default function MobileNav() {
+	const [context] = useContext(GlobalContext);
+	const { options = {} } = context || {};
+	const { header_buttons = { links: [] }, header_nav = { items: [] } } = options;
+
 	const { setIsMobileNavOpen } = useHeaderContext();
 
 	useLockBodyScroll();
+
+	const headerLinks = header_buttons?.links?.length > 0 ? header_buttons.links.map((item: { link: { link: WpLinkType } }) => item.link.link) : [];
 
 	return (
 		<LazyMotion features={domAnimation}>
@@ -59,21 +65,20 @@ export default function MobileNav({ header_nav }: MobileNavProps) {
 				<div className="w-full border-t border-gray-10">
 					<div className="container">
 						<div className="grid grid-cols-2 gap-x-3.5 py-6">
-							<Link
-								href="/#"
-								className="block rounded-full bg-gray-10 p-3 text-center text-[0.9375rem] font-medium leading-[1.4] tracking-[0.3px] text-white"
-								onClick={() => setIsMobileNavOpen(false)}
-							>
-								<span dangerouslySetInnerHTML={{ __html: "Login" }} />
-							</Link>
-
-							<Link
-								href="/book-a-demo/"
-								className="block rounded-full bg-white p-3 text-center text-[0.9375rem] font-medium leading-[1.4] tracking-[0.3px] text-gray-10"
-								onClick={() => setIsMobileNavOpen(false)}
-							>
-								<span dangerouslySetInnerHTML={{ __html: "Book a demo" }} />
-							</Link>
+							{headerLinks.map(({ url, title, target = "_self" }, index) => (
+								<Link
+									key={title}
+									href={url}
+									target={target}
+									className={clsx(
+										"block rounded-full p-3 text-center text-[0.9375rem] font-medium leading-[1.4] tracking-[0.3px]",
+										index === 0 ? "bg-gray-10 text-white" : "bg-white text-gray-10"
+									)}
+									onClick={() => setIsMobileNavOpen(false)}
+								>
+									<span dangerouslySetInnerHTML={{ __html: title }} />
+								</Link>
+							))}
 						</div>
 					</div>
 				</div>

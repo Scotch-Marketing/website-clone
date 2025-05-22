@@ -151,7 +151,7 @@ export default function Header({ isDark = false }: HeaderProps) {
 				</div>
 			</ScrollHeader>
 
-			<AnimatePresence>{isMobileNavOpen && <MobileNav header_nav={header_nav} />}</AnimatePresence>
+			<AnimatePresence>{isMobileNavOpen && <MobileNav />}</AnimatePresence>
 		</HeaderContext.Provider>
 	);
 }
