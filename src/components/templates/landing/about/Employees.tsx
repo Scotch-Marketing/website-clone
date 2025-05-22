@@ -22,8 +22,8 @@ export default function Employees({ heading = "", employees = [] }: EmployeesPro
 					{employees.length > 0 && (
 						<div className="grid flex-1 grid-cols-2 gap-3.5 sm:gap-x-5 sm:gap-y-6">
 							{employees.map(({ logo }, index) => (
-								<div key={`employee-${index}`} className="flex aspect-[392/244] items-center justify-center rounded-[0.625rem] bg-gray-5 p-10">
-									<WpImage image={logo} className="w-14 sm:w-[5.375rem]" />
+								<div key={`employee-${index}`} className="flex aspect-[392/244] items-center justify-center rounded-[0.625rem] bg-gray-5 sm:p-6">
+									<WpImage image={logo} className="max-w-[8.875rem] max-sm:scale-[.65]" />
 								</div>
 							))}
 						</div>
