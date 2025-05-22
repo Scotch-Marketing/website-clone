@@ -124,7 +124,7 @@ function FooterLink({ link }) {
 	const router = useRouter();
 	const [isHovered, setIsHovered] = useState(false);
 
-	const isActive = router.asPath === link?.url;
+	const isActive = router.asPath.startsWith(link?.url);
 
 	if (!link?.url) return null;
 
