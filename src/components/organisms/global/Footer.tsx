@@ -101,7 +101,7 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 							width={949}
 							height={963}
 							className={clsx(
-								"absolute bottom-0 left-1/2 -z-10 max-w-[500px] max-lg:opacity-50 max-md:-translate-x-1/2 md:-right-28 md:left-auto lg:bottom-[-40px] lg:right-[-76px] lg:max-w-[680px]",
+								"absolute bottom-0 left-1/2 -z-10 max-w-[500px] max-lg:opacity-50 max-md:-translate-x-1/2 max-sm:hidden md:-right-28 md:left-auto lg:bottom-[-40px] lg:right-[-76px] lg:max-w-[680px]",
 								hasLinks ? "lg:bottom-[23px]" : "lg:bottom-[-101px]"
 							)}
 						/>
@@ -111,7 +111,7 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 							alt="Footer Background"
 							width={613}
 							height={613}
-							className="absolute -bottom-32 left-1/2 -z-10 max-w-[120%] max-lg:opacity-20 max-md:-translate-x-1/2 sm:max-w-[500px] md:-right-32 md:left-auto lg:bottom-[-101px] lg:right-[-66px] lg:max-w-[680px]"
+							className="absolute -bottom-32 left-1/2 -z-10 max-w-[500px] max-lg:opacity-20 max-md:-translate-x-1/2 max-sm:hidden md:-right-32 md:left-auto lg:bottom-[-101px] lg:right-[-66px] lg:max-w-[680px]"
 						/>
 					)}
 				</div>
