@@ -50,7 +50,7 @@ function PrimaryAsset({ primary_asset, springConfig }: PrimaryAssetProps) {
 		offset: ["start center", "end center"],
 	});
 
-	const assetRotateX = useTransform(scrollYProgress, [0, 0.5], [-12, 0]);
+	const assetRotateX = useTransform(scrollYProgress, [0, 0.5], [-10, 0]);
 	const smoothAssetRotateX = useSpring(assetRotateX, springConfig);
 
 	return (
