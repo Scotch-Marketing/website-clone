@@ -18,8 +18,8 @@ type DemoProps = {
 
 export default function Demo({ text_card, testimonial, form_container }: DemoProps) {
 	return (
-		<section className="min-h-screen overflow-hidden py-10 md:py-16 lg:py-[4.25rem]">
-			<div className="container">
+		<section className="flex h-screen flex-col">
+			<div className="container flex flex-1 flex-col justify-center overflow-y-clip py-10 md:py-16 lg:py-[4.25rem]">
 				<div className="relative w-full">
 					<div className="relative z-10 flex flex-col gap-16 md:flex-row md:gap-5">
 						<div className="flex w-full flex-col justify-between gap-y-10 pr-3 sm:gap-y-12 md:w-1/2 md:max-w-[35rem] lg:gap-y-16 lg:pr-4 xl:gap-y-20">
