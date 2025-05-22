@@ -15,7 +15,7 @@ type MobileNavProps = {
 export default function MobileNav({ header_nav }: MobileNavProps) {
 	const { setIsMobileNavOpen } = useHeaderContext();
 
-	useLockBodyScroll();
+	// useLockBodyScroll();
 
 	return (
 		<LazyMotion features={domAnimation}>
