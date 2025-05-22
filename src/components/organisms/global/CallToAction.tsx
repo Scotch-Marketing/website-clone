@@ -97,6 +97,14 @@ function TextCard({ heading, links = [], className = "", isDark = false }: TextC
 				opacity: { duration: 1 },
 			},
 		},
+		exit: {
+			opacity: 0,
+			transition: {
+				staggerChildren: 0.1,
+				staggerDirection: -1,
+				opacity: { duration: 1 },
+			},
+		},
 	};
 
 	const childVariants = {
@@ -112,6 +120,14 @@ function TextCard({ heading, links = [], className = "", isDark = false }: TextC
 				ease: [0.22, 1, 0.36, 1],
 			},
 		},
+		exit: {
+			opacity: 0,
+			y: 32,
+			transition: {
+				duration: 1,
+				ease: [0.22, 1, 0.36, 1],
+			},
+		},
 	};
 
 	return (
@@ -121,7 +137,7 @@ function TextCard({ heading, links = [], className = "", isDark = false }: TextC
 				className={clsx("flex justify-center px-6 py-8 sm:p-8 lg:p-10", className)}
 				variants={containerVariants}
 				initial="hidden"
-				animate={isInView ? "visible" : "hidden"}
+				animate={isInView ? "visible" : "exit"}
 			>
 				<div className="flex w-full max-w-[26.25rem] flex-col items-center text-center md:items-start md:text-left">
 					<m.div className="mb-6 w-9 lg:mb-11" variants={childVariants}>
