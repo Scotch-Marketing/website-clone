@@ -15,7 +15,7 @@ type MobileNavProps = {
 export default function MobileNav({ header_nav }: MobileNavProps) {
 	const { setIsMobileNavOpen } = useHeaderContext();
 
-	// useLockBodyScroll();
+	useLockBodyScroll();
 
 	return (
 		<LazyMotion features={domAnimation}>
@@ -28,7 +28,7 @@ export default function MobileNav({ header_nav }: MobileNavProps) {
 					duration: 0.3,
 					ease: "easeInOut",
 				}}
-				className="fixed inset-x-0 top-[var(--header-height)] z-50 flex h-[calc(100vh-var(--header-height))] w-full flex-col gap-y-16 overflow-scroll bg-black lg:hidden"
+				className="fixed inset-x-0 top-[var(--header-height)] z-50 flex h-[calc(100dvh-var(--header-height))] w-full flex-col gap-y-16 overflow-scroll bg-black lg:hidden"
 			>
 				<div className="w-full flex-1">
 					<div className="container">
