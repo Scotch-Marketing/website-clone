@@ -7,7 +7,7 @@ import HeaderNavLink from "~/components/organisms/global/header/HeaderNavLink";
 import MobileNav from "~/components/organisms/global/header/MobileNav";
 import { AnimatePresence, LazyMotion, domAnimation, m } from "motion/react";
 import clsx from "clsx";
-import router from "next/router";
+import { useRouter } from "next/router";
 import NextLink from "next/link";
 import React, { createContext, useContext, useEffect, useState } from "react";
 
@@ -56,6 +56,8 @@ export default function Header({ isDark = false }: HeaderProps) {
 		setActiveNavItem(null);
 	};
 
+	const router = useRouter();
+
 	useEffect(() => {
 		router.events.on("routeChangeStart", handleCloseSubmenu);
 
@@ -86,6 +88,8 @@ export default function Header({ isDark = false }: HeaderProps) {
 				}))
 			: [];
 
+	const isHomepage = router.asPath === "/";
+
 	return (
 		<HeaderContext.Provider
 			value={{
@@ -115,7 +119,10 @@ export default function Header({ isDark = false }: HeaderProps) {
 					>
 						<div className="flex gap-x-10 lg:gap-x-[84px]">
 							<NextLink href="/" aria-label="Back to Home" className="block self-center" onClick={() => setIsMobileNavOpen(false)}>
-								<Logo className="h-[1.7365rem] w-auto transition-opacity duration-300 hover:opacity-80" isDark={!isDark && !isMobileNavOpen} />
+								<Logo
+									className={clsx("h-[1.7365rem] w-auto", !isHomepage && "transition-opacity duration-300 hover:opacity-80")}
+									isDark={!isDark && !isMobileNavOpen}
+								/>
 							</NextLink>
 
 							{header_nav?.items?.length > 0 && (

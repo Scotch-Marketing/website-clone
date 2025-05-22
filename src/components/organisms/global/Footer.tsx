@@ -17,13 +17,16 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 
 	const currentYear = useMemo(() => new Date().getFullYear(), []);
 
+	const router = useRouter();
+	const isHomepage = router.asPath === "/";
+
 	return (
 		<LazyMotion features={domAnimation}>
 			<footer className={clsx("isolate overflow-hidden pb-16 pt-16 md:pt-24 lg:pb-[6.25rem] xl:pt-[4.75rem]", isDark ? "bg-black" : "bg-white text-black")}>
 				<div className="container relative xl:pt-[4.375rem]">
 					<div className="flex flex-col gap-x-20 gap-y-8 sm:flex-row md:gap-x-[6.75rem]">
 						<Link href="/" aria-label="Back to Home">
-							<Logo className="h-7 w-auto transition-opacity duration-300 hover:opacity-80" isDark={!isDark} />
+							<Logo className={clsx("h-7 w-auto", !isHomepage && "transition-opacity duration-300 hover:opacity-80")} isDark={!isDark} />
 						</Link>
 
 						{hasLinks && (

@@ -7,17 +7,17 @@ import useMeasure from "react-use-measure";
 
 function NewWay({ new_way }) {
 	const ref = useRef<HTMLDivElement>(null);
-	const [top, setTop] = useState(0);
+	// const [top, setTop] = useState(0);
 	const [initialX, setInitialX] = useState(-400);
 
 	const { height: windowHeight, width: windowWidth } = useWindowSize();
 	const [mediaRef, { height, width: imageWidth, x: imageX }] = useMeasure();
 
 	useEffect(() => {
-		if (windowHeight && height) {
-			const newTop = windowHeight / 2 - height / 2;
-			setTop(newTop);
-		}
+		// if (windowHeight && height) {
+		// 	const newTop = windowHeight / 2 - height / 2;
+		// 	setTop(newTop);
+		// }
 
 		if (windowWidth && imageWidth && typeof imageX === "number") {
 			const targetCenterX = (windowWidth - imageWidth) / 2;

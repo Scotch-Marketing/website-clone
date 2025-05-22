@@ -28,7 +28,7 @@ export default function HeaderNavLink({ link, has_submenu = false, submenu = [],
 		}
 	};
 
-	const linkClasses = "text-14 !leading-none tracking-[0.14px] transition-colors duration-200 hover:text-orange";
+	const linkClasses = "text-14 !leading-none tracking-[0.14px] transition-colors duration-200 hover:text-gray-50";
 
 	return (
 		<li className="relative flex items-center">
@@ -36,8 +36,8 @@ export default function HeaderNavLink({ link, has_submenu = false, submenu = [],
 				<>
 					<button
 						type="button"
-						aria-label="Toggle submenu drop down"
-						className={clsx(linkClasses, isSubmenuActive && "text-orange")}
+						aria-label="Toggle submneu drop down"
+						className={clsx(linkClasses, isSubmenuActive && "text-gray-50")}
 						dangerouslySetInnerHTML={{ __html: title }}
 						onClick={handleClick}
 					/>
