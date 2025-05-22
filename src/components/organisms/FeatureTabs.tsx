@@ -56,7 +56,7 @@ function FeatureImage({ items, activeItem }) {
 
 function MobileNav({ items, activeItem, setActiveItem }) {
 	return (
-		<div className="mb-8 flex items-center justify-center gap-x-2 gap-y-2 pt-4 max-2xs:flex-col sm:hidden">
+		<div className="mb-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 pt-4 sm:hidden">
 			{items.map((item, index) => (
 				<button
 					key={`mobile-nav-item-${item.label}`}
