@@ -18,28 +18,58 @@ export default function HeaderNavLink({ link, has_submenu = false, submenu = [],
 
 	const isSubmenuActive = isSubmenuOpen && activeNavItem === index;
 
-	const handleClick = () => {
-		if (activeNavItem === index) {
-			setIsSubmenuOpen(false);
-			setActiveNavItem(null);
-		} else {
-			setIsSubmenuOpen(true);
-			setActiveNavItem(index);
-		}
+	const handleMouseEnter = () => {
+		if (!has_submenu) return;
+		setIsSubmenuOpen(true);
+		setActiveNavItem(index);
+	};
+
+	const handleMouseLeave = () => {
+		if (!has_submenu) return;
+		setIsSubmenuOpen(false);
+		setActiveNavItem(null);
+	};
+
+	const handleFocus = () => {
+		if (!has_submenu) return;
+		setIsSubmenuOpen(true);
+		setActiveNavItem(index);
+	};
+
+	const handleBlur = (e: React.FocusEvent) => {
+		if (!has_submenu || e.currentTarget.contains(e.relatedTarget as Node)) return;
+		setIsSubmenuOpen(false);
+		setActiveNavItem(null);
+	};
+
+	const handleKeyDown = (e: React.KeyboardEvent) => {
+		if (!has_submenu || (e.key !== "Enter" && e.key !== " ")) return;
+		e.preventDefault();
+		setIsSubmenuOpen(true);
+		setActiveNavItem(index);
 	};
 
 	const linkClasses = "text-14 !leading-none tracking-[0.14px] transition-colors duration-200 hover:text-gray-50";
 
 	return (
-		<li className="relative flex items-center">
+		<li
+			role={has_submenu ? "menuitem" : undefined}
+			aria-haspopup={has_submenu ? "true" : undefined}
+			className="relative flex items-center"
+			onMouseEnter={handleMouseEnter}
+			onMouseLeave={handleMouseLeave}
+			onFocus={handleFocus}
+			onBlur={handleBlur}
+		>
 			{has_submenu ? (
 				<>
 					<button
 						type="button"
-						aria-label="Toggle submneu drop down"
 						className={clsx(linkClasses, isSubmenuActive && "text-gray-50")}
 						dangerouslySetInnerHTML={{ __html: title }}
-						onClick={handleClick}
+						onKeyDown={handleKeyDown}
+						aria-label={title}
+						aria-expanded={isSubmenuActive}
 					/>
 
 					<HeaderSubmenu submenu={submenu} />

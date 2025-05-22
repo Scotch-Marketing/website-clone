@@ -2,10 +2,9 @@ import { WpLinkType } from "~/types/wp";
 import { useHeaderContext } from "~/components/organisms/global/header/Header";
 import Icon from "~/components/atoms/Icon";
 import { AnimatePresence, domAnimation, LazyMotion, m, motion } from "motion/react";
-import { useClickAway } from "@uidotdev/usehooks";
+import React, { useRef, useEffect, useState } from "react";
 import clsx from "clsx";
 import Link from "next/link";
-import React, { useState } from "react";
 
 export type HeaderSubmenuItemProps = {
 	link?: WpLinkType;
@@ -20,22 +19,28 @@ export default function HeaderSubmenu({ submenu = [] }: HeaderSubmenuProps) {
 	const { isDark, isHeaderVisible, isSubmenuOpen, setIsSubmenuOpen, setActiveNavItem } = useHeaderContext();
 	const [activeSubmenuNavItem, setActiveSubmenuNavItem] = useState<number | null>(null);
 
-	// Todo - Revisit this
-	const ref = useClickAway<HTMLDivElement>((e) => {
-		const target = e.target as HTMLElement;
+	const submenuRef = useRef<HTMLDivElement>(null);
 
-		const triggerButton = target.closest("button");
-		if (!triggerButton) {
-			setIsSubmenuOpen(false);
-			setActiveNavItem(null);
-			setActiveSubmenuNavItem(null);
-		}
-	});
+	useEffect(() => {
+		const handleMouseLeave = (e: MouseEvent) => {
+			const target = e.target as HTMLElement;
+			const submenuElement = submenuRef.current;
+
+			if (submenuElement && !submenuElement.contains(target)) {
+				setIsSubmenuOpen(false);
+				setActiveNavItem(null);
+				setActiveSubmenuNavItem(null);
+			}
+		};
+
+		document.addEventListener("mouseleave", handleMouseLeave);
+		return () => document.removeEventListener("mouseleave", handleMouseLeave);
+	}, []);
 
 	return (
 		<LazyMotion features={domAnimation}>
 			<m.div
-				ref={ref}
+				ref={submenuRef}
 				initial={{ opacity: 0 }}
 				animate={{ opacity: isSubmenuOpen && isHeaderVisible ? 1 : 0 }}
 				transition={{ duration: 0.3 }}
