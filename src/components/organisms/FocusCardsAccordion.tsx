@@ -76,8 +76,8 @@ export default function FocusCardsAccordion({ heading = "", accordion = { subhea
 
 								<div
 									className={clsx(
-										"absolute right-4 top-4 flex size-10 items-center justify-center rounded-full bg-orange text-white transition-opacity duration-300 xl:right-[1.625rem] xl:top-[1.625rem]",
-										activeItem === index ? "opacity-100" : "opacity-0"
+										"absolute right-4 top-4 flex size-10 items-center justify-center rounded-full bg-orange text-white transition-opacity duration-500 xl:right-[1.625rem] xl:top-[1.625rem]",
+										activeItem === index ? "opacity-100 delay-500" : "opacity-0 delay-0"
 									)}
 								>
 									<div className="w-[1.125rem]">
@@ -177,7 +177,7 @@ function AccordionItem({
 				href={link?.url}
 				target={link?.target}
 				className="flex w-full items-center gap-x-3 text-left xl:gap-x-4"
-				onMouseEnter={() => setActiveItem(isActive ? null : index)}
+				onMouseEnter={() => setActiveItem(isBelowLaptop && isActive ? null : index)}
 			>
 				{icon?.url && <WpImage image={icon} className="w-6 shrink-0" />}
 				{link?.title && (
