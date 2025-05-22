@@ -15,7 +15,6 @@ export type CareersProps = {
 
 export default function Careers({ introduction, open_roles }: CareersProps) {
 	return (
-		// Todo - make this dynamic
 		<section
 			id="careers"
 			className={clsx("-scroll-mt-28", getSectionColors("black"), getSectionPaddingClasses({ paddingTop: "extraLarge", paddingBottom: "extraLarge" }))}

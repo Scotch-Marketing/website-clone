@@ -84,7 +84,8 @@ type FeaturedPostProps = {
 };
 
 function FeaturedPost({ label = "", label_icon, post = {} }: FeaturedPostProps) {
-	const { featured_image, post_title, permalink } = post;
+	const { featured_image, post_title, permalink, acf = {} } = post;
+	const { teaser = "" } = acf;
 
 	return (
 		<section className={clsx(getSectionColors("white"), getSectionPaddingClasses({ paddingTop: "none", paddingBottom: "medium" }))}>
@@ -120,11 +121,7 @@ function FeaturedPost({ label = "", label_icon, post = {} }: FeaturedPostProps) 
 							<div className="mt-auto w-full space-y-2 pt-4 sm:pt-6 md:max-w-[22.25rem] md:pt-10 lg:space-y-3">
 								<h2 className="text-h4 text-balance" dangerouslySetInnerHTML={{ __html: post_title }} />
 
-								{/* Todo - Dynamic */}
-								<p
-									className="text-15 text-gray-40"
-									dangerouslySetInnerHTML={{ __html: "Optional subtitle or description text for this blog that should be longer and take up two lines." }}
-								/>
+								{teaser && <p className="text-15 text-gray-40" dangerouslySetInnerHTML={{ __html: teaser }} />}
 							</div>
 						</div>
 					</Link>

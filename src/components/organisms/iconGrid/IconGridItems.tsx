@@ -18,7 +18,6 @@ export default function IconGridItems({ items, inlineIcons = false, className = 
 		amount: "all",
 	});
 
-	// Todo - Duplicate
 	const containerVariants = {
 		hidden: {
 			opacity: 0,
