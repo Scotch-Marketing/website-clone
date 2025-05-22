@@ -3,17 +3,19 @@ import { useIconGridContext } from "~/components/organisms/iconGrid/IconGridCont
 import { IconGridItemsProps } from "~/components/organisms/iconGrid/types";
 import IconGridItem from "~/components/organisms/iconGrid/IconGridItem";
 import { domAnimation, LazyMotion, m, useInView } from "motion/react";
-import { Swiper, SwiperSlide } from "swiper/react";
+// import { Swiper, SwiperSlide } from "swiper/react";
 import clsx from "clsx";
-import React from "react";
+import React, { useRef } from "react";
 
 import "swiper/css";
 
-export default function IconGridItems({ items, inlineIcons = false, className = "", isAutoWidth = false }: IconGridItemsProps) {
+export default function IconGridItems({ items, inlineIcons = false, className = "" }: IconGridItemsProps) {
+	// isAutoWidth = false
 	const isBreakpointCrossed = useBreakpointCrossed(768);
 	const { sectionRef } = useIconGridContext();
+	const containerRef = useRef<HTMLDivElement>(null);
 
-	const isInView = useInView(sectionRef, {
+	const isInView = useInView(isBreakpointCrossed ? containerRef : sectionRef, {
 		once: true,
 		amount: "all",
 	});
@@ -48,21 +50,22 @@ export default function IconGridItems({ items, inlineIcons = false, className = 
 
 	if (items.length === 0) return null;
 
-	if (isBreakpointCrossed) {
-		return (
-			<Swiper slidesPerView={isAutoWidth ? "auto" : 1.2} speed={600} spaceBetween={isAutoWidth ? 48 : 28} grabCursor className="w-full !overflow-visible">
-				{items.map((item, index) => (
-					<SwiperSlide key={`iconGridItem-${index}`} className={clsx("!h-auto", isAutoWidth && "!w-auto")}>
-						<IconGridItem {...item} />
-					</SwiperSlide>
-				))}
-			</Swiper>
-		);
-	}
+	// if (isBreakpointCrossed) {
+	// 	return (
+	// 		<Swiper slidesPerView={isAutoWidth ? "auto" : 1.2} speed={600} spaceBetween={isAutoWidth ? 48 : 28} grabCursor className="w-full !overflow-visible">
+	// 			{items.map((item, index) => (
+	// 				<SwiperSlide key={`iconGridItem-${index}`} className={clsx("!h-auto", isAutoWidth && "!w-auto")}>
+	// 					<IconGridItem {...item} />
+	// 				</SwiperSlide>
+	// 			))}
+	// 		</Swiper>
+	// 	);
+	// }
 
 	return (
 		<LazyMotion features={domAnimation}>
 			<m.div
+				ref={containerRef}
 				variants={containerVariants}
 				initial="hidden"
 				animate={isInView ? "visible" : "hidden"}

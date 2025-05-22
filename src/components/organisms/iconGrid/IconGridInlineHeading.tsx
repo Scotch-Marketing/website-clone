@@ -47,7 +47,7 @@ export default function IconGridInlineHeading({ options, maxWidthStyle = {}, ...
 					)}
 				</div>
 
-				<IconGridItems items={items} className="w-full flex-1 xl:max-w-[39.375rem]" isAutoWidth />
+				<IconGridItems items={items} className="w-full flex-1 xl:max-w-[39.375rem]" />
 			</div>
 		</div>
 	);

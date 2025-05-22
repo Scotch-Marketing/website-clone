@@ -13,7 +13,7 @@ export type IconGridItemsProps = {
 	items: IconGridItemProps[];
 	inlineIcons?: boolean;
 	className?: string;
-	isAutoWidth?: boolean;
+	// isAutoWidth?: boolean;
 };
 
 export type IconGridProps = {
@@ -21,6 +21,7 @@ export type IconGridProps = {
 		layout?: "default" | "advanced" | "inlineContent" | "inlineHeading" | "stickyLabel";
 		max_width?: number | null;
 		heading_highlight_color?: "default" | "none";
+		inline_icons?: boolean;
 	};
 	label?: {
 		text?: string;
