@@ -1,12 +1,16 @@
+import { WpLinkType } from "~/types/wp";
 import Button from "~/components/atoms/links/Button";
 import WpImage from "~/components/atoms/media/WpImage";
 import { LazyMotion, m, domAnimation } from "motion/react";
 import Link from "next/link";
 import React from "react";
 
-type FourOhFourProps = {};
+type FourOhFourProps = {
+	content?: string;
+	link?: WpLinkType;
+};
 
-export default function FourOhFour(props: FourOhFourProps) {
+export default function FourOhFour({ content = "", link }: FourOhFourProps) {
 	return (
 		<section className="relative min-h-[calc(100vh-var(--header-height))] overflow-hidden py-10 md:py-16 lg:py-20">
 			<div className="container relative z-10">
@@ -14,11 +18,13 @@ export default function FourOhFour(props: FourOhFourProps) {
 					<FourOhFourInfographic />
 
 					<div className="flex flex-col items-center space-y-4 sm:space-y-6">
-						<p className="text-18 text-center" dangerouslySetInnerHTML={{ __html: "Sorry, this aisle is empty." }} />
+						{content && <p className="text-18 text-center" dangerouslySetInnerHTML={{ __html: content }} />}
 
-						<Link href="/" className="mt-5 inline-block lg:mt-7">
-							<Button button={{ icon: "arrow" }} link={{ title: "Return to home" }} />
-						</Link>
+						{link?.url && (
+							<Link href={link.url} className="mt-5 inline-block lg:mt-7">
+								<Button button={{ icon: "arrow" }} link={{ title: link?.title || "Return to home" }} />
+							</Link>
+						)}
 					</div>
 				</div>
 			</div>
