@@ -1,3 +1,4 @@
+import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import { useSectionContext } from "~/components/molecules/Section";
 import Icon from "~/components/atoms/Icon";
 import { m, LazyMotion, domAnimation, AnimatePresence, useInView } from "motion/react";
@@ -8,6 +9,8 @@ import React, { useEffect, useRef, useState } from "react";
 
 export default function Faqs({ heading, layout = "oneColumn", faqs }) {
 	const [activeFaq, setActiveFaq] = useState<number | null>(null);
+	const isMobile = useBreakpointCrossed(640);
+
 	const ref = useRef<HTMLDivElement>(null);
 
 	const isInView = useInView(ref, {
@@ -16,7 +19,7 @@ export default function Faqs({ heading, layout = "oneColumn", faqs }) {
 	});
 
 	useEffect(() => {
-		if (isInView) {
+		if (!isMobile && isInView) {
 			setActiveFaq(0);
 		}
 	}, [isInView]);
