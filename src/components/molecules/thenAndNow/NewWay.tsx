@@ -50,8 +50,9 @@ function NewWay({ new_way }) {
 	return (
 		<LazyMotion features={domAnimation}>
 			<div ref={ref} className="relative space-y-10 max-sm:pt-16">
-				<div className="container relative z-10 min-h-screen mdx:flex mdx:items-center mdx:gap-[207px]">
-					<m.div style={{ opacity: smoothContentOpacity }} className="w-full max-w-[25.625rem] shrink-0 mdx:pt-48">
+				<div className="container relative z-10 mdx:flex mdx:items-center mdx:gap-[207px]">
+					{/* min-h-screen */}
+					<m.div style={{ opacity: smoothContentOpacity }} className="w-full max-w-[25.625rem] shrink-0">
 						<div className="mb-6 flex items-center gap-x-2.5 text-orange md:mb-5">
 							<span className="size-[9px] rounded-full bg-orange" />
 							<span className="text-15-med" dangerouslySetInnerHTML={{ __html: new_way?.heading }} />
@@ -87,7 +88,7 @@ function NewWay({ new_way }) {
 						</div>
 					</m.div>
 
-					<div ref={mediaRef} className="max-mdx:mt-10 mdx:sticky mdx:max-w-none mdx:flex-none" style={{ top }}>
+					<div ref={mediaRef} className="max-mdx:mt-10 mdx:max-w-none mdx:flex-none">
 						<m.div style={{ x: smoothAssetX }} className="w-full max-w-[900px] transform-gpu will-change-transform mdx:flex-none">
 							<WpImage image={new_way?.image} />
 						</m.div>

@@ -51,7 +51,8 @@ function OldWay({ old_way }) {
 	return (
 		<LazyMotion features={domAnimation}>
 			<div ref={ref}>
-				<div className="md:h-[150vh]_ min-h-sreen relative md:sticky md:top-0">
+				<div className="relative md:sticky md:top-0">
+					{/* min-h-screen md:h-[150vh] */}
 					{old_way?.product_shots.slice(0, 4).map((shot, i) => {
 						const assetKey = `asset${i}` as keyof typeof transformValues;
 						const values = transformValues[assetKey];
