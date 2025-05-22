@@ -32,7 +32,7 @@ export default function ShowcaseScrollerNav({ layout_blocks = [] }: ShowcaseScro
 		<div className="items-start gap-11 lg:flex">
 			<NavList items={layout_blocks.map(({ label }) => label)} activeIndex={activeLayoutBlock} onItemClick={handleNavBtnClick} />
 
-			<div className="w-full flex-1 space-y-16 md:space-y-24 lg:space-y-164">
+			<div className="w-full flex-1 space-y-[4.5rem] md:space-y-24 lg:space-y-164">
 				{layout_blocks.map((layoutBlock, index) => (
 					<LayoutBlock
 						key={`layoutBlock-${index}`}
