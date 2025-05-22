@@ -6,7 +6,7 @@ import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import clsx from "clsx";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 
 type AccordionItemProps = {
 	link?: WpLinkType;
@@ -24,13 +24,9 @@ type FocusCardsAccordionProps = {
 };
 
 export default function FocusCardsAccordion({ heading = "", accordion = { subheading: "", items: [] } }: FocusCardsAccordionProps) {
-	const [activeItem, setActiveItem] = useState<number | null>(0);
+	const [activeItem, setActiveItem] = useState<number>(0);
 	const isBelowDesktop = useBreakpointCrossed(1280);
 	const isBelowLaptop = useBreakpointCrossed(1024);
-
-	useEffect(() => {
-		setActiveItem(isBelowLaptop ? null : 0);
-	}, [isBelowLaptop]);
 
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
@@ -181,7 +177,7 @@ function AccordionItem({
 				href={link?.url}
 				target={link?.target}
 				className="flex w-full items-center gap-x-3 text-left xl:gap-x-4"
-				onMouseEnter={() => setActiveItem(isBelowLaptop ? (isActive ? null : index) : index)}
+				onMouseEnter={() => setActiveItem(isActive ? null : index)}
 			>
 				{icon?.url && <WpImage image={icon} className="w-6 shrink-0" />}
 				{link?.title && (
