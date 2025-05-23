@@ -100,9 +100,9 @@ function TextCard({ heading, links = [], className = "", isDark = false }: TextC
 		exit: {
 			opacity: 0,
 			transition: {
-				staggerChildren: 0.1,
-				staggerDirection: -1,
-				opacity: { duration: 1 },
+				// staggerChildren: 0.1,
+				// staggerDirection: -1,
+				opacity: { duration: 0.3 },
 			},
 		},
 	};

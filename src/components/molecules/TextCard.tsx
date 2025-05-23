@@ -112,7 +112,7 @@ function TextCard({ announcement = {}, image, subheading = "", heading = "", con
 						!has_mobile_text_alignment && "self-center",
 						text_alignment === "left" && "md:self-start",
 						text_alignment === "center" && "md:self-center",
-						announcement?.badge ? "p-[0.1875rem] pr-[17px]" : "px-4 py-[0.1875rem]"
+						announcement?.badge ? "p-[0.1875rem] pr-[17px]" : "px-4 py-1"
 					)}
 				>
 					{announcement?.badge && (
