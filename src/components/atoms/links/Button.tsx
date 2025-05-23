@@ -71,11 +71,11 @@ function Button({ link, button, className = "", textClassName = "", children, ..
 	const hasCount = !!button?.count;
 
 	const classes = clsx(
-		"btn group relative flex items-center justify-center overflow-hidden rounded-full py-1 md:py-1.5 ring-1 ring-inset",
+		"btn group relative flex items-center justify-center overflow-hidden transition-[background-color,box-shadow] duration-500 rounded-full py-1 md:py-1.5 ring-1 ring-inset",
 		className,
 		backgroundColor === "orange" && "bg-orange ring-orange text-white",
 		backgroundColor === "white" && "bg-white ring-white text-black",
-		backgroundColor === "black" && "bg-black ring-black text-white",
+		backgroundColor === "black" && "bg-black ring-black text-white hover:bg-gray-10 hover:ring-gray-10",
 		backgroundColor === "gray-10" && "bg-gray-10 ring-gray-10 text-white",
 		buttonSize === "small" && "min-h-8 px-3.5 md:min-h-[2.1875rem] md:px-[1.1875rem]",
 		buttonSize === "large" && "px-4 min-h-10 lg:min-h-12 md:px-[1.0625rem]",
