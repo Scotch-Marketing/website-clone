@@ -82,7 +82,7 @@ function TextCard({ heading, links = [], className = "", isDark = false }: TextC
 	const textCardRef = useRef<HTMLDivElement>(null);
 
 	const isInView = useInView(textCardRef, {
-		once: false,
+		once: true,
 		amount: 0.8,
 	});
 

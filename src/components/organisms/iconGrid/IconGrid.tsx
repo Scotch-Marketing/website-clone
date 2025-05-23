@@ -31,7 +31,7 @@ export default function IconGrid(props: IconGridProps) {
 	const Component = componentMap[layout];
 
 	return (
-		<IconGridProvider>
+		<IconGridProvider layout={layout}>
 			<Component {...restProps} options={{ ...restOptions }} maxWidthStyle={maxWidthStyle} />
 		</IconGridProvider>
 	);

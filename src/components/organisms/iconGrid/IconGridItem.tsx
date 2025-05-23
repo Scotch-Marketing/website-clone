@@ -1,4 +1,6 @@
+import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import highlightTextContent from "~/utils/highlightTextContent";
+import { useIconGridContext } from "~/components/organisms/iconGrid/IconGridContext";
 import { IconGridItemProps } from "~/components/organisms/iconGrid/types";
 import { useSectionContext } from "~/components/molecules/Section";
 import WpImage from "~/components/atoms/media/WpImage";
@@ -6,9 +8,11 @@ import clsx from "clsx";
 import React from "react";
 
 export default function IconGridItem({ icon, subheading = "", content = "", inlineIcon = false }: IconGridItemProps) {
+	const { layout } = useIconGridContext();
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
+	const isBreakpointCrossed = useBreakpointCrossed(768);
 
-	const shouldUseInlineIcon = !subheading && content ? true : inlineIcon;
+	const shouldUseInlineIcon = (layout === "default" && !subheading && content) || (!subheading && isBreakpointCrossed) ? true : inlineIcon;
 
 	if (shouldUseInlineIcon) {
 		return (
