@@ -20,7 +20,7 @@ export default function CallToAction({ isDark }: { isDark: boolean }) {
 	return (
 		<section ref={ref} className={clsx("md:pt-8", isDark ? "bg-black" : "bg-white")}>
 			<div className="container">
-				<div className={clsx("overflow-hidden rounded-md border", isDark ? "border-gray-10 bg-gray-5" : "border-gray-lightest bg-gray-lightest")}>
+				<div className={clsx("overflow-hidden rounded-md", isDark ? "bg-gray-5" : "bg-gray-lightest")}>
 					<div className="flex flex-col-reverse items-center md:flex-row">
 						<Asset {...call_to_action} sectionRef={ref} className="w-full shrink-0 md:w-[51%] xl:max-w-[38.625rem]" isDark={isDark} />
 
@@ -62,7 +62,7 @@ function Asset({ image, sectionRef, className = "", isDark = false }: AssetProps
 
 	return (
 		<LazyMotion features={domAnimation}>
-			<div className={clsx(isDark ? "bg-black" : "max-md:bg-gray-100", className)}>
+			<div className={clsx(isDark ? "bg-gray-5" : "max-md:bg-gray-100", className)}>
 				<m.div className="max-md:!transform-none" style={{ x: smoothAssetX }}>
 					<WpImage image={image} className="w-full" />
 				</m.div>
