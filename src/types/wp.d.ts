@@ -51,10 +51,11 @@ export type WpPage = {
 	sections: FlexibleContent[];
 	seo: WpSeo;
 	page_options?: {
-		header_background_color: "white" | "black";
-		footer_background_color: "white" | "black";
+		header_background_color?: "white" | "black";
+		footer_background_color?: "white" | "black";
 		exclude_header?: boolean;
 		exclude_footer?: boolean;
+		body_background_color?: "white" | "black";
 	};
 	categories?: {
 		name?: string;

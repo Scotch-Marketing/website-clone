@@ -31,6 +31,7 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 	const [context, setContext] = useState(pageProps);
 	const headerBackgroundColor = pageProps?.page?.page_options?.header_background_color;
 	const footerBackgroundColor = pageProps?.page?.page_options?.footer_background_color;
+	const bodyBackgroundColor = pageProps?.page?.page_options?.body_background_color || "black";
 	const excludeHeader = pageProps?.page?.page_options?.exclude_header;
 	const excludeFooter = pageProps?.page?.page_options?.exclude_footer;
 
@@ -40,7 +41,9 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 	useEffect(() => {
 		setIsDarkHeader(headerBackgroundColor === "black");
 		setIsDarkFooter(footerBackgroundColor === "black");
-	}, [headerBackgroundColor, footerBackgroundColor]);
+
+		document.body.style.backgroundColor = bodyBackgroundColor;
+	}, [headerBackgroundColor, footerBackgroundColor, bodyBackgroundColor]);
 
 	if (!pageProps?.options) {
 		return null;

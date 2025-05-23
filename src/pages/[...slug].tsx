@@ -64,6 +64,14 @@ export async function getStaticProps({ params }) {
 		return cms.handleRedirectOrPageNotFound(slug);
 	}
 
+	// Add body_background_color for posts
+	if (page.post_type === "post") {
+		page.page_options = {
+			...page.page_options,
+			body_background_color: "white",
+		};
+	}
+
 	return {
 		props: {
 			page,

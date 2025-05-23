@@ -7,10 +7,13 @@
 @import "containers";
 
 html {
-	@apply bg-black;
 	scroll-behavior: smooth;
 	// Todo - remove and check anchors throughout?
 	scroll-padding-top: 100px;
+}
+
+body {
+	@apply bg-black;
 }
 
 :root {
