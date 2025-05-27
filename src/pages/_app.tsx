@@ -4,6 +4,7 @@ import { GlobalContext } from "~/utils/context";
 import Header from "~/components/organisms/global/header/Header";
 import Footer from "~/components/organisms/global/Footer";
 import CallToAction from "~/components/organisms/global/CallToAction";
+import useRouteHash from "~/hooks/useRouteHash";
 import Script from "next/script";
 import localFont from "next/font/local";
 import { Inter } from "next/font/google";
@@ -44,6 +45,8 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 
 		document.body.style.backgroundColor = bodyBackgroundColor;
 	}, [headerBackgroundColor, footerBackgroundColor, bodyBackgroundColor]);
+
+	useRouteHash();
 
 	if (!pageProps?.options) {
 		return null;
