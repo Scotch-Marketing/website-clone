@@ -17,7 +17,7 @@ export default function ScrollVisualMasthead({ text_card, primary_asset, scroll_
 	const springConfig = useMemo(
 		() => ({
 			stiffness: 130,
-			damping: 20,
+			damping: 30,
 		}),
 		[]
 	);
@@ -80,60 +80,69 @@ function ScrollInImages({ top_left_image, top_right_image, bottom_left_image, bo
 
 	const { scrollYProgress } = useScroll({
 		target: textCardRef,
-		offset: ["center center", "end start"],
+		offset: ["start 20%", "end start"],
 	});
 
-	const animationDistance = isBreakpointCrossed ? 20 : 50;
+	const animationDistance = isBreakpointCrossed ? 40 : 100;
 
 	const transformValues = {
-		topLeft: { x: [0, -animationDistance], y: [0, -animationDistance], rotate: [0, -8] },
-		topRight: { x: [0, animationDistance], y: [0, -animationDistance], rotate: [0, 8] },
-		bottomLeft: { x: [0, -animationDistance], y: [0, animationDistance], rotate: [0, 8] },
-		bottomRight: { x: [0, animationDistance], y: [0, animationDistance], rotate: [0, 8] },
+		topLeft: { x: [0, -animationDistance], y: [0, -animationDistance], rotate: [0, -8], opacity: [1, 0] },
+		topRight: { x: [0, animationDistance], y: [0, -animationDistance], rotate: [0, -8], opacity: [1, 0] },
+		bottomLeft: { x: [0, -animationDistance], y: [0, animationDistance], rotate: [0, 8], opacity: [1, 0] },
+		bottomRight: { x: [0, animationDistance], y: [0, animationDistance], rotate: [0, -8], opacity: [1, 0] },
 	};
 
-	// Top left
 	const topLeftX = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.topLeft.x), springConfig);
 	const topLeftY = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.topLeft.y), springConfig);
 	const topLeftRotate = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.topLeft.rotate), springConfig);
+	const topLeftOpacity = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.topLeft.opacity), springConfig);
 
-	// Top right
 	const topRightX = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.topRight.x), springConfig);
 	const topRightY = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.topRight.y), springConfig);
 	const topRightRotate = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.topRight.rotate), springConfig);
+	const topRightOpacity = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.topRight.opacity), springConfig);
 
-	// Bottom left
 	const bottomLeftX = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.bottomLeft.x), springConfig);
 	const bottomLeftY = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.bottomLeft.y), springConfig);
 	const bottomLeftRotate = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.bottomLeft.rotate), springConfig);
+	const bottomLeftOpacity = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.bottomLeft.opacity), springConfig);
 
-	// Bottom right
 	const bottomRightX = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.bottomRight.x), springConfig);
 	const bottomRightY = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.bottomRight.y), springConfig);
 	const bottomRightRotate = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.bottomRight.rotate), springConfig);
+	const bottomRightOpacity = useSpring(useTransform(scrollYProgress, [0, 1], transformValues.bottomRight.opacity), springConfig);
 
 	return (
 		<LazyMotion features={domAnimation}>
-			<div className="max-lg:opacity-[0.45]">
+			<div className="max-lg:opacity-60">
 				{hasImage(top_left_image) && (
-					<m.div className="absolute -left-28 -top-7 xl:-left-52" style={{ x: topLeftX, y: topLeftY, rotate: topLeftRotate }}>
+					<m.div
+						className="absolute -left-28 -top-20 max-w-[14rem] lg:top-5 xl:-left-44"
+						style={{ x: topLeftX, y: topLeftY, rotate: topLeftRotate, opacity: topLeftOpacity }}
+					>
 						<WpImage image={top_left_image} className="max-sm:scale-[0.7]" />
 					</m.div>
 				)}
 				{hasImage(top_right_image) && (
-					<m.div className="absolute -right-32 -top-4 xl:-right-60" style={{ x: topRightX, y: topRightY, rotate: topRightRotate }}>
+					<m.div
+						className="absolute -right-64 -top-56 max-w-[26.25rem] xl:-right-72"
+						style={{ x: topRightX, y: topRightY, rotate: topRightRotate, opacity: topRightOpacity }}
+					>
 						<WpImage image={top_right_image} className="max-sm:scale-[0.7]" />
 					</m.div>
 				)}
 				{hasImage(bottom_left_image) && (
-					<m.div className="absolute -left-32 top-48 lg:top-72 xl:-left-60" style={{ x: bottomLeftX, y: bottomLeftY, rotate: bottomLeftRotate }}>
+					<m.div
+						className="absolute -left-48 top-44 max-w-[24.375rem] lg:top-[17.25rem] xl:-left-56"
+						style={{ x: bottomLeftX, y: bottomLeftY, rotate: bottomLeftRotate, opacity: bottomLeftOpacity }}
+					>
 						<WpImage image={bottom_left_image} className="max-sm:scale-[0.7]" />
 					</m.div>
 				)}
 				{hasImage(bottom_right_image) && (
 					<m.div
-						className="absolute -right-60 top-48 lg:top-[16.875rem] xl:-right-[22.5rem]"
-						style={{ x: bottomRightX, y: bottomRightY, rotate: bottomRightRotate }}
+						className="absolute -right-52 top-56 max-w-[18.75rem] lg:top-[18.5rem] xl:-right-44"
+						style={{ x: bottomRightX, y: bottomRightY, rotate: bottomRightRotate, opacity: bottomRightOpacity }}
 					>
 						<WpImage image={bottom_right_image} className="max-sm:scale-[0.7]" />
 					</m.div>
