@@ -99,9 +99,11 @@ function ExtendedTestimonial({ acf: { quote, author, stat: statCard, company } }
 						</div>
 					)}
 
-					<Link href={company?.link?.url}>
-						<TextLink link={company?.link} />
-					</Link>
+					{company?.link?.url && (
+						<Link href={company?.link?.url}>
+							<TextLink link={company?.link} />
+						</Link>
+					)}
 				</div>
 			</div>
 		</div>

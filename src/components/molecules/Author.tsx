@@ -9,6 +9,8 @@ function Author(props) {
 
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
+	if (!name && !role) return null;
+
 	return (
 		<div className={clsx("flex lg:gap-6", isCentered ? "flex-col items-center justify-center gap-2 md:flex-row md:gap-4" : "gap-4")}>
 			{hasAvatar && <WpImage image={avatar} className="w-[2.375rem] shrink-0 overflow-hidden rounded-lg" />}
