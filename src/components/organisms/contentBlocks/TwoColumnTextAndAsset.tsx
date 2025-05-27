@@ -10,9 +10,10 @@ import React from "react";
 export type TwoColumnTextAndAssetProps = {
 	text_card?: TextCardProps;
 	asset?: AssetProps;
+	is_asset_animated?: boolean;
 };
 
-export default function TwoColumnTextAndAsset({ text_card = { heading: "", snippets: [] }, asset }: TwoColumnTextAndAssetProps) {
+export default function TwoColumnTextAndAsset({ text_card = { heading: "", snippets: [] }, asset, is_asset_animated = false }: TwoColumnTextAndAssetProps) {
 	const isBreakpointPassed = useBreakpointCrossed(640);
 
 	return (
@@ -23,16 +24,10 @@ export default function TwoColumnTextAndAsset({ text_card = { heading: "", snipp
 
 			{!isBreakpointPassed && (
 				<LazyMotion features={domAnimation}>
-					<div className="max-w-[33rem] flex-1 overflow-hidden rounded-md bg-gray-10">
-						<m.div
-							initial={{ opacity: 0, x: 100 }}
-							whileInView={{ opacity: 1, x: 0 }}
-							viewport={{ once: true, amount: 0.6 }}
-							transition={{ type: "spring", stiffness: 80, damping: 20 }}
-							className="will-change-transform"
-						>
+					<div className="max-w-[33rem] flex-1">
+						<AssetWrapper is_asset_animated={is_asset_animated}>
 							<Asset {...asset} />
-						</m.div>
+						</AssetWrapper>
 					</div>
 				</LazyMotion>
 			)}
@@ -87,4 +82,33 @@ function TextCard({ heading = "", snippets = [], asset, isBreakpointPassed = fal
 			</div>
 		</div>
 	);
+}
+
+type AssetWrapperProps = {
+	children: React.ReactNode;
+	is_asset_animated?: boolean;
+};
+
+function AssetWrapper({ children, is_asset_animated = false }: AssetWrapperProps) {
+	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
+
+	if (is_asset_animated) {
+		return (
+			<LazyMotion features={domAnimation}>
+				<div className={clsx("overflow-hidden rounded-md", sectionBackgroundColor === "white" ? "bg-gray-100" : "bg-gray-10")}>
+					<m.div
+						initial={{ opacity: 0, x: 100 }}
+						whileInView={{ opacity: 1, x: 0 }}
+						viewport={{ once: true, amount: 0.6 }}
+						transition={{ type: "spring", stiffness: 80, damping: 20 }}
+						className="will-change-transform"
+					>
+						{children}
+					</m.div>
+				</div>
+			</LazyMotion>
+		);
+	}
+
+	return children;
 }
