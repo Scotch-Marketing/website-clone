@@ -114,10 +114,10 @@ function ScrollInImages({ top_left_image, top_right_image, bottom_left_image, bo
 
 	return (
 		<LazyMotion features={domAnimation}>
-			<div className="max-lg:opacity-60">
+			<div className="max-lg:opacity-50">
 				{hasImage(top_left_image) && (
 					<m.div
-						className="absolute -left-28 -top-20 max-w-[14rem] lg:top-5 xl:-left-44"
+						className="absolute -left-28 -top-[4.5rem] max-w-[14rem] lg:top-5 xl:-left-44"
 						style={{ x: topLeftX, y: topLeftY, rotate: topLeftRotate, opacity: topLeftOpacity }}
 					>
 						<WpImage image={top_left_image} className="max-sm:scale-[0.7]" />
@@ -133,7 +133,7 @@ function ScrollInImages({ top_left_image, top_right_image, bottom_left_image, bo
 				)}
 				{hasImage(bottom_left_image) && (
 					<m.div
-						className="absolute -left-48 top-44 max-w-[24.375rem] lg:top-[17.25rem] xl:-left-56"
+						className="absolute -left-52 top-48 max-w-[24.375rem] lg:top-[17.25rem] xl:-left-56"
 						style={{ x: bottomLeftX, y: bottomLeftY, rotate: bottomLeftRotate, opacity: bottomLeftOpacity }}
 					>
 						<WpImage image={bottom_left_image} className="max-sm:scale-[0.7]" />
