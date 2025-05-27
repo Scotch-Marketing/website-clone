@@ -129,8 +129,9 @@ function AnimatedWord({ word, index, scrollYProgress }: AnimatedWordProps) {
 	const opacity = useTransform(scrollYProgress, [threshold, Math.min(threshold + 0.2, 1)], [0.4, 1]);
 
 	const opacitySpring = useSpring(opacity, {
-		stiffness: 160,
+		stiffness: 80,
 		damping: 30,
+		mass: 1,
 	});
 
 	return (

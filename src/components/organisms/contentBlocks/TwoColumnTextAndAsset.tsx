@@ -3,6 +3,7 @@ import highlightTextContent from "~/utils/highlightTextContent";
 import { useSectionContext } from "~/components/molecules/Section";
 import Icon from "~/components/atoms/Icon";
 import Asset, { AssetProps } from "~/components/atoms/media/Asset";
+import { domAnimation, LazyMotion, m } from "motion/react";
 import clsx from "clsx";
 import React from "react";
 
@@ -21,9 +22,19 @@ export default function TwoColumnTextAndAsset({ text_card = { heading: "", snipp
 			</div>
 
 			{!isBreakpointPassed && (
-				<div className="max-w-[33rem] flex-1">
-					<Asset {...asset} />
-				</div>
+				<LazyMotion features={domAnimation}>
+					<div className="max-w-[33rem] flex-1 overflow-hidden rounded-md bg-gray-10">
+						<m.div
+							initial={{ opacity: 0, x: 100 }}
+							whileInView={{ opacity: 1, x: 0 }}
+							viewport={{ once: true, amount: 0.6 }}
+							transition={{ type: "spring", stiffness: 80, damping: 20 }}
+							className="will-change-transform"
+						>
+							<Asset {...asset} />
+						</m.div>
+					</div>
+				</LazyMotion>
 			)}
 		</div>
 	);
