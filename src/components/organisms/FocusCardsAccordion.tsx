@@ -66,7 +66,7 @@ export default function FocusCardsAccordion({ heading = "", accordion = { subhea
 								href={link?.url}
 								target={link?.target}
 								className={clsx(
-									"relative block overflow-hidden rounded-[0.625rem] transition-opacity duration-300",
+									"group relative block overflow-hidden rounded-[0.625rem] transition-opacity duration-300",
 									sectionBackgroundColor === "white" ? "bg-gray-100" : "bg-gray-20",
 									activeItem === index ? "opacity-100" : "opacity-40"
 								)}
@@ -76,12 +76,18 @@ export default function FocusCardsAccordion({ heading = "", accordion = { subhea
 
 								<div
 									className={clsx(
-										"absolute right-4 top-4 flex size-10 items-center justify-center rounded-full bg-orange text-white transition-opacity duration-500 xl:right-[1.625rem] xl:top-[1.625rem]",
+										"absolute right-4 top-4 flex size-10 items-center justify-center overflow-hidden rounded-full bg-orange text-white transition-opacity duration-500 xl:right-[1.625rem] xl:top-[1.625rem]",
 										activeItem === index ? "opacity-100 delay-500" : "opacity-0 delay-0"
 									)}
 								>
-									<div className="w-[1.125rem]">
-										<Icon name="arrowExternal" />
+									<div className="grid w-[1.125rem]">
+										<div className="col-start-1 row-start-1 w-full transition-[transform,opacity] duration-300 group-hover:-translate-y-full group-hover:translate-x-full group-hover:opacity-0">
+											<Icon name="arrowExternal" />
+										</div>
+
+										<div className="col-start-1 row-start-1 w-full -translate-x-full translate-y-full opacity-0 transition-[transform,opacity] duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100">
+											<Icon name="arrowExternal" />
+										</div>
 									</div>
 								</div>
 							</Link>
