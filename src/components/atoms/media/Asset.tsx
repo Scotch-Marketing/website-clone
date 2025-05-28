@@ -1,5 +1,6 @@
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
+import VideoPlayer, { VideoPlayerProps } from "~/components/atoms/media/VideoPlayer";
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
 
@@ -11,6 +12,7 @@ import React, { useEffect, useState } from "react";
 export type AssetProps = {
 	type: "image";
 	image?: ImageAssetProps;
+	video?: VideoPlayerProps;
 	isFill?: boolean;
 	isPriority?: boolean;
 	isRounded?: boolean;
@@ -20,6 +22,7 @@ export type AssetProps = {
 // Todo - Revisit this???
 const ASSETS_COMPONENT_MAP = {
 	image: (props) => <ImageAsset {...props} />,
+	video: (props) => <VideoPlayer {...props} />,
 	// rive: (props) => <RivePlayer {...props} />,
 };
 
