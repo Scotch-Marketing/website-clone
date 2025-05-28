@@ -31,6 +31,7 @@ module.exports = {
 				"2xs": "360px",
 				xs: "400px",
 				mdx: "880px",
+				"2xl": "1440px",
 			},
 			spacing: {
 				88: "5.5rem",

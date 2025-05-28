@@ -73,11 +73,11 @@ export default function OldWay({ old_way }) {
 								rotate: smoothAssetRotate,
 							}}
 							className={clsx(
-								"absolute w-full transform-gpu will-change-transform max-md:hidden",
-								i === 0 && "left-[9px] top-[101px] aspect-[247/274] max-w-[180px] lg:max-w-[247px]",
-								i === 1 && "left-[16px] top-[402px] aspect-[187/113] max-w-[130px] lg:max-w-[187px]",
-								i === 2 && "left-[-21px] top-[558px] aspect-[249/272] max-w-[180px] max-lg:hidden lg:max-w-[249px]",
-								i === 3 && "right-[-72px] top-[9px] aspect-[412/809] max-w-[200px] lg:max-w-[412px]"
+								"absolute w-full transform-gpu will-change-transform max-lg:hidden",
+								i === 0 && "-left-24 top-[101px] aspect-[247/274] max-w-[180px] lg:max-w-[247px] 2xl:left-[9px]",
+								i === 1 && "-left-20 top-[402px] aspect-[187/113] max-w-[130px] lg:max-w-[187px] 2xl:left-[16px]",
+								i === 2 && "-left-24 top-[558px] aspect-[249/272] max-w-[180px] max-lg:hidden lg:max-w-[249px] 2xl:left-[-21px]",
+								i === 3 && "-right-36 top-[9px] aspect-[412/809] max-w-[200px] lg:max-w-[412px] 2xl:right-[-72px]"
 							)}
 						>
 							<WpImage image={shot} className="w-full" />
@@ -85,9 +85,9 @@ export default function OldWay({ old_way }) {
 					);
 				})}
 
-				<div className="container flex items-center max-md:pb-10 max-md:pt-6 md:min-h-screen">
-					<div className="mx-auto grid grid-cols-12 gap-x-6 md:max-w-[70%] mdx:max-w-full">
-						<div className="col-span-12 mdx:col-span-7 mdx:col-start-3">
+				<div className="container flex items-center max-lg:pb-10 max-lg:pt-6 lg:min-h-screen">
+					<div className="mx-auto grid grid-cols-12 gap-x-6 lg:max-w-full">
+						<div className="col-span-12 lg:col-span-7 lg:col-start-3">
 							<div className="mb-6 flex items-center gap-x-2.5 text-orange">
 								<span className="size-[0.5625rem] rounded-full bg-orange" />
 								<span className="text-15-med" dangerouslySetInnerHTML={{ __html: old_way?.heading }} />
@@ -100,14 +100,14 @@ export default function OldWay({ old_way }) {
 			</div>
 
 			{/* Mobile Product Shots */}
-			<div className="relative isolate aspect-[1/1] md:hidden">
+			<div className="relative isolate aspect-[1/1] lg:hidden">
 				{old_way?.mobile_product_shots.slice(0, 2).map((shot, i) => (
 					<div
 						key={`mobile-shot-${i}`}
 						className={clsx(
 							"absolute w-full",
-							i === 0 && "left-0 top-[11px] aspect-[375/911] max-w-[40%] sm:max-w-[187px]",
-							i === 1 && "right-0 top-[2px] aspect-[462/1122] max-w-[45%] sm:max-w-[231px]"
+							i === 0 && "left-0 top-[11px] aspect-[375/911] max-w-[40%] sm:max-w-[187px] md:max-w-[250px]",
+							i === 1 && "right-0 top-[2px] aspect-[462/1122] max-w-[45%] sm:max-w-[231px] md:max-w-[300px]"
 						)}
 					>
 						<WpImage image={shot} className="w-full" />
