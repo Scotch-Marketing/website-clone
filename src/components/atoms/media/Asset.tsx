@@ -6,11 +6,6 @@ import RivePlayer, { RivePlayerProps } from "~/components/atoms/media/RivePlayer
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
 
-// import dynamic from "next/dynamic";
-// import Video from "./Video";
-
-// const RivePlayer = dynamic(() => import("~/components/elements/media/RivePlayer"), { ssr: false });
-
 export type AssetProps = {
 	type: "image";
 	image?: ImageAssetProps;
@@ -23,7 +18,6 @@ export type AssetProps = {
 	className?: string;
 };
 
-// Todo - Revisit this???
 const ASSETS_COMPONENT_MAP = {
 	image: (props) => <ImageAsset {...props} />,
 	video: (props) => <VideoPlayer {...props} />,
@@ -37,7 +31,7 @@ export default function Asset(props: AssetProps) {
 	const Component = ASSETS_COMPONENT_MAP[type];
 
 	return Component ? (
-		<div className={clsx(className, isRounded && "rounded-md")} {...maxWidth}>
+		<div className={clsx("overflow-hidden", className, isRounded && "rounded-md")} {...maxWidth}>
 			<Component className={className} {...restProps} />
 		</div>
 	) : null;
