@@ -19,10 +19,9 @@ export type VideoPlayerProps = {
 		};
 	};
 	className?: string;
-	isRounded?: boolean;
 };
 
-export default function VideoPlayer({ video = {}, className = "", isRounded = false }: VideoPlayerProps) {
+export default function VideoPlayer({ video = {}, className = "" }: VideoPlayerProps) {
 	const { webm_file, mp4_file, fallback_image, options = {} } = video;
 	const { loop = false, autoplay = false } = options;
 
@@ -71,7 +70,7 @@ export default function VideoPlayer({ video = {}, className = "", isRounded = fa
 	}, [isInView]);
 
 	return (
-		<div ref={inViewRef} className={clsx("group relative overflow-hidden", className, isRounded && "rounded-md")}>
+		<div ref={inViewRef} className={clsx("group relative overflow-hidden", className)}>
 			<video
 				ref={videoRef}
 				className="h-full w-full object-cover"

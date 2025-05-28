@@ -1892,6 +1892,18 @@
   resolved "https://registry.yarnpkg.com/@polka/url/-/url-1.0.0-next.28.tgz#d45e01c4a56f143ee69c54dd6b12eade9e270a73"
   integrity sha512-8LduaNlMZGwdZ6qWrKlfa+2M4gahzFkprZiAt2TF8uS0qQgBizKXpXURqvTJ4WtmupWxaLqjRb2UCTe72mu+Aw==
 
+"@rive-app/canvas@2.28.0":
+  version "2.28.0"
+  resolved "https://registry.yarnpkg.com/@rive-app/canvas/-/canvas-2.28.0.tgz#c12715412fdaa0cca652f462ce4802a29f6c94fd"
+  integrity sha512-Cw/zuoFUz2j/EA4GojHzXmol6IfvLowP+miRCgSR+jth8VHZggj8CRRxrfC+HSztU5ici1iSwq7TO0HXLJ8O5Q==
+
+"@rive-app/react-canvas@^4.21.0":
+  version "4.21.0"
+  resolved "https://registry.yarnpkg.com/@rive-app/react-canvas/-/react-canvas-4.21.0.tgz#d6db1b61e46b0c0e4d0044dc0340ec370181aea1"
+  integrity sha512-Z8rIkMBbzzWK3vKv6qdhI6apHWjoEq+Z5g2AAC04ZzZBKa7k9yQdHfWL1S7WYjwlnCViTrAOcNf/g1mnyIzu8w==
+  dependencies:
+    "@rive-app/canvas" "2.28.0"
+
 "@rtsao/scc@^1.1.0":
   version "1.1.0"
   resolved "https://registry.yarnpkg.com/@rtsao/scc/-/scc-1.1.0.tgz#927dd2fae9bc3361403ac2c7a00c32ddce9ad7e8"

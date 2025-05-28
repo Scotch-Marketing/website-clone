@@ -1,6 +1,8 @@
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
+import maxWidthProps from "~/hooks/maxWidthProps";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
 import VideoPlayer, { VideoPlayerProps } from "~/components/atoms/media/VideoPlayer";
+import RivePlayer, { RivePlayerProps } from "~/components/atoms/media/RivePlayer";
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
 
@@ -13,9 +15,11 @@ export type AssetProps = {
 	type: "image";
 	image?: ImageAssetProps;
 	video?: VideoPlayerProps;
+	rive?: RivePlayerProps;
+	isRounded?: boolean;
+	max_width?: number;
 	isFill?: boolean;
 	isPriority?: boolean;
-	isRounded?: boolean;
 	className?: string;
 };
 
@@ -23,15 +27,20 @@ export type AssetProps = {
 const ASSETS_COMPONENT_MAP = {
 	image: (props) => <ImageAsset {...props} />,
 	video: (props) => <VideoPlayer {...props} />,
-	// rive: (props) => <RivePlayer {...props} />,
+	rive: (props) => <RivePlayer {...props} />,
 };
 
 export default function Asset(props: AssetProps) {
-	const { type = "image", className = "", ...restProps } = props;
+	const { type = "image", className = "", isRounded = false, max_width = "", ...restProps } = props;
+	const maxWidth = max_width ? maxWidthProps(max_width, true) : null;
 
 	const Component = ASSETS_COMPONENT_MAP[type];
 
-	return Component ? <Component className={className} {...restProps} /> : null;
+	return Component ? (
+		<div className={clsx(className, isRounded && "rounded-md")} {...maxWidth}>
+			<Component className={className} {...restProps} />
+		</div>
+	) : null;
 }
 
 type ImageAssetProps = {
@@ -39,16 +48,13 @@ type ImageAssetProps = {
 		image?: ImageProps;
 		has_mobile_image?: boolean;
 		mobile_image?: ImageProps;
-		max_width?: number;
 	};
 	className?: string;
 	isFill?: boolean;
 	isPriority?: boolean;
-	isCentered?: boolean;
-	isRounded?: boolean;
 };
 
-function ImageAsset({ image, className = "", isFill = false, isPriority = false, isCentered = false, isRounded = false }: ImageAssetProps) {
+function ImageAsset({ image, className = "", isFill = false, isPriority = false }: ImageAssetProps) {
 	const [dynamicImage, setDynamicImage] = useState(image?.image);
 	const breakpointCrossed = useBreakpointCrossed(768);
 
@@ -60,13 +66,5 @@ function ImageAsset({ image, className = "", isFill = false, isPriority = false,
 		}
 	}, [breakpointCrossed]);
 
-	return (
-		<WpImage
-			image={dynamicImage}
-			fill={isFill}
-			priority={isPriority}
-			className={clsx(className, isCentered && "mx-auto", isRounded && "rounded-md")}
-			max_width={image?.max_width}
-		/>
-	);
+	return <WpImage image={dynamicImage} fill={isFill} priority={isPriority} className={className} />;
 }
