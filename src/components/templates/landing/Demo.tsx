@@ -22,7 +22,7 @@ export default function Demo({ text_card, testimonial, form_container }: DemoPro
 			<div className="container flex flex-1 flex-col justify-center py-10 md:py-16 lg:py-[4.25rem]">
 				<div className="relative w-full">
 					<div className="relative z-10 flex flex-col gap-16 md:flex-row md:gap-5">
-						<div className="flex w-full flex-col justify-between gap-y-10 pr-3 sm:gap-y-12 md:w-1/2 md:max-w-[35rem] lg:gap-y-16 lg:pr-4 xl:gap-y-20">
+						<div className="flex w-full flex-col gap-y-10 pr-3 sm:gap-y-12 md:w-1/2 md:max-w-[35rem] lg:gap-y-16 lg:pr-4 xl:gap-y-20">
 							<Link href="/" aria-label="Back to Home" className="block transition-opacity duration-300 hover:opacity-80">
 								<Logo className="w-28" />
 							</Link>
@@ -94,6 +94,8 @@ type TestimonialProps = {
 };
 
 function Testimonial({ quote = "", author = {} }: TestimonialProps) {
+	if (!quote) return null;
+
 	return (
 		<div className="space-y-6 border-t border-gray-20 pt-6 md:pt-8 lg:space-y-10 lg:px-8 lg:py-12 xl:space-y-16 xl:px-10 xl:py-[3.375rem]">
 			{quote && <p className="text-20 !leading-[1.45] text-white md:!leading-[1.3]" dangerouslySetInnerHTML={{ __html: quote }} />}
