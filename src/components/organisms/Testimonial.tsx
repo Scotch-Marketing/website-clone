@@ -54,7 +54,7 @@ function ExtendedTestimonial({ acf: { quote, author, stat: statCard, company } }
 				{statText && (
 					<div className="space-y-1">
 						<div className="flex items-start gap-x-2">
-							<div className="font-heading text-[5rem] font-semibold leading-none tracking-[4px] text-white md:text-[6.125rem]">
+							<div className="font-heading text-[5rem] font-semibold leading-none tracking-[1px] text-white md:text-[6.125rem]">
 								<RollingStat {...stat} />
 							</div>
 

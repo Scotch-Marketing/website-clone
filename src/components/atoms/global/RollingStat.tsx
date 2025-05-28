@@ -24,7 +24,7 @@ export default function RollingStat({ prefix = "", stat = "", suffix = "" }: Rol
 
 	return (
 		<div ref={ref} className="inline-flex whitespace-nowrap">
-			{rollingChars.map(({ char }, index) => {
+			{rollingChars.map(({ char, type }, index) => {
 				const sequenceLength = 3;
 
 				const variants = {
@@ -44,17 +44,24 @@ export default function RollingStat({ prefix = "", stat = "", suffix = "" }: Rol
 					},
 				};
 
+				const renderChar = () => {
+					if (type === "suffix" && char === "%") {
+						return <span className="text-[60%]">{char}</span>;
+					}
+					return char;
+				};
+
 				return (
 					<div key={index} className="relative overflow-y-clip">
 						<motion.div variants={variants} animate={isInView ? "animate" : "initial"} className="absolute inset-0 flex flex-col will-change-transform">
 							{Array.from({ length: sequenceLength }).map((_, seqIndex) => (
-								<div key={`${index}-${seqIndex}`} dangerouslySetInnerHTML={{ __html: char }} />
+								<div key={`${index}-${seqIndex}`}>{renderChar()}</div>
 							))}
 
-							<div dangerouslySetInnerHTML={{ __html: char }} />
+							<div>{renderChar()}</div>
 						</motion.div>
 
-						<div dangerouslySetInnerHTML={{ __html: char }} className="opacity-0" />
+						<div className="opacity-0">{renderChar()}</div>
 					</div>
 				);
 			})}
