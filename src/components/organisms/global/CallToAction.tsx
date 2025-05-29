@@ -15,35 +15,10 @@ export default function CallToAction({ isDark }: { isDark: boolean }) {
 	const { page_options = {} } = page;
 	const { override_call_to_action = false, call_to_action: overridden_call_to_action = { foot_note: "" } } = page_options;
 
-	const ref = useRef();
+	const ref = useRef<HTMLDivElement>(null);
 
-	return (
-		<section ref={ref} className={clsx("md:pt-8", isDark ? "bg-black" : "bg-white")}>
-			<div className="container">
-				<div className={clsx("overflow-hidden rounded-md", isDark ? "bg-gray-5" : "bg-gray-lightest")}>
-					<div className="flex flex-col-reverse items-center md:flex-row">
-						<Asset {...call_to_action} sectionRef={ref} className="w-full shrink-0 md:w-[51%] xl:max-w-[38.625rem]" isDark={isDark} />
-
-						<TextCard {...call_to_action} className="flex-1" isDark={isDark} />
-					</div>
-
-					{/* <FootNote {...call_to_action} isDark={isDark} overriddenFootnote={override_call_to_action && overridden_call_to_action?.foot_note} /> */}
-				</div>
-			</div>
-		</section>
-	);
-}
-
-type AssetProps = {
-	image?: ImageProps;
-	sectionRef: React.RefObject<HTMLDivElement>;
-	className?: string;
-	isDark?: boolean;
-};
-
-function Asset({ image, sectionRef, className = "", isDark = false }: AssetProps) {
 	const { scrollYProgress } = useScroll({
-		target: sectionRef,
+		target: ref,
 		offset: ["start end", "end center"],
 	});
 
@@ -58,6 +33,31 @@ function Asset({ image, sectionRef, className = "", isDark = false }: AssetProps
 	const assetX = useTransform(scrollYProgress, [0, 0.5], [-150, 0]);
 	const smoothAssetX = useSpring(assetX, springConfig);
 
+	return (
+		<section ref={ref} className={clsx("md:pt-8", isDark ? "bg-black" : "bg-white")}>
+			<div className="container">
+				<div className={clsx("overflow-hidden rounded-md", isDark ? "bg-gray-5" : "bg-gray-lightest")}>
+					<div className="flex flex-col-reverse items-center md:flex-row">
+						<Asset {...call_to_action} smoothAssetX={smoothAssetX} className="w-full shrink-0 md:w-[51%] xl:max-w-[38.625rem]" isDark={isDark} />
+
+						<TextCard {...call_to_action} className="flex-1" isDark={isDark} />
+					</div>
+
+					{/* <FootNote {...call_to_action} isDark={isDark} overriddenFootnote={override_call_to_action && overridden_call_to_action?.foot_note} /> */}
+				</div>
+			</div>
+		</section>
+	);
+}
+
+type AssetProps = {
+	image?: ImageProps;
+	smoothAssetX: any;
+	className?: string;
+	isDark?: boolean;
+};
+
+function Asset({ image, smoothAssetX, className = "", isDark = false }: AssetProps) {
 	if (!image?.url) return null;
 
 	return (
