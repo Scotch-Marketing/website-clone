@@ -22,7 +22,6 @@ export type TextCardProps = {
 		y_spacings?: "normal" | "tight" | "relaxed";
 		text_alignment?: "left" | "center" | "right";
 		has_mobile_text_alignment?: boolean;
-		subheading_tag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
 		heading_tag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
 		heading_font_size?: string;
 		heading_max_width?: number;
@@ -66,7 +65,6 @@ function TextCard({ announcement = {}, image, subheading = "", heading = "", con
 		y_spacings = "normal",
 		text_alignment = "left",
 		has_mobile_text_alignment = false,
-		subheading_tag = "h2",
 		heading_tag = "h2",
 		heading_font_size = "h2",
 		heading_max_width = null,
@@ -93,7 +91,6 @@ function TextCard({ announcement = {}, image, subheading = "", heading = "", con
 
 	const containerClasses = clsx("flex w-full flex-col", alignmentClasses.container, className);
 
-	const SubheadingTag = (subheading_tag as keyof React.JSX.IntrinsicElements) || "h2";
 	const HeadingTag = (heading_tag as keyof React.JSX.IntrinsicElements) || "h2";
 
 	const headingFontSizeHandler = heading_font_size === "default" ? HeadingTag : heading_font_size;
@@ -132,11 +129,11 @@ function TextCard({ announcement = {}, image, subheading = "", heading = "", con
 			{subheading && has_icon && (
 				<div className={clsx("flex items-center gap-x-2.5 md:gap-x-3", alignmentClasses.iconSubheading)}>
 					{has_icon && <WpImage image={icon} className="w-5 shrink-0 md:w-6" />}
-					<SubheadingTag className="text-sub" dangerouslySetInnerHTML={{ __html: subheading }} />
+					<span className="text-sub" dangerouslySetInnerHTML={{ __html: subheading }} />
 				</div>
 			)}
 
-			{subheading && !has_icon && <SubheadingTag className="text-sub" dangerouslySetInnerHTML={{ __html: subheading }} />}
+			{subheading && !has_icon && <span className="text-sub" dangerouslySetInnerHTML={{ __html: subheading }} />}
 
 			{/* Todo - Add text-balance back */}
 

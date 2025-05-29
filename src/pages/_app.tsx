@@ -66,7 +66,6 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 				<>
 					<Header isDark={isDarkHeader} />
 
-					{/* Todo - what is this? */}
 					<div className="header-padding" />
 				</>
 			)}
