@@ -43,6 +43,9 @@ function SimpleTestimonial({ acf: { quote = "", author }, quote_max_width = null
 function ExtendedTestimonial({ acf: { quote, author, stat: statCard, company } }) {
 	const { content = "", stat, direction = "up", support_content = "" } = statCard;
 	const statText = stat?.stat;
+	const hasSidebarContent = company?.name || company?.stores || company?.link?.url;
+	const hasAuthor = author?.name || author?.role;
+	const hasMinimalContent = !hasAuthor && !hasSidebarContent;
 
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
@@ -75,36 +78,41 @@ function ExtendedTestimonial({ acf: { quote, author, stat: statCard, company } }
 				)}
 			>
 				<div className="flex flex-1 flex-col space-y-5 sm:space-y-8 sm:pl-4 lg:justify-center lg:space-y-12 lg:px-6 lg:py-12 xl:space-y-16 xl:pl-20 xl:pr-[4.375rem]">
-					<div className="text-quote-small w-full max-w-[30.875rem] -indent-2" dangerouslySetInnerHTML={{ __html: quote }} />
+					<div
+						className={clsx("text-quote-small w-full -indent-2", hasMinimalContent ? "max-w-[37.5rem] lg:text-[1.75rem]" : "max-w-[30.875rem]")}
+						dangerouslySetInnerHTML={{ __html: quote }}
+					/>
 
 					<Author {...author} />
 				</div>
 
-				<div className="flex min-w-44 shrink-0 flex-col justify-between gap-6 sm:gap-8 md:min-w-52 lg:p-12 xl:px-[3.75rem] xl:py-[4.125rem]">
-					{(company?.name || company?.stores) && (
-						<div className="flex flex-row gap-10 sm:flex-col sm:gap-[1.375rem]">
-							{company?.name && (
-								<div className="space-y-0.5 sm:space-y-1">
-									<div className="text-14 opacity-40">Company</div>
-									<div className="text-15-med opacity-90">{company.name}</div>
-								</div>
-							)}
+				{hasSidebarContent && (
+					<div className="flex min-w-44 shrink-0 flex-col justify-between gap-6 sm:gap-8 md:min-w-52 lg:p-12 xl:px-[3.75rem] xl:py-[4.125rem]">
+						{(company?.name || company?.stores) && (
+							<div className="flex flex-row gap-10 sm:flex-col sm:gap-[1.375rem]">
+								{company?.name && (
+									<div className="space-y-0.5 sm:space-y-1">
+										<div className="text-14 opacity-40">Company</div>
+										<div className="text-15-med opacity-90">{company.name}</div>
+									</div>
+								)}
 
-							{company?.stores && (
-								<div className="space-y-0.5 sm:space-y-1">
-									<div className="text-14 opacity-40">Stores</div>
-									<div className="text-15-med opacity-90">{company.stores}</div>
-								</div>
-							)}
-						</div>
-					)}
+								{company?.stores && (
+									<div className="space-y-0.5 sm:space-y-1">
+										<div className="text-14 opacity-40">Stores</div>
+										<div className="text-15-med opacity-90">{company.stores}</div>
+									</div>
+								)}
+							</div>
+						)}
 
-					{company?.link?.url && (
-						<Link href={company?.link?.url}>
-							<TextLink link={company?.link} />
-						</Link>
-					)}
-				</div>
+						{company?.link?.url && (
+							<Link href={company?.link?.url}>
+								<TextLink link={company?.link} />
+							</Link>
+						)}
+					</div>
+				)}
 			</div>
 		</div>
 	);
