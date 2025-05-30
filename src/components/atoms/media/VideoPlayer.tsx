@@ -31,7 +31,7 @@ export default function VideoPlayer({ video = {}, className = "" }: VideoPlayerP
 	const [hasInteracted, setHasInteracted] = useState<boolean>(autoplay);
 
 	const isInView = useInView(inViewRef, {
-		once: false,
+		once: true,
 		amount: 0.5,
 	});
 
