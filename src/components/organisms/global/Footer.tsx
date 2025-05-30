@@ -11,9 +11,10 @@ import React, { useContext, useMemo, useState } from "react";
 export default function Footer({ isDark }: { isDark: boolean }) {
 	const [context] = useContext(GlobalContext);
 	const { options = {} } = context || {};
-	const { social_links, legal, footer_nav } = options;
+	const { social_links, social_links_label = "", legal, footer_nav } = options;
 
 	const hasLinks = footer_nav?.items?.length > 0;
+	const hasSocialLinks = social_links?.length > 0;
 
 	const currentYear = useMemo(() => new Date().getFullYear(), []);
 
@@ -50,32 +51,35 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 						)}
 					>
 						<div className="flex max-w-[36.875rem] flex-1 items-center justify-center gap-x-6 gap-y-4 text-center max-lg:flex-wrap md:justify-between md:text-left">
-							{legal?.links?.map(({ link }, index) => (
-								<Link
-									href={link?.url}
-									key={`${link?.url}-${index}`}
-									dangerouslySetInnerHTML={{ __html: link?.title }}
-									className={clsx("text-13 transition-colors duration-200", isDark ? "text-white/30 hover:text-white" : "text-gray-50 hover:text-black")}
-								/>
-							))}
+							{legal?.links?.length > 0 &&
+								legal?.links?.map(({ link }, index) => (
+									<Link
+										href={link?.url}
+										key={`${link?.url}-${index}`}
+										dangerouslySetInnerHTML={{ __html: link?.title }}
+										className={clsx("text-13 transition-colors duration-200", isDark ? "text-white/30 hover:text-white" : "text-gray-50 hover:text-black")}
+									/>
+								))}
 
 							<div className={clsx("text-13 w-full md:w-auto", isDark ? "text-white/30" : "text-gray-50")}>
 								&copy; Scotch {currentYear}. <span dangerouslySetInnerHTML={{ __html: legal?.content }} />
 							</div>
 						</div>
 
-						<div
-							className={clsx(
-								"flex shrink-0 divide-x rounded-[0.1875rem] border",
-								isDark ? "divide-white/[.16] border-white/[.16] bg-black" : "divide-gray-100 border-gray-100 bg-white"
-							)}
-						>
-							{/* Todo - dynamic */}
-							<div className={clsx("text-13 my-auto px-3 py-2 !leading-none md:px-[0.5625rem] md:py-1", isDark ? "text-white/50" : "text-gray-20")}>
-								Connect with us
-							</div>
+						{hasSocialLinks && (
+							<div
+								className={clsx(
+									"flex shrink-0 divide-x rounded-[0.1875rem] border",
+									isDark ? "divide-white/[.16] border-white/[.16] bg-black" : "divide-gray-100 border-gray-100 bg-white"
+								)}
+							>
+								{social_links_label && (
+									<div
+										className={clsx("text-13 my-auto px-3 py-2 !leading-none md:px-[0.5625rem] md:py-1", isDark ? "text-white/50" : "text-gray-20")}
+										dangerouslySetInnerHTML={{ __html: social_links_label }}
+									/>
+								)}
 
-							{social_links?.length > 0 && (
 								<div className={clsx("flex divide-x", isDark ? "divide-white/[.16]" : "divide-gray-100")}>
 									{social_links?.map((link) => (
 										<Link
@@ -90,8 +94,8 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 										</Link>
 									))}
 								</div>
-							)}
-						</div>
+							</div>
+						)}
 					</div>
 
 					{isDark ? (
