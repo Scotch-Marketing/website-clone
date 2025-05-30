@@ -39,7 +39,7 @@ export default function POSMasthead({ text_card, asset }: POSMastheadProps) {
 				<TextCard {...text_card} />
 			</div>
 
-			<div className="col-start-1 row-start-1 mt-8 md:-mt-10 lg:mt-0 lg:translate-x-28 xl:-mt-6">
+			<div className="col-start-1 row-start-1 mt-8 md:-mt-10 lg:mt-10 lg:translate-x-28">
 				<Asset {...asset} />
 			</div>
 		</div>
