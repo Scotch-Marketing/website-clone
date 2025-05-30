@@ -1,3 +1,4 @@
+import useJobs from "~/hooks/useJobs";
 import highlightTextContent from "~/utils/highlightTextContent";
 import { getSectionColors, getSectionPaddingClasses } from "~/components/molecules/Section";
 import DotLabel from "~/components/atoms/global/DotLabel";
@@ -6,7 +7,7 @@ import Icon from "~/components/atoms/Icon";
 import { domAnimation, LazyMotion, m, useInView } from "motion/react";
 import clsx from "clsx";
 import Link from "next/link";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 
 export type CareersProps = {
 	introduction?: IntroductionProps;
@@ -63,15 +64,9 @@ type OpenRolesProps = {
 };
 
 function OpenRoles({ label = "" }: OpenRolesProps) {
-	const [jobs, setJobs] = useState<Job[]>([]);
+	const { jobs } = useJobs();
 	const [departmentFilter, setDepartmentFilter] = useState("");
 	const [locationFilter, setLocationFilter] = useState("");
-
-	useEffect(() => {
-		fetch("https://boards-api.greenhouse.io/v1/boards/scotch/jobs?content=true")
-			.then((res) => res.json())
-			.then((data) => setJobs(data.jobs));
-	}, []);
 
 	// Get unique departments and locations
 	const departments = Array.from(

@@ -1,3 +1,4 @@
+import useJobs from "~/hooks/useJobs";
 import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import { WpLinkType } from "~/types/wp";
 import { getSectionColors, getSectionPaddingClasses } from "~/components/molecules/Section";
@@ -36,6 +37,8 @@ type TextCardProps = {
 };
 
 function TextCard({ subheading = "", subheading_icon, heading, link }: TextCardProps) {
+	const { jobCount } = useJobs();
+
 	return (
 		<div className="mx-auto flex w-full max-w-[37.75rem] flex-col items-center space-y-5 md:space-y-7">
 			<div className="flex items-center gap-x-2.5 md:gap-x-3">
@@ -47,7 +50,7 @@ function TextCard({ subheading = "", subheading_icon, heading, link }: TextCardP
 			<h1 className="text-h2 text-center" dangerouslySetInnerHTML={{ __html: heading }} />
 
 			<Link href={link?.url} target={link?.target} className="block max-md:!mt-6">
-				<Button button={{ count: 4 }} link={{ title: link?.title }} />
+				<Button button={{ count: jobCount }} link={{ title: link?.title }} />
 			</Link>
 		</div>
 	);
