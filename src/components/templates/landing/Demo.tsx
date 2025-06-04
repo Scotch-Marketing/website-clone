@@ -5,6 +5,7 @@ import Author from "~/components/molecules/Author";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
 import Button from "~/components/atoms/links/Button";
 import Icon from "~/components/atoms/Icon";
+import HubspotForm from "~/components/atoms/forms/HubspotForm";
 import { domAnimation, LazyMotion, m } from "motion/react";
 import clsx from "clsx";
 import Link from "next/link";
@@ -19,7 +20,7 @@ type DemoProps = {
 export default function Demo({ text_card, testimonial, form_container }: DemoProps) {
 	return (
 		<section className="flex h-screen flex-col">
-			<div className="container flex flex-1 flex-col justify-center py-10 md:py-16 lg:py-[4.25rem]">
+			<div className="container !box-border flex !w-full !max-w-[80rem] flex-1 flex-col justify-center py-10 md:py-16 lg:py-[4.25rem]">
 				<div className="relative w-full">
 					<div className="relative z-10 flex flex-col gap-16 md:flex-row md:gap-5">
 						<div className="flex w-full flex-col gap-y-10 pr-3 sm:gap-y-12 md:w-1/2 md:max-w-[35rem] lg:gap-y-16 lg:pr-4 xl:gap-y-20">
@@ -126,66 +127,71 @@ type FormProps = {
 function Form({ heading = "", content = "", setIsSubmitted }: FormProps) {
 	return (
 		<div className="flex h-full flex-col gap-y-6 rounded-lg bg-gray-10 p-6 md:rounded-[0.625rem] md:p-8 lg:gap-y-8 lg:p-12 xl:gap-y-9 xl:px-[3.75rem] xl:py-20">
-			<div className="space-y-2 lg:space-y-3">
+			<div className="space-y-3">
 				<h2 className="text-28-heading" dangerouslySetInnerHTML={{ __html: heading }} />
 
-				<p className="text-16 text-white/60" dangerouslySetInnerHTML={{ __html: highlightTextContent(content, "text-white font-medium") }} />
+				<p
+					className="text-16 w-full text-white/60 md:max-w-[25rem]"
+					dangerouslySetInnerHTML={{ __html: highlightTextContent(content, "text-white font-medium") }}
+				/>
 			</div>
 
-			<FormFields className="flex-1" setIsSubmitted={setIsSubmitted} />
+			<HubspotForm form_id="9ad943bf-4232-4bec-beeb-716f2ea6aa7c" onSubmit={() => setIsSubmitted(true)} />
+
+			{/* <FormFields className="flex-1" setIsSubmitted={setIsSubmitted} /> */}
 		</div>
 	);
 }
 
-type FormFieldsProps = {
-	className?: string;
-	setIsSubmitted: (isSubmitted: boolean) => void;
-};
+// type FormFieldsProps = {
+// 	className?: string;
+// 	setIsSubmitted: (isSubmitted: boolean) => void;
+// };
 
-function FormFields({ className = "", setIsSubmitted }: FormFieldsProps) {
-	return (
-		<div className={clsx("flex flex-col gap-y-9", className)}>
-			<div className="space-y-5 xl:space-y-7">
-				<Input type="text" name="full_name" placeholder="Full Name" />
-				<Input type="email" name="email" placeholder="Email address" />
-				<Input type="text" name="store_name" placeholder="Store name" />
-				<Input type="tel" name="phone_number" placeholder="Phone number" />
-				<Select name="State" />
+// function FormFields({ className = "", setIsSubmitted }: FormFieldsProps) {
+// 	return (
+// 		<div className={clsx("flex flex-col gap-y-9", className)}>
+// 			<div className="space-y-5 xl:space-y-7">
+// 				<Input type="text" name="full_name" placeholder="Full Name" />
+// 				<Input type="email" name="email" placeholder="Email address" />
+// 				<Input type="text" name="store_name" placeholder="Store name" />
+// 				<Input type="tel" name="phone_number" placeholder="Phone number" />
+// 				<Select name="State" />
 
-				<div className="sch-form-checkbox !mt-7">
-					<input type="checkbox" name="terms" id="terms" />
+// 				<div className="sch-form-checkbox !mt-7">
+// 					<input type="checkbox" name="terms" id="terms" />
 
-					<label htmlFor="terms">
-						I confirm that I agree to Scotch’s{" "}
-						<Link href="/#" className="underline underline-offset-[3px] transition-colors duration-200 hover:text-white">
-							Privacy policy
-						</Link>{" "}
-						and terms.
-					</label>
-				</div>
-			</div>
+// 					<label htmlFor="terms">
+// 						I confirm that I agree to Scotch’s{" "}
+// 						<Link href="/#" className="underline underline-offset-[3px] transition-colors duration-200 hover:text-white">
+// 							Privacy policy
+// 						</Link>{" "}
+// 						and terms.
+// 					</label>
+// 				</div>
+// 			</div>
 
-			<button type="submit" className="mt-auto block w-full" onClick={() => setIsSubmitted(true)}>
-				<Button button={{ icon: "arrow", size: "large" }} link={{ title: "Talk to sales" }} />
-			</button>
-		</div>
-	);
-}
+// 			<button type="submit" className="mt-auto block w-full" onClick={() => setIsSubmitted(true)}>
+// 				<Button button={{ icon: "arrow", size: "large" }} link={{ title: "Talk to sales" }} />
+// 			</button>
+// 		</div>
+// 	);
+// }
 
-function Input({ type = "text", name = "", placeholder = "" }) {
-	return <input type={type} name={name} placeholder={placeholder} className="sch-form-input" />;
-}
+// function Input({ type = "text", name = "", placeholder = "" }) {
+// 	return <input type={type} name={name} placeholder={placeholder} className="sch-form-input" />;
+// }
 
-function Select({ name = "" }) {
-	return (
-		<select className="sch-form-select select-default w-full">
-			<option value="">{name}</option>
-			<option value="Option 1">Option 1</option>
-			<option value="Option 2">Option 2</option>
-			<option value="Option 3">Option 3</option>
-		</select>
-	);
-}
+// function Select({ name = "" }) {
+// 	return (
+// 		<select className="sch-form-select select-default w-full">
+// 			<option value="">{name}</option>
+// 			<option value="Option 1">Option 1</option>
+// 			<option value="Option 2">Option 2</option>
+// 			<option value="Option 3">Option 3</option>
+// 		</select>
+// 	);
+// }
 
 type SuccessProps = {
 	icon?: ImageProps;

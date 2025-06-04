@@ -9,6 +9,7 @@ import Script from "next/script";
 import localFont from "next/font/local";
 import { Inter } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { HubspotProvider } from "next-hubspot";
 import React, { useState, useEffect } from "react";
 import type { WpOptions, WpPage } from "~/types/wp";
 
@@ -53,46 +54,48 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 	}
 
 	return (
-		<GlobalContext.Provider value={[context, setContext]}>
-			{/* eslint-disable-next-line react/no-unknown-property */}
-			<style jsx global>{`
-				:root {
-					--font-mori: ${mori.style.fontFamily};
-					--font-inter: ${inter.style.fontFamily};
-				}
-			`}</style>
+		<HubspotProvider>
+			<GlobalContext.Provider value={[context, setContext]}>
+				{/* eslint-disable-next-line react/no-unknown-property */}
+				<style jsx global>{`
+					:root {
+						--font-mori: ${mori.style.fontFamily};
+						--font-inter: ${inter.style.fontFamily};
+					}
+				`}</style>
 
-			{!excludeHeader && (
-				<>
-					<Header isDark={isDarkHeader} />
+				{!excludeHeader && (
+					<>
+						<Header isDark={isDarkHeader} />
 
-					<div className="header-padding" />
-				</>
-			)}
+						<div className="header-padding" />
+					</>
+				)}
 
-			<Component {...pageProps} />
+				<Component {...pageProps} />
 
-			{!excludeFooter && (
-				<>
-					<CallToAction isDark={isDarkFooter} />
+				{!excludeFooter && (
+					<>
+						<CallToAction isDark={isDarkFooter} />
 
-					<Footer isDark={isDarkFooter} />
-				</>
-			)}
+						<Footer isDark={isDarkFooter} />
+					</>
+				)}
 
-			{process.env.NEXT_PUBLIC_GTM_ID ? <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} /> : null}
+				{process.env.NEXT_PUBLIC_GTM_ID ? <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} /> : null}
 
-			<Script
-				id="QA"
-				strategy="lazyOnload"
-				dangerouslySetInnerHTML={{
-					__html: `(function(k,s) {
+				<Script
+					id="QA"
+					strategy="lazyOnload"
+					dangerouslySetInnerHTML={{
+						__html: `(function(k,s) {
         		s=document.createElement('script');s.module=true;s.async=true;
         		s.src="https://cdn.feedbucket.app/assets/feedbucket.js";
         		s.dataset.feedbucket=k;document.head.appendChild(s);
     			})('2CpCKNLk0CbZFHr0FSkI')`,
-				}}
-			/>
-		</GlobalContext.Provider>
+					}}
+				/>
+			</GlobalContext.Provider>
+		</HubspotProvider>
 	);
 }
