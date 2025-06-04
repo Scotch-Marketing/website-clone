@@ -98,26 +98,13 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 						)}
 					</div>
 
-					{isDark ? (
-						<Image
-							src="/images/footer.png"
-							alt="Footer Background"
-							width={949}
-							height={963}
-							className={clsx(
-								"absolute bottom-0 left-1/2 -z-10 max-w-[500px] max-lg:opacity-50 max-md:-translate-x-1/2 max-sm:hidden md:-right-28 md:left-auto lg:bottom-[-40px] lg:right-[-76px] lg:max-w-[680px]",
-								hasLinks ? "lg:bottom-[23px]" : "lg:bottom-[-101px]"
-							)}
-						/>
-					) : (
-						<Image
-							src="/images/footer-light.png"
-							alt="Footer Background"
-							width={613}
-							height={613}
-							className="absolute -bottom-32 left-1/2 -z-10 max-w-[500px] max-lg:opacity-20 max-md:-translate-x-1/2 max-sm:hidden md:-right-32 md:left-auto lg:bottom-[-101px] lg:right-[-66px] lg:max-w-[680px]"
-						/>
-					)}
+					<Image
+						src={isDark ? "/images/footer.png" : "/images/footer-light.png"}
+						alt="Footer Background"
+						width={620}
+						height={620}
+						className="absolute -bottom-32 left-1/2 -z-10 max-w-[500px] max-lg:opacity-20 max-md:-translate-x-1/2 max-sm:hidden md:-right-32 md:left-auto lg:bottom-[-101px] lg:right-[-66px] lg:max-w-[680px]"
+					/>
 				</div>
 			</footer>
 		</LazyMotion>
