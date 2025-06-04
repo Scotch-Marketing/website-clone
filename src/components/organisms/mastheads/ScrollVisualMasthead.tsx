@@ -54,9 +54,11 @@ function PrimaryAsset({ primary_asset, springConfig }: PrimaryAssetProps) {
 	const smoothAssetRotateX = useSpring(assetRotateX, springConfig);
 
 	return (
-		<div ref={primaryAssetRef} className="will-change-transform" style={{ perspective: "800px" }}>
+		<div ref={primaryAssetRef} className="will-change-transform">
+			{/* style={{ perspective: "800px" }} */}
 			<LazyMotion features={domAnimation}>
-				<m.div style={{ rotateX: smoothAssetRotateX }}>
+				<m.div>
+					{/* style={{ rotateX: smoothAssetRotateX }} */}
 					<Asset {...primary_asset} />
 				</m.div>
 			</LazyMotion>
