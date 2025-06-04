@@ -19,7 +19,7 @@ export default function TwoColumnTextAndAsset({ text_card = { heading: "", snipp
 	return (
 		<div className="flex flex-col items-center justify-between gap-8 sm:flex-row">
 			<div className="w-full sm:w-2/5 sm:max-w-[25.625rem]">
-				<TextCard {...text_card} asset={asset} isBreakpointPassed={isBreakpointPassed} />
+				<TextCard {...text_card} asset={asset} is_asset_animated={is_asset_animated} isBreakpointPassed={isBreakpointPassed} />
 			</div>
 
 			{!isBreakpointPassed && (
@@ -41,10 +41,11 @@ type TextCardProps = {
 		snippet?: string;
 	}[];
 	asset?: AssetProps;
+	is_asset_animated?: boolean;
 	isBreakpointPassed?: boolean;
 };
 
-function TextCard({ heading = "", snippets = [], asset, isBreakpointPassed = false }: TextCardProps) {
+function TextCard({ heading = "", snippets = [], asset, is_asset_animated = false, isBreakpointPassed = false }: TextCardProps) {
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
 	return (
@@ -52,9 +53,9 @@ function TextCard({ heading = "", snippets = [], asset, isBreakpointPassed = fal
 			<h3 className="text-h5 w-full sm:max-w-[22.5rem]" dangerouslySetInnerHTML={{ __html: heading }} />
 
 			{isBreakpointPassed && (
-				<div className="mt-8">
+				<AssetWrapper is_asset_animated={is_asset_animated} className="mt-8">
 					<Asset {...asset} />
-				</div>
+				</AssetWrapper>
 			)}
 
 			<div className="mt-auto w-full space-y-5 pt-6 mdx:max-w-[24.25rem] lg:space-y-7 lg:pt-10">
@@ -87,15 +88,16 @@ function TextCard({ heading = "", snippets = [], asset, isBreakpointPassed = fal
 type AssetWrapperProps = {
 	children: React.ReactNode;
 	is_asset_animated?: boolean;
+	className?: string;
 };
 
-function AssetWrapper({ children, is_asset_animated = false }: AssetWrapperProps) {
+function AssetWrapper({ children, is_asset_animated = false, className = "" }: AssetWrapperProps) {
 	const { backgroundColor: sectionBackgroundColor } = useSectionContext();
 
 	if (is_asset_animated) {
 		return (
 			<LazyMotion features={domAnimation}>
-				<div className={clsx("overflow-hidden rounded-md", sectionBackgroundColor === "white" ? "bg-gray-100" : "bg-gray-10")}>
+				<div className={clsx("overflow-hidden rounded-md", sectionBackgroundColor === "white" ? "bg-gray-100" : "bg-gray-10", className)}>
 					<m.div
 						initial={{ opacity: 0, x: 100 }}
 						whileInView={{ opacity: 1, x: 0 }}
