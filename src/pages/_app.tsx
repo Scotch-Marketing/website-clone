@@ -54,7 +54,7 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 	}
 
 	return (
-		<HubspotProvider>
+		<HubspotProvider strategy="lazyOnload">
 			<GlobalContext.Provider value={[context, setContext]}>
 				{/* eslint-disable-next-line react/no-unknown-property */}
 				<style jsx global>{`

@@ -5,7 +5,7 @@ import Author from "~/components/molecules/Author";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
 import Button from "~/components/atoms/links/Button";
 import Icon from "~/components/atoms/Icon";
-import HubspotForm from "~/components/atoms/forms/HubspotForm";
+import HubspotForm, { HubspotFormProps } from "~/components/atoms/forms/HubspotForm";
 import { domAnimation, LazyMotion, m } from "motion/react";
 import clsx from "clsx";
 import Link from "next/link";
@@ -121,12 +121,13 @@ function FormContainer({ form, success, className = "" }: FormContainerProps) {
 type FormProps = {
 	heading?: string;
 	content?: string;
+	hubspot_form?: HubspotFormProps;
 	setIsSubmitted: (isSubmitted: boolean) => void;
 };
 
-function Form({ heading = "", content = "", setIsSubmitted }: FormProps) {
+function Form({ heading = "", content = "", hubspot_form, setIsSubmitted }: FormProps) {
 	return (
-		<div className="flex h-full flex-col gap-y-6 rounded-lg bg-gray-10 p-6 md:rounded-[0.625rem] md:p-8 lg:gap-y-8 lg:p-12 xl:gap-y-9 xl:px-[3.75rem] xl:py-20">
+		<div className="flex h-full flex-col gap-y-6 rounded-lg bg-gray-10 p-6 md:min-h-[42.5rem] md:rounded-[0.625rem] md:p-8 lg:gap-y-8 lg:p-12 xl:gap-y-9 xl:px-[3.75rem] xl:py-20">
 			<div className="space-y-3">
 				<h2 className="text-28-heading" dangerouslySetInnerHTML={{ __html: heading }} />
 
@@ -136,7 +137,7 @@ function Form({ heading = "", content = "", setIsSubmitted }: FormProps) {
 				/>
 			</div>
 
-			<HubspotForm form_id="9ad943bf-4232-4bec-beeb-716f2ea6aa7c" onSubmit={() => setIsSubmitted(true)} />
+			<HubspotForm {...hubspot_form} onSubmit={() => setIsSubmitted(true)} />
 
 			{/* <FormFields className="flex-1" setIsSubmitted={setIsSubmitted} /> */}
 		</div>
@@ -203,7 +204,7 @@ type SuccessProps = {
 function Success({ icon, heading = "", link, image }: SuccessProps) {
 	return (
 		<div className="flex h-full flex-col rounded-lg bg-gray-10 md:rounded-[0.625rem]">
-			<div className="flex flex-1 flex-col justify-center px-6 py-10 md:p-8 md:!pb-0 lg:p-12 xl:p-[3.75rem]">
+			<div className="flex flex-1 flex-col justify-center px-6 py-10 md:p-8 lg:p-12 xl:p-[3.75rem]">
 				<div className="flex flex-col items-center text-center">
 					{icon?.url && <WpImage image={icon} className="mb-5 w-8 lg:mb-7" />}
 
