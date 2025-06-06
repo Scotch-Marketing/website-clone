@@ -1,3 +1,5 @@
+// Todo - Move this to current file and update import paths elsewhere
+import { HeaderSubmenuItemProps } from "~/components/organisms/global/header/HeaderSubmenu";
 import type { ImageProps } from "~/components/atoms/media/WpImage";
 import type { LinkGroupProps } from "~/components/molecules/LinkGroup";
 
@@ -8,6 +10,7 @@ export type SectionProps = {
 	classnames?: string;
 	inner_spacing?: string;
 	has_container?: boolean;
+	container_size?: "default" | "large";
 	overflow?: boolean;
 	background?: {
 		background_color?: string;
@@ -48,8 +51,24 @@ export type WpPage = {
 	sections: FlexibleContent[];
 	seo: WpSeo;
 	page_options?: {
-		footer_background_color: "white" | "black";
+		header_background_color?: "white" | "black";
+		footer_background_color?: "white" | "black";
+		exclude_header?: boolean;
+		exclude_footer?: boolean;
+		body_background_color?: "white" | "black";
 	};
+	categories?: {
+		name?: string;
+		slug?: string;
+	}[];
+	teaser?: string;
+	author?: {
+		name?: string;
+		acf?: {
+			avatar?: ImageProps;
+		};
+	};
+	article_renderer?: any;
 };
 
 export type WpSeo = {
@@ -62,6 +81,8 @@ export type WpSeo = {
 export type WpHeaderNav = {
 	items: {
 		link: WpLinkType;
+		has_submenu?: boolean;
+		sub_menu?: HeaderSubmenuItemProps[];
 	}[];
 };
 
@@ -75,10 +96,10 @@ export type WpFooterNav = {
 };
 
 export type WpCallToAction = {
-	heading: string;
-	links: LinkGroupProps["links"];
-	foot_note: string;
-	image: ImageProps;
+	heading?: string;
+	links?: LinkGroupProps["links"];
+	foot_note?: string;
+	image?: ImageProps;
 };
 
 export type WpOptions = {

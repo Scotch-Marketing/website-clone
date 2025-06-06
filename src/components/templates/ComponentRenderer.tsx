@@ -1,30 +1,45 @@
 import Asset from "~/components/atoms/media/Asset";
-import TextCard from "~/components/molecules/TextCard";
-import FeatureTabs from "~/components/organisms/FeatureTabs";
-import LogosAndText from "~/components/organisms/LogosAndText";
-import TextCardWithList from "~/components/organisms/TextCardWithList";
-import Tabs from "~/components/organisms/Tabs";
-import List from "~/components/organisms/List";
-import ThenAndNow from "~/components/organisms/ThenAndNow";
-import Pos from "~/components/organisms/Pos";
-import Testimonial from "~/components/organisms/Testimonial";
-import FeaturedResources from "~/components/organisms/FeaturedResources";
 import Faqs from "~/components/organisms/Faqs";
+import FeaturedResources from "~/components/organisms/FeaturedResources";
+import FeatureTabs from "~/components/organisms/FeatureTabs";
+import FocusCardsAccordion from "~/components/organisms/FocusCardsAccordion";
+import IconGrid from "~/components/organisms/iconGrid/IconGrid";
+import List from "~/components/organisms/List";
+import LogosAndText from "~/components/organisms/LogosAndText";
+import LogoBanner from "~/components/organisms/LogoBanner";
+import Masthead from "~/components/organisms/Masthead";
+import Pos from "~/components/organisms/Pos";
+import ShowcaseScrollerNav from "~/components/organisms/ShowcaseScrollerNav";
+import Tabs from "~/components/organisms/Tabs";
+import Testimonial from "~/components/organisms/Testimonial";
+import TextCard from "~/components/molecules/TextCard";
+import TextCardWithList from "~/components/organisms/TextCardWithList";
+import TextLinkAssetSwitcher from "~/components/organisms/TextLinkAssetSwitcher";
+import ThenAndNow from "~/components/organisms/ThenAndNow";
+import TwoColumnTextAndAsset from "~/components/organisms/TwoColumnTextAndAsset";
 
 const componentMap = {
-	// content
-	text_card: (props) => <TextCard {...props.text_card} />,
+	// Content
 	asset: (props) => <Asset {...props} isCentered />,
-	feature_tabs: FeatureTabs,
-	logos_and_text: LogosAndText,
-	text_card_with_list: TextCardWithList,
-	tabs: Tabs,
-	list: List,
-	then_and_now: ThenAndNow,
-	pos: Pos,
-	testimonial: Testimonial,
 	faqs: Faqs,
-	// sliders
+	feature_tabs: FeatureTabs,
+	focus_cards_accordion: FocusCardsAccordion,
+	icon_grid: IconGrid,
+	list: List,
+	logos_and_text: LogosAndText,
+	logo_banner: LogoBanner,
+	masthead: Masthead,
+	pos: Pos,
+	showcase_scroller_nav: ShowcaseScrollerNav,
+	tabs: Tabs,
+	testimonial: Testimonial,
+	text_card: (props) => <TextCard {...props.text_card} />,
+	text_card_with_list: TextCardWithList,
+	text_link_asset_switcher: TextLinkAssetSwitcher,
+	then_and_now: ThenAndNow,
+	two_column_text_and_asset: TwoColumnTextAndAsset,
+
+	// Sliders
 	featured_resources: FeaturedResources,
 };
 

@@ -6,7 +6,9 @@ import NextLink from "next/link";
 import clsx from "clsx";
 
 export type LinkProps = {
-	link?: WpLinkType;
+	link?: WpLinkType & {
+		link?: WpLinkType;
+	};
 	type?: string;
 	href?: string;
 	to?: string;
@@ -30,11 +32,11 @@ function Link(props: LinkProps) {
 	const linkClasses = clsx("inline-block", className || "", url.length === 0 || url === "#" ? "pointer-events-none cursor-default" : "");
 
 	return isExternal ? (
-		<a href={urlPath} target={link?.target || target || ""} rel={secureRel} {...other} className={linkClasses}>
+		<a href={urlPath} target={link?.target || target || ""} rel={secureRel} className={linkClasses}>
 			<LinkTypeRenderer {...props} />
 		</a>
 	) : (
-		<NextLink href={urlPath} target={link?.target || target || ""} rel={secureRel} {...other} className={linkClasses}>
+		<NextLink href={urlPath} target={link?.target || target || ""} rel={secureRel} className={linkClasses}>
 			<LinkTypeRenderer {...props} />
 		</NextLink>
 	);

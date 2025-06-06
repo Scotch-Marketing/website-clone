@@ -1,4 +1,3 @@
-$xxxs: rem(320px);
 $xxs: rem(400px);
 $xs: rem(480px);
 $sm: rem(640px);
@@ -12,6 +11,7 @@ $responsive_size_modifier_large: 0.5;
 html {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	scroll-behavior: smooth;
 }
 
 body {
@@ -28,87 +28,286 @@ h6 {
 }
 
 .text-h1 {
-	@include clamp("font-size", rem(34px), rem(54px), $xxxs, $lg);
-	@apply leading-[1.1];
+	@include clamp("font-size", rem(36px), rem(54px), $md, $xl);
+	@apply leading-[1.2] md:leading-[1.1];
 }
 
+// .text-h2 {
+// 	font-size: clamp(1.875rem, 1.4684rem + 1.8072vw, 2.625rem);
+// 	@apply leading-[1.1];
+// }
+
+// .text-h3 {
+// 	font-size: clamp(1.75rem, 1.4111rem + 1.506vw, 2.375rem);
+// 	@apply leading-[1.25];
+// }
+
+// .text-h4 {
+// 	font-size: clamp(1.5rem, 1.1611rem + 1.506vw, 2.125rem);
+// 	@apply font-semibold leading-[1.17];
+// }
+
 .text-h2 {
-	font-size: clamp(1.875rem, 1.4684rem + 1.8072vw, 2.625rem);
-	@apply leading-[1.1];
+	@include clamp("font-size", rem(30px), rem(48px), $md, $xl);
+	@apply leading-[1.2] md:leading-[1.125];
 }
 
 .text-h3 {
-	font-size: clamp(1.75rem, 1.4111rem + 1.506vw, 2.375rem);
-	@apply leading-[1.25];
+	@include clamp("font-size", rem(28px), rem(42px), $md, $xl);
+	@apply leading-[1.25] md:leading-[1.1];
 }
 
 .text-h4 {
-	font-size: clamp(1.5rem, 1.1611rem + 1.506vw, 2.125rem);
-	@apply font-semibold leading-[1.17];
+	@include clamp("font-size", rem(26px), rem(38px), $md, $xl);
+	@apply leading-[1.3] md:leading-[1.25];
+}
+
+.text-h5 {
+	@include clamp("font-size", rem(24px), rem(34px), $md, $xl);
+	@apply leading-[1.3] md:leading-[1.17];
+}
+
+.text-28-heading {
+	@include clamp("font-size", rem(24px), rem(28px), $md, $xl);
+	@apply font-heading font-semibold leading-[1.3] md:leading-[1.25];
+}
+
+.text-24-heading {
+	@include clamp("font-size", rem(20px), rem(24px), $md, $xl);
+	@apply font-heading font-semibold leading-[1.3] md:leading-[1.25];
+}
+
+.text-20-heading {
+	@include clamp("font-size", rem(18px), rem(20px), $md, $xl);
+	@apply font-heading font-semibold leading-[1.3] md:leading-[1.25];
+}
+
+.text-20 {
+	@include clamp("font-size", rem(16px), rem(20px), $md, $xl);
+	@apply leading-[1.6];
 }
 
 .text-18 {
-	@include clamp("font-size", rem(16px), rem(18px), $md, $lg);
-	@apply font-body leading-[1.45] tracking-[-0.01125em];
+	@include clamp("font-size", rem(15px), rem(18px), $md, $xl);
+	@apply leading-[1.45] tracking-[-0.18px];
 }
 
 .text-18-med {
-	@include clamp("font-size", rem(16px), rem(18px), $md, $lg);
-	@apply font-body font-medium leading-[1.5];
+	@include clamp("font-size", rem(15px), rem(18px), $md, $xl);
+	@apply font-medium leading-[1.5];
+}
+
+%text-16-shared {
+	@apply leading-[1.5] tracking-[0.08px];
 }
 
 .text-16 {
-	font-size: 1rem;
-	@apply leading-[1.45] tracking-[-0.01em];
+	@include clamp("font-size", rem(14px), rem(16px), $md, $xl);
+	@extend %text-16-shared;
 }
 
 .text-16-med {
-	font-size: 1rem;
-	@apply font-medium leading-[1.1];
-}
-
-.text-sub {
-	font-size: 0.9375rem;
-	@apply font-body font-medium leading-[1.5] tracking-[-0.009375em];
+	@extend .text-16;
+	@apply font-medium tracking-[0.16px];
 }
 
 .text-15 {
-	font-size: 0.9375rem;
-	@apply leading-[1.5] tracking-[-0.009375em];
+	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
+	@apply leading-[1.5] tracking-[0.075px];
 }
+
 .text-15-med {
-	font-size: 0.9375rem;
-	@apply font-medium leading-[1.45] tracking-[-0.009375em];
+	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
+	@apply font-medium leading-[1.5];
+}
+
+%text-14-shared {
+	@include clamp("font-size", rem(14px), rem(14px), $md, $xl);
+	@apply leading-[1.5];
 }
 
 .text-14 {
-	font-size: 0.875rem;
-	@apply leading-normal;
+	@extend %text-14-shared;
 }
 
 .text-14-med {
-	font-size: 0.875rem;
-	@apply font-medium leading-normal;
+	@extend %text-14-shared;
+	@apply font-medium;
+}
+
+%text-13-shared {
+	@apply text-[0.8125rem] leading-[1.5];
 }
 
 .text-13 {
-	font-size: 0.8125rem;
-	@apply leading-none;
+	@extend %text-13-shared;
 }
 
 .text-13-med {
-	font-size: 0.8125rem;
-	@apply font-medium leading-none;
+	@extend %text-13-shared;
+	@apply font-medium;
+}
+
+.text-sub {
+	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
+	@apply font-medium leading-[1.5] tracking-[0.075px];
 }
 
 .text-btn {
-	font-size: 0.9375rem;
-	@apply font-heading font-semibold leading-[1.4] tracking-[0.01875em];
+	@include clamp("font-size", rem(14px), rem(15px), $md, $xl);
+	@apply font-heading font-semibold leading-[1.4] tracking-[0.3px];
+}
+
+%text-quote-shared {
+	@apply font-heading leading-[1.4] md:leading-[1.3];
+}
+
+.text-quote {
+	@include clamp("font-size", rem(18px), rem(21px), $md, $xl);
+	@extend %text-quote-shared;
+}
+
+.text-quote-small {
+	@include clamp("font-size", rem(18px), rem(20px), $md, $xl);
+	@extend %text-quote-shared;
+}
+
+.text-article-body {
+	@include clamp("font-size", rem(15px), rem(18px), $md, $xl);
+	@apply leading-[1.65];
+}
+
+.text-article-li {
+	@include clamp("font-size", rem(15px), rem(16px), $md, $xl);
+	@apply leading-[1.5] tracking-[0.08px];
+}
+
+.text-legal-body {
+	@include clamp("font-size", rem(15px), rem(18px), $md, $xl);
+	@apply leading-[1.5] tracking-[-0.03px];
+}
+
+.text-article-quote {
+	@include clamp("font-size", rem(18px), rem(24px), $md, $xl);
+	@apply font-medium leading-[1.4];
+}
+
+.text-article-quote-sub {
+	@include clamp("font-size", rem(13px), rem(14px), $md, $xl);
+	@apply leading-[1.65];
+}
+
+.text-btn-count {
+	@apply text-[0.8125rem] font-semibold leading-[1.5];
+}
+
+.text-job-role {
+	@include clamp("font-size", rem(17px), rem(24px), $md, $xl);
+	@apply font-heading font-semibold leading-[1.3] tracking-[-0.24px] md:leading-[1.2];
 }
 
 .prose {
 	max-width: 100%;
 	color: inherit;
+	&.prose-article {
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			@apply font-body font-medium first:mt-0;
+			color: inherit;
+		}
+		h1,
+		h2 {
+			@include clamp("font-size", rem(20px), rem(24px), $md, $xl);
+			@apply mb-3 mt-12 leading-[1.4];
+		}
+		h3 {
+			@include clamp("font-size", rem(18px), rem(20px), $md, $xl);
+			@apply mb-3 mt-6 leading-[1.65];
+		}
+		h4,
+		h5,
+		h6 {
+			@include clamp("font-size", rem(17px), rem(18px), $md, $xl);
+			@apply mb-3 mt-6 leading-[1.65];
+		}
+		p {
+			@apply text-article-body;
+		}
+		ul {
+			@apply mt-5 space-y-3 p-0 first:mt-0 md:mt-6 md:space-y-5;
+			li {
+				@apply text-article-li m-0 flex items-start gap-x-2 p-0 sm:gap-x-2.5 lg:gap-x-4;
+				&::before {
+					content: "";
+					@apply mt-[0.1875rem] aspect-[1/1] w-4 shrink-0 rounded-md bg-orange lg:mt-1;
+					background-image: url('data:image/svg+xml,<svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.75 5.4071C11.9008 5.4072 12.0456 5.46653 12.1523 5.57312L12.2236 5.66003C12.2856 5.75295 12.3193 5.8631 12.3193 5.97644C12.3193 6.12739 12.2591 6.27202 12.1523 6.37878L12.082 6.45007L12.0801 6.44812L7.15137 11.3778C7.12495 11.4043 7.09636 11.4284 7.06543 11.4491L6.9668 11.5018C6.89775 11.5305 6.82378 11.5458 6.74902 11.5458C6.71158 11.5458 6.67423 11.5413 6.6377 11.5341L6.53027 11.5018C6.49595 11.4875 6.46336 11.4697 6.43262 11.4491L6.3457 11.3778L4.1582 9.19031C4.13193 9.16398 4.10846 9.13515 4.08789 9.10437L4.03516 9.00574C4.00658 8.93669 3.99219 8.86269 3.99219 8.78796C3.99219 8.71323 4.00657 8.63925 4.03516 8.57019L4.08789 8.47156C4.10846 8.44078 4.13193 8.41194 4.1582 8.38562L4.24512 8.31433C4.27601 8.2937 4.30926 8.27588 4.34375 8.2616L4.4502 8.22937C4.48671 8.2221 4.52411 8.21863 4.56152 8.21863L4.67285 8.22937C4.7092 8.23662 4.74489 8.24735 4.7793 8.2616L4.87793 8.31433C4.90886 8.335 4.93744 8.35919 4.96387 8.38562L6.74902 10.1698L11.3467 5.57312L11.4336 5.50281C11.5265 5.44077 11.6366 5.4071 11.75 5.4071Z" fill="white" stroke="white" stroke-width="0.2"/></svg>');
+					background-size: 16px 17px;
+				}
+			}
+		}
+	}
+	&.prose-legal {
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			@apply font-body font-semibold first:mt-0;
+			color: inherit;
+		}
+		h1,
+		h2 {
+			@apply text-h4 mb-3 mt-9 sm:mb-4 lg:mb-8 lg:mt-12;
+		}
+		h3 {
+			@apply text-24-heading mb-3 mt-7 sm:mb-4 lg:mb-6 lg:mt-8;
+		}
+		h4,
+		h5,
+		h6 {
+			@apply text-20-heading mb-4 mt-6 lg:mb-6 lg:mt-8;
+		}
+		p {
+			@apply text-legal-body text-white/60;
+		}
+	}
+}
+
+.bg-white {
+	.prose {
+		&:not(.prose-article) {
+			@apply text-gray-20;
+		}
+		&.prose-article {
+			h1,
+			h2,
+			h3,
+			h4,
+			h5,
+			h6 {
+				@apply text-black;
+			}
+			p {
+				@apply text-gray-40;
+			}
+			ul {
+				li {
+					@apply text-black;
+				}
+			}
+		}
+	}
+}
+
+.bg-black {
+	.prose {
+		@apply text-white;
+	}
 }
 
 .content {

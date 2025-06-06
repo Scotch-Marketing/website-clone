@@ -9,10 +9,10 @@ export type PostListingPageConfig = {
 
 export const postListingPages: PostListingPageConfig[] = [
 	{
-		base_path: "/resources/",
+		base_path: "/blog/",
 		post_type: "post",
-		posts_per_page: 8,
-		pagination_type: "numbered",
+		posts_per_page: 6,
+		pagination_type: "load_more",
 		taxonomies: [
 			{
 				url: "category",

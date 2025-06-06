@@ -1,114 +1,109 @@
+import { GlobalContext } from "~/utils/context";
 import Logo from "~/components/atoms/global/Logo";
 import WpImage from "~/components/atoms/media/WpImage";
-import Link from "next/link";
-import Image from "next/image";
-import { useMemo, useState } from "react";
 import { m, LazyMotion, domAnimation } from "motion/react";
 import clsx from "clsx";
-import type { WpOptions } from "~/types/wp";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import React, { useContext, useMemo, useState } from "react";
 
-export default function Footer({ options, pageOptions }: { options: WpOptions; pageOptions: { footer_background_color: "white" | "black" } }) {
-	const currentYear = useMemo(() => new Date().getFullYear(), []);
-	const { social_links, legal, footer_nav } = options;
-
-	const isDark = pageOptions?.footer_background_color === "black" || !pageOptions;
+export default function Footer({ isDark }: { isDark: boolean }) {
+	const [context] = useContext(GlobalContext);
+	const { options = {} } = context || {};
+	const { social_links, social_links_label = "", legal, footer_nav } = options;
 
 	const hasLinks = footer_nav?.items?.length > 0;
+	const hasSocialLinks = social_links?.length > 0;
+
+	const currentYear = useMemo(() => new Date().getFullYear(), []);
+
+	const router = useRouter();
+	const isHomepage = router.asPath === "/";
+
 	return (
 		<LazyMotion features={domAnimation}>
-			<footer className={clsx("isolate overflow-hidden pb-14 pt-[70px] mdx:pb-[104px]", isDark ? "bg-black" : "bg-white text-black")}>
-				<div className="container relative mdx:pt-[76px]">
-					<div className="">
-						<div className="flex gap-x-[108px] gap-y-8 max-sm:flex-col">
-							<Link href="/" aria-label="Back to Home">
-								<Logo className="h-[1.73625rem] w-auto" isDark={!isDark} />
-							</Link>
+			<footer className={clsx("isolate overflow-hidden pb-16 pt-16 md:pt-24 lg:pb-[6.25rem] xl:pt-[4.75rem]", isDark ? "bg-black" : "bg-white text-black")}>
+				<div className="container relative xl:pt-[4.375rem]">
+					<div className="flex flex-col gap-x-20 gap-y-8 sm:flex-row md:gap-x-[6.75rem]">
+						<Link href="/" aria-label="Back to Home">
+							<Logo className={clsx("h-7 w-auto", !isHomepage && "transition-opacity duration-300 hover:opacity-80")} isDark={!isDark} />
+						</Link>
 
-							{hasLinks && (
-								<nav className="flex gap-x-12">
-									{footer_nav?.items?.map(({ heading, links = [] }) => (
-										<div key={heading} className="min-w-[158px]">
-											<h3 className={clsx("text-13 font-body !leading-[1.5]", isDark ? "text-white/40" : "text-[#808080]")}>{heading}</h3>
-											<ul className="mt-[18px] space-y-3">{links?.map(({ link }, index) => <FooterLink link={link} key={`${link.url}-${index}`} />)}</ul>
-										</div>
-									))}
-								</nav>
-							)}
+						{hasLinks && (
+							<nav className="flex gap-x-8 md:gap-x-12">
+								{footer_nav?.items?.map(({ heading, links = [] }) => (
+									<div key={heading} className="space-y-[1.125rem] max-sm:flex-1 sm:min-w-[9.875rem]">
+										<div className={clsx("text-13", isDark ? "text-white/40" : "text-[#808080]")} dangerouslySetInnerHTML={{ __html: heading }} />
+
+										<ul className="space-y-3">{links?.map(({ link }, index) => <FooterLink link={link} key={`footerNavLink-${index}`} />)}</ul>
+									</div>
+								))}
+							</nav>
+						)}
+					</div>
+
+					<div
+						className={clsx(
+							"mt-16 flex max-w-[52.125rem] flex-col items-center justify-between gap-6 border-t pt-[1.375rem] md:mt-24 md:flex-row md:gap-12",
+							isDark ? "border-white/[0.16]" : "border-[#E5E5E5]",
+							hasLinks && "xl:mt-[13.625rem]"
+						)}
+					>
+						<div className="flex max-w-[36.875rem] flex-1 items-center justify-center gap-x-6 gap-y-4 text-center max-lg:flex-wrap md:justify-between md:text-left">
+							{legal?.links?.length > 0 &&
+								legal?.links?.map(({ link }, index) => (
+									<Link
+										href={link?.url}
+										key={`${link?.url}-${index}`}
+										dangerouslySetInnerHTML={{ __html: link?.title }}
+										className={clsx("text-13 transition-colors duration-200", isDark ? "text-white/30 hover:text-white" : "text-gray-50 hover:text-black")}
+									/>
+								))}
+
+							<div className={clsx("text-13 w-full md:w-auto", isDark ? "text-white/30" : "text-gray-50")}>
+								&copy; Scotch {currentYear}. <span dangerouslySetInnerHTML={{ __html: legal?.content }} />
+							</div>
 						</div>
 
-						<div
-							className={clsx(
-								"mt-[120px] flex max-w-[833px] items-center justify-between gap-x-4 border-t pt-[22px] max-sm:flex-col max-xs:gap-y-4",
-								isDark ? "border-white/[0.16]" : "border-[#E5E5E5]",
-								hasLinks && "lg:mt-[220px]"
-							)}
-						>
-							<div className="flex gap-x-4 gap-y-4 max-sm:flex-col lg:gap-x-[86px]">
-								<div className="flex gap-x-4 lg:gap-x-[86px]">
-									{legal?.links?.map(({ link }, index) => (
-										<Link
-											href={link?.url}
-											key={`${link?.url}-${index}`}
-											dangerouslySetInnerHTML={{ __html: link?.title }}
-											className={clsx(
-												"text-13 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
-												isDark ? "text-white/30 hover:text-white" : "text-[#999]"
-											)}
-										/>
-									))}
-								</div>
-								<div className={clsx("text-13 max-sm:text-balance max-xs:order-last", isDark ? "text-white/30" : "text-[#999]")}>
-									&copy; Scotch {currentYear}. <span dangerouslySetInnerHTML={{ __html: legal?.content }} />
-								</div>
-							</div>
+						{hasSocialLinks && (
 							<div
 								className={clsx(
-									"hover-blur-group flex shrink-0 divide-x rounded-[3px] ring-1",
-									isDark ? "divide-white/20 ring-gray-outline" : "divide-[#EDEDED] ring-[#EDEDED]"
+									"flex shrink-0 divide-x rounded-[0.1875rem] border",
+									isDark ? "divide-white/[.16] border-white/[.16] bg-black" : "divide-gray-100 border-gray-100 bg-white"
 								)}
 							>
-								<div
-									className={clsx(
-										"text-13 px-[9px] py-[0.34375rem] transition-opacity duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
-										isDark ? "text-white/50" : "text-[#333]"
-									)}
-								>
-									Connect with us
-								</div>
-								{social_links &&
-									social_links?.map((link) => (
-										<a
-											key={`social-link-${link.url}`}
+								{social_links_label && (
+									<div
+										className={clsx("text-13 my-auto px-3 py-2 !leading-none md:px-[0.5625rem] md:py-1", isDark ? "text-white/50" : "text-gray-20")}
+										dangerouslySetInnerHTML={{ __html: social_links_label }}
+									/>
+								)}
+
+								<div className={clsx("flex divide-x", isDark ? "divide-white/[.16]" : "divide-gray-100")}>
+									{social_links?.map((link) => (
+										<Link
+											key={`socialLink-${link.url}`}
 											href={link.url}
-											aria-label={link.title}
 											target="_blank"
+											aria-label={link.title}
 											rel="noopener noreferrer"
-											className="flex size-6 items-center justify-center transition-opacity duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+											className="flex size-7 h-full items-center justify-center transition-opacity duration-300 hover:opacity-70 md:size-6"
 										>
-											<WpImage image={link.icon} className={clsx(!isDark && "invert")} />
-										</a>
+											<WpImage image={link.icon} className={clsx("h-3 w-auto", !isDark && "invert")} />
+										</Link>
 									))}
+								</div>
 							</div>
-						</div>
+						)}
 					</div>
-					{isDark ? (
+					{isDark && (
 						<Image
 							src="/images/footer.png"
 							alt="Footer Background"
-							width={949}
-							height={963}
-							className={clsx(
-								"absolute bottom-[-40px] right-[-76px] -z-10 max-w-[500px] mdx:max-w-[680px]",
-								hasLinks ? "mdx:bottom-[23px]" : "mdx:bottom-[-101px]"
-							)}
-						/>
-					) : (
-						<Image
-							src="/images/footer-light.png"
-							alt="Footer Background"
-							width={613}
-							height={613}
-							className="absolute bottom-[-40px] right-[-66px] -z-10 max-w-[120%] sm:max-w-[500px] mdx:bottom-[-101px] mdx:max-w-[680px]"
+							width={620}
+							height={620}
+							className="absolute -bottom-32 left-1/2 -z-10 max-w-[500px] max-lg:opacity-20 max-md:-translate-x-1/2 max-sm:hidden md:-right-32 md:left-auto lg:bottom-[-101px] lg:right-[-66px] lg:max-w-[680px]"
 						/>
 					)}
 				</div>
@@ -118,20 +113,33 @@ export default function Footer({ options, pageOptions }: { options: WpOptions; p
 }
 
 function FooterLink({ link }) {
+	const router = useRouter();
 	const [isHovered, setIsHovered] = useState(false);
-	if (!link.url) return null;
+
+	const isActive = router.asPath.startsWith(link?.url);
+
+	if (!link?.url) return null;
+
 	return (
-		<li key={link.url} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
-			<Link href={link.url} className="text-15-med flex items-center !leading-[1.5] !tracking-normal">
-				{isHovered && (
-					<m.div
-						layoutId="active-hover"
-						className="mr-2 size-[9px] shrink-0 rounded-full bg-orange"
-						layout="position"
-						transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-					/>
-				)}
-				<m.span layout="position" transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} dangerouslySetInnerHTML={{ __html: link.title }} />
+		<li className="text-15-med">
+			<Link href={link.url} className="relative inline-block" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
+				<m.div
+					className="absolute left-0 top-1/2 -mt-1 size-[0.5625rem] origin-center rounded-full bg-orange"
+					animate={{
+						opacity: isHovered || isActive ? 1 : 0,
+						scale: isHovered || isActive ? 1 : 0.4,
+					}}
+					transition={{
+						visualDuration: 0.3,
+						type: "spring",
+						bounce: 0.4,
+					}}
+				/>
+
+				<div
+					className={clsx("transition-transform duration-200", (isHovered || isActive) && "translate-x-[1.1875rem]")}
+					dangerouslySetInnerHTML={{ __html: link.title }}
+				/>
 			</Link>
 		</li>
 	);

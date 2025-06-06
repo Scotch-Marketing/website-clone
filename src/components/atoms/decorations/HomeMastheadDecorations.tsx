@@ -8,29 +8,28 @@ function HomeMastheadDecorations() {
 
 	const { scrollYProgress } = useScroll({
 		target: ref,
-		offset: ["start start", "end center"],
+		offset: ["center end", "center start"],
 	});
 
 	const springConfig = useMemo(
 		() => ({
-			stiffness: 100,
-			damping: 30,
-			restDelta: 0.001,
+			stiffness: 90,
+			damping: 40,
 		}),
 		[]
 	);
 
-	const leftX = useTransform(scrollYProgress, [0.2, 0.8], [0, 10]);
-	const leftY = useTransform(scrollYProgress, [0.2, 0.8], [0, 40]);
-	const leftRotate = useTransform(scrollYProgress, [0.2, 0.8], [0, -20]);
+	const leftX = useTransform(scrollYProgress, [0, 1], [0, 40]);
+	const leftY = useTransform(scrollYProgress, [0, 1], [0, 10]);
+	const leftRotate = useTransform(scrollYProgress, [0, 1], [0, 4]);
 
 	const smoothLeftX = useSpring(leftX, springConfig);
 	const smoothLeftY = useSpring(leftY, springConfig);
 	const smoothLeftRotate = useSpring(leftRotate, springConfig);
 
-	const rightX = useTransform(scrollYProgress, [0.2, 0.8], [0, -20]);
-	const rightY = useTransform(scrollYProgress, [0.2, 0.8], [0, -20]);
-	const rightRotate = useTransform(scrollYProgress, [0.2, 0.8], [0, -5]);
+	const rightX = useTransform(scrollYProgress, [0, 1], [0, -40]);
+	const rightY = useTransform(scrollYProgress, [0, 1], [0, -10]);
+	const rightRotate = useTransform(scrollYProgress, [0, 1], [0, -4]);
 
 	const smoothRightX = useSpring(rightX, springConfig);
 	const smoothRightY = useSpring(rightY, springConfig);

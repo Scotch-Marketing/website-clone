@@ -3,7 +3,7 @@ function WaterMark({ isDark = false }: { isDark?: boolean }) {
 	const strokeColor = fillColor;
 
 	return (
-		<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38" fill="none">
+		<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 38 38" fill="none">
 			<path
 				d="M2.75195 13.785C2.75195 13.785 10.3531 10.8477 18.9988 18.0735C27.6443 25.2992 35.2456 23.478 35.2456 23.478V35.1684H2.75195V13.785Z"
 				fill="#FFECD2"

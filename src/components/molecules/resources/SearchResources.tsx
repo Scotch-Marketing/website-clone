@@ -1,10 +1,11 @@
 import cms from "~/cms";
 import { useResourceContext } from "src/contexts/ResourceContext";
-import Label from "~/components/atoms/forms/Label";
 import Input from "~/components/atoms/forms/Input";
-import { useState, useDeferredValue, useEffect } from "react";
+import Icon from "~/components/atoms/Icon";
+import clsx from "clsx";
+import React, { useState, useDeferredValue, useEffect } from "react";
 
-function SearchResources() {
+function SearchResources({ className = "" }: { className?: string }) {
 	const [query, setQuery] = useState("");
 	const deferredQuery = useDeferredValue(query);
 	const { setSearchResults, setSearchTerm } = useResourceContext();
@@ -32,10 +33,13 @@ function SearchResources() {
 	}, [deferredQuery]);
 
 	return (
-		<div>
-			<Label label="Search" id="search" />
-			<div className="mt-2">
-				<Input id="search" type="text" placeholder="Search" handleOnChange={handleSearchChange} />
+		<div className={clsx("flex items-center gap-x-1.5 border-b border-black/10 py-1.5 md:gap-x-2.5 md:py-3 lg:py-[1.125rem]", className)}>
+			<div className="w-4 shrink-0 text-black md:w-6">
+				<Icon name="magnifyingGlass" />
+			</div>
+
+			<div className="flex-1">
+				<Input type="text" id="search" placeholder="Search" className="text-16" handleOnChange={handleSearchChange} />
 			</div>
 		</div>
 	);

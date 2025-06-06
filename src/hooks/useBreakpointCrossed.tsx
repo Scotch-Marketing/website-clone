@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-const useBreakpointCrossed = (breakpoint: number = 880) => {
+const useBreakpointCrossed = (breakpoint: number = 768) => {
 	const [crossed, setCrossed] = useState(false);
 
 	useEffect(() => {
 		if (typeof window === "undefined") return;
 
-		const mediaQuery = window.matchMedia(`(max-width: ${breakpoint}px)`);
+		const mediaQuery = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
 
 		setCrossed(mediaQuery.matches);
 

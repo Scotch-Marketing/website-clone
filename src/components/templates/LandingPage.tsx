@@ -1,16 +1,30 @@
 import Dynamic from "next/dynamic";
 
-const Legal = Dynamic(() => import("~/components/templates/Legal"));
-const ResourcesIndex = Dynamic(() => import("~/components/templates/ResourcesIndex"));
+const About = Dynamic(() => import("~/components/templates/landing/about/About"));
+const Blog = Dynamic(() => import("~/components/templates/landing/Blog"));
+const Demo = Dynamic(() => import("~/components/templates/landing/Demo"));
+const Legal = Dynamic(() => import("~/components/templates/landing/Legal"));
+const FourOhFour = Dynamic(() => import("~/components/templates/FourOhFour"));
 
-function LandingPage(props) {
-	const { layout, ...rest } = props;
+function LandingPage({ layout, about, blog, demo, legal, four_oh_four }) {
+	if (layout === "about") {
+		return <About {...about} />;
+	}
+
+	if (layout === "blog") {
+		return <Blog {...blog} />;
+	}
+
+	if (layout === "demo") {
+		return <Demo {...demo} />;
+	}
 
 	if (layout === "legal") {
-		return <Legal legal={props?.legal} />;
+		return <Legal {...legal} />;
 	}
-	if (layout === "resources") {
-		return <ResourcesIndex resources={props?.resources} />;
+
+	if (layout === "fourOhFour") {
+		return <FourOhFour {...four_oh_four} />;
 	}
 
 	return <div dangerouslySetInnerHTML={{ __html: "Landing Page does not exist" }} />;

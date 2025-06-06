@@ -1,41 +1,183 @@
+import { GlobalContext } from "~/utils/context";
+import highlightTextContent from "~/utils/highlightTextContent";
 import WaterMark from "~/components/atoms/global/WaterMark";
-import WpImage from "~/components/atoms/media/WpImage";
+import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
 import LinkGroup from "~/components/molecules/LinkGroup";
-import { WpOptions } from "~/types/wp";
+import { LinkProps } from "~/components/atoms/links/Link";
+import { LazyMotion, m, domAnimation, useScroll, useTransform, useSpring, useInView } from "motion/react";
 import clsx from "clsx";
+import React, { useContext, useMemo, useRef } from "react";
 
-function CallToAction({ options: { call_to_action }, pageOptions }: { options: WpOptions; pageOptions: { footer_background_color: "white" | "black" } }) {
-	const isDark = pageOptions?.footer_background_color === "black" || !pageOptions;
+export default function CallToAction({ isDark }: { isDark: boolean }) {
+	const [context] = useContext(GlobalContext);
+	const { options = {}, page = {} } = context || {};
+	const { call_to_action = {} } = options;
+	const { page_options = {} } = page;
+	const { override_call_to_action = false, call_to_action: overridden_call_to_action = { foot_note: "" } } = page_options;
+
+	const ref = useRef<HTMLDivElement>(null);
+
+	const { scrollYProgress } = useScroll({
+		target: ref,
+		offset: ["start end", "end center"],
+	});
+
+	const springConfig = useMemo(
+		() => ({
+			stiffness: 130,
+			damping: 30,
+		}),
+		[]
+	);
+
+	const assetX = useTransform(scrollYProgress, [0, 0.5], [-150, 0]);
+	const smoothAssetX = useSpring(assetX, springConfig);
 
 	return (
-		<section className={clsx("mdx:pt-8", isDark ? "bg-black" : "bg-white")}>
+		<section ref={ref} className={clsx("md:pt-8", isDark ? "bg-black" : "bg-white")}>
 			<div className="container">
-				<div className={clsx("rounded-md ring-1 ring-inset max-mdx:text-center", isDark ? "bg-gray-5 ring-gray-outline" : "bg-[#FAFAFA] ring-[#FAFAFA]")}>
-					<div className="flex max-mdx:flex-col mdx:items-center mdx:gap-x-10 xl:gap-x-[101px]">
-						<WpImage image={call_to_action?.image} className="w-full shrink-0 mdx:max-w-[50%] xl:max-w-[618px]" />
+				<div className={clsx("overflow-hidden rounded-md", isDark ? "bg-gray-5" : "bg-gray-lightest")}>
+					<div className="flex flex-col-reverse items-center md:flex-row">
+						<Asset {...call_to_action} smoothAssetX={smoothAssetX} className="w-full shrink-0 md:w-[51%] xl:max-w-[38.625rem]" isDark={isDark} />
 
-						<div className="mt-8 flex flex-col max-mdx:order-first max-mdx:items-center mdx:mt-5 mdx:pr-6">
-							<div className="mb-6 self-center text-white mdx:mb-10 mdx:self-start">
-								<WaterMark isDark={!isDark} />
-							</div>
-							<h4
-								className={clsx("text-h2 mb-6 max-w-[420px] max-mdx:px-4 max-2xs:text-[1.75rem] lg:mb-[52px]", isDark ? "text-white" : "text-black")}
-								dangerouslySetInnerHTML={{ __html: call_to_action?.heading }}
-							/>
-							<LinkGroup links={call_to_action?.links} />
-						</div>
+						<TextCard {...call_to_action} className="flex-1" isDark={isDark} />
 					</div>
-					<div
-						className={clsx(
-							"text-15 border-t p-4 text-center",
-							isDark ? "border-gray-outline text-gray-40" : "text-cta-overwrite border-[#EDEDED] text-gray-40"
-						)}
-						dangerouslySetInnerHTML={{ __html: call_to_action?.foot_note }}
-					/>
+
+					{/* <FootNote {...call_to_action} isDark={isDark} overriddenFootnote={override_call_to_action && overridden_call_to_action?.foot_note} /> */}
 				</div>
 			</div>
 		</section>
 	);
 }
 
-export default CallToAction;
+type AssetProps = {
+	image?: ImageProps;
+	smoothAssetX: any;
+	className?: string;
+	isDark?: boolean;
+};
+
+function Asset({ image, smoothAssetX, className = "", isDark = false }: AssetProps) {
+	if (!image?.url) return null;
+
+	return (
+		<LazyMotion features={domAnimation}>
+			<div className={clsx(isDark ? "bg-gray-5" : "max-md:bg-gray-100", className)}>
+				<m.div className="max-md:!transform-none" style={{ x: smoothAssetX }}>
+					<WpImage image={image} className="w-full" />
+				</m.div>
+			</div>
+		</LazyMotion>
+	);
+}
+
+type TextCardProps = {
+	heading?: string;
+	links?: LinkProps[];
+	className?: string;
+	isDark?: boolean;
+};
+
+function TextCard({ heading, links = [], className = "", isDark = false }: TextCardProps) {
+	const textCardRef = useRef<HTMLDivElement>(null);
+
+	const isInView = useInView(textCardRef, {
+		once: true,
+		amount: 0.8,
+	});
+
+	const containerVariants = {
+		hidden: {
+			opacity: 0,
+		},
+		visible: {
+			opacity: 1,
+			transition: {
+				staggerChildren: 0.1,
+				opacity: { duration: 1 },
+			},
+		},
+		exit: {
+			opacity: 0,
+			transition: {
+				// staggerChildren: 0.1,
+				// staggerDirection: -1,
+				opacity: { duration: 0.3 },
+			},
+		},
+	};
+
+	const childVariants = {
+		hidden: {
+			opacity: 0,
+			y: 32,
+		},
+		visible: {
+			opacity: 1,
+			y: 0,
+			transition: {
+				duration: 1,
+				ease: [0.22, 1, 0.36, 1],
+			},
+		},
+		exit: {
+			opacity: 0,
+			y: 32,
+			transition: {
+				duration: 1,
+				ease: [0.22, 1, 0.36, 1],
+			},
+		},
+	};
+
+	return (
+		<LazyMotion features={domAnimation}>
+			<m.div
+				ref={textCardRef}
+				className={clsx("flex justify-center px-6 py-8 sm:p-8 lg:p-10", className)}
+				variants={containerVariants}
+				initial="hidden"
+				animate={isInView ? "visible" : "exit"}
+			>
+				<div className="flex w-full max-w-[26.25rem] flex-col items-center text-center md:items-start md:text-left">
+					<m.div className="mb-6 w-9 lg:mb-11" variants={childVariants}>
+						<WaterMark isDark={!isDark} />
+					</m.div>
+
+					{heading && (
+						<m.h4
+							className={clsx("text-h3 mb-6 max-md:text-balance lg:mb-[3.25rem]", isDark ? "text-white" : "text-black")}
+							dangerouslySetInnerHTML={{ __html: heading }}
+							variants={childVariants}
+						/>
+					)}
+
+					{links?.length > 0 && (
+						<m.div variants={childVariants}>
+							<LinkGroup links={links} />
+						</m.div>
+					)}
+				</div>
+			</m.div>
+		</LazyMotion>
+	);
+}
+
+type FootNoteProps = {
+	foot_note?: string;
+	isDark?: boolean;
+	overriddenFootnote?: string;
+};
+
+function FootNote({ foot_note = "", isDark = false, overriddenFootnote = "" }: FootNoteProps) {
+	if (!overriddenFootnote && !foot_note) return null;
+
+	return (
+		<div
+			className={clsx("text-15 border-t p-4 text-center", isDark ? "border-gray-outline text-gray-40" : "text-cta-overwrite border-[#EDEDED] text-gray-40")}
+			dangerouslySetInnerHTML={{
+				__html: highlightTextContent(overriddenFootnote || foot_note, clsx("font-medium max-md:block", isDark ? "text-white" : "text-black")),
+			}}
+		/>
+	);
+}

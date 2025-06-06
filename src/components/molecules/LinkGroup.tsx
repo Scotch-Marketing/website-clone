@@ -1,6 +1,6 @@
 import Link, { LinkProps } from "~/components/atoms/links/Link";
-import React from "react";
 import clsx from "clsx";
+import React from "react";
 
 export type LinkGroupProps = {
 	links: LinkProps[];
@@ -10,8 +10,8 @@ export type LinkGroupProps = {
 
 function LinkGroup({ links, className = "", linkClasses = "" }: LinkGroupProps) {
 	return (
-		<div className={clsx("flex gap-x-2 gap-y-3 max-xs:flex-col xs:items-center xs:gap-x-[17px]", className)}>
-			{links?.map(({ link }, i) => <Link {...link} className={clsx(linkClasses, links.length > 1 ? "w-full md:w-auto" : "")} key={`linkgroupitem${i}`} />)}
+		<div className={clsx("flex items-center gap-[1.0625rem]", className)}>
+			{links?.map(({ link }, i) => <Link key={`linkGroupItem-${i}`} {...link} className={clsx(linkClasses, links.length > 1 ? "w-auto" : "")} />)}
 		</div>
 	);
 }

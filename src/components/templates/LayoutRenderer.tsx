@@ -8,7 +8,7 @@ function LayoutRenderer({ sections, ID }: WpPage) {
 
 	return sections?.map((section, i) => (
 		<React.Fragment key={`${ID + section.acf_fc_layout + i}`}>
-			{section?.acf_fc_layout === "landing_page" && <LandingPage {...section} />}
+			{section?.acf_fc_layout === "landing_page" && <LandingPage {...(section as any)} />}
 			{section?.acf_fc_layout === "section" && <Section {...(section as SectionProps)} />}
 		</React.Fragment>
 	));
