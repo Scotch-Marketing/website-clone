@@ -99,7 +99,7 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 					</div>
 
 					<Image
-						src={isDark ? "/images/footer.png" : "/images/footer-light.png"}
+						src={isDark ? "/images/footer.png" : ""}
 						alt="Footer Background"
 						width={620}
 						height={620}
