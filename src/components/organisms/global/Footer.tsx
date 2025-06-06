@@ -97,14 +97,15 @@ export default function Footer({ isDark }: { isDark: boolean }) {
 							</div>
 						)}
 					</div>
-
-					<Image
-						src={isDark ? "/images/footer.png" : ""}
-						alt="Footer Background"
-						width={620}
-						height={620}
-						className="absolute -bottom-32 left-1/2 -z-10 max-w-[500px] max-lg:opacity-20 max-md:-translate-x-1/2 max-sm:hidden md:-right-32 md:left-auto lg:bottom-[-101px] lg:right-[-66px] lg:max-w-[680px]"
-					/>
+					{isDark && (
+						<Image
+							src="/images/footer.png"
+							alt="Footer Background"
+							width={620}
+							height={620}
+							className="absolute -bottom-32 left-1/2 -z-10 max-w-[500px] max-lg:opacity-20 max-md:-translate-x-1/2 max-sm:hidden md:-right-32 md:left-auto lg:bottom-[-101px] lg:right-[-66px] lg:max-w-[680px]"
+						/>
+					)}
 				</div>
 			</footer>
 		</LazyMotion>
