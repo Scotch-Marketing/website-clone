@@ -1,3 +1,10 @@
+## 1.0.0 (2025-06-06)
+
+
+### Features
+
+* Pricing and amends ([0e1b316](https://github.com/Made-Together/scotchnetworks.com/commit/0e1b3165af9755a67ab88573aa4a15f27868d304))
+
 ## [1.8.0](https://github.com/Made-Together/nextwptemplate/compare/v1.7.3...v1.8.0) (2025-03-25)
 
 
