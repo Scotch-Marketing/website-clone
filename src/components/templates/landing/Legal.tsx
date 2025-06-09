@@ -1,7 +1,6 @@
-import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import slugify from "~/utils/slugify";
 import { getFormattedDate } from "~/utils/resources";
-import { getSectionPaddingClasses, getSectionColors } from "~/components/molecules/Section";
+import { getSectionColors } from "~/components/molecules/Section";
 import Icon from "~/components/atoms/Icon";
 import { LegalProvider, useLegalContext } from "~/components/templates/landing/legal/LegalContext";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
@@ -25,25 +24,33 @@ type LegalProps = {
 export default function Legal({ masthead, content = [] }: LegalProps) {
 	const { heading: mainHeading, last_updated } = masthead || {};
 
-	const navGroups =
-		content
-			?.filter(({ sections }) => sections?.length > 0)
-			.map(({ name, sections }) => ({
-				groupName: name,
-				links: sections.filter((section) => section.label).map((section) => section.label),
-			}))
-			.filter((group) => group.links.length > 0) || [];
+	// Filter to only include groups that have content
+	const filteredContent = content?.filter(({ sections }) => sections?.length > 0 && sections.some((section) => section.text_content)) || [];
 
-	const legalGroups =
-		content
-			?.filter(({ sections }) => sections?.length > 0)
-			.map(({ name, sections }) => ({
-				groupName: name,
-				sections: sections.map((section) => ({
-					label: section.label,
-					text_content: section.text_content,
-				})),
-			})) || [];
+	// Create nav groups with original indexes preserved
+	const navGroups = filteredContent
+		.map(({ name, sections }, originalIndex) => ({
+			groupName: name,
+			links: sections.filter((section) => section.label).map((section) => section.label),
+			originalIndex, // Keep track of original position
+		}))
+		.filter((group) => group.links.length > 0);
+
+	// Create mapping from original index to nav index
+	const navIndexMap = new Map();
+	navGroups.forEach((group, navIndex) => {
+		navIndexMap.set(group.originalIndex, navIndex);
+	});
+
+	const legalGroups = filteredContent.map(({ name, sections }, originalIndex) => ({
+		groupName: name,
+		sections: sections.map((section) => ({
+			label: section.label,
+			text_content: section.text_content,
+		})),
+		originalIndex,
+		navIndex: navIndexMap.get(originalIndex) ?? null, // Map to nav index or null if not in nav
+	}));
 
 	return (
 		<LegalProvider>
@@ -69,7 +76,7 @@ export default function Legal({ masthead, content = [] }: LegalProps) {
 								{legalGroups.length > 0 && (
 									<div className="space-y-10 sm:space-y-14 lg:space-y-20">
 										{legalGroups.map((legalGroup, index) => (
-											<LegalGroup key={`legalGroup-${index}`} {...legalGroup} index={index} />
+											<LegalGroup key={`legalGroup-${index}`} {...legalGroup} index={index} navIndex={legalGroup.navIndex} />
 										))}
 									</div>
 								)}
@@ -248,27 +255,14 @@ type LegalGroupProps = {
 	groupName?: string;
 	sections: LegalSectionDataProps[];
 	index: number;
+	navIndex?: number | null;
 };
 
-function LegalGroup({ groupName = "", sections = [], index }: LegalGroupProps) {
-	const legalGroupRef = useRef<HTMLDivElement | null>(null);
-	const { setActiveNavGroup, isManualScrolling } = useLegalContext();
-
-	const isInView = useInView(legalGroupRef, {
-		once: false,
-		amount: 0.5,
-	});
-
-	useEffect(() => {
-		if (isInView && isManualScrolling) {
-			setActiveNavGroup(index);
-		}
-	}, [isInView]);
-
+function LegalGroup({ groupName = "", sections = [], index, navIndex }: LegalGroupProps) {
 	return (
-		<div ref={legalGroupRef} className="space-y-10 sm:space-y-14 lg:space-y-20" id={slugify(groupName)}>
+		<div className="space-y-10 sm:space-y-14 lg:space-y-20" id={slugify(groupName)}>
 			{sections.map((section, sectionIndex) => (
-				<LegalSection key={`legalSection-${sectionIndex}`} {...section} index={sectionIndex} className="scroll-mt-10" />
+				<LegalSection key={`legalSection-${sectionIndex}`} {...section} groupIndex={navIndex} groupName={groupName} />
 			))}
 		</div>
 	);
@@ -280,30 +274,46 @@ type LegalSectionDataProps = {
 };
 
 type LegalSectionProps = LegalSectionDataProps & {
-	index: number;
 	className?: string;
+	groupIndex: number | null;
+	groupName?: string;
 };
 
-function LegalSection({ label = "", text_content = "", className = "", index }: LegalSectionProps) {
-	const { setActiveLegalSection } = useLegalContext();
+function LegalSection({ label = "", text_content = "", className = "", groupIndex, groupName = "" }: LegalSectionProps) {
+	const { setActiveLegalSection, setActiveNavGroup, activeLegalSection, isManualScrolling } = useLegalContext();
 
 	const legalSectionRef = useRef<HTMLDivElement | null>(null);
 
 	const isInView = useInView(legalSectionRef, {
 		once: false,
-		amount: 0.5,
+		amount: 0.1,
+		margin: "-10% 0px -10% 0px",
 	});
 
 	useEffect(() => {
-		if (isInView) {
-			setActiveLegalSection(label);
+		if (isInView && isManualScrolling) {
+			// Handle sections with labels
+			if (label) {
+				setActiveLegalSection(label);
+				// Also set active group if this section has nav representation
+				if (groupIndex !== null) {
+					setActiveNavGroup(groupIndex);
+				}
+			}
+			// Handle sections without labels (direct content)
+			else if (groupIndex !== null) {
+				setActiveNavGroup(groupIndex);
+			}
 		}
-	}, [isInView]);
+	}, [isInView, isManualScrolling, label, groupIndex, setActiveLegalSection, setActiveNavGroup]);
 
 	if (!text_content) return null;
 
+	// Use group name as ID if no label exists
+	const sectionId = label ? slugify(label) : slugify(groupName);
+
 	return (
-		<div ref={legalSectionRef} id={slugify(label)} className={className}>
+		<div ref={legalSectionRef} id={sectionId} className={className}>
 			<div className="prose-legal prose" dangerouslySetInnerHTML={{ __html: text_content }} />
 		</div>
 	);

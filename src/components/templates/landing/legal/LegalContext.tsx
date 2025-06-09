@@ -2,8 +2,8 @@ import useBreakpointCrossed from "~/hooks/useBreakpointCrossed";
 import React, { createContext, useContext, useState } from "react";
 
 type LegalContextType = {
-	activeNavGroup: number;
-	setActiveNavGroup: (group: number) => void;
+	activeNavGroup: number | null;
+	setActiveNavGroup: (group: number | null) => void;
 	activeNavLink: number;
 	setActiveNavLink: (link: number) => void;
 	activeLegalGroup: number;
@@ -27,7 +27,7 @@ export function useLegalContext() {
 }
 
 export function LegalProvider({ children }: { children: React.ReactNode }) {
-	const [activeNavGroup, setActiveNavGroup] = useState(0);
+	const [activeNavGroup, setActiveNavGroup] = useState<number | null>(null);
 	const [activeNavLink, setActiveNavLink] = useState(0);
 	const [activeLegalGroup, setActiveLegalGroup] = useState(0);
 	const [activeLegalSection, setActiveLegalSection] = useState("");
