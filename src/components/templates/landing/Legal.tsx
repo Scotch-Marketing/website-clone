@@ -70,7 +70,7 @@ export default function Legal({ masthead, content = [] }: LegalProps) {
 						<div className="flex flex-col items-start justify-between gap-8 md:gap-10 lg:flex-row lg:gap-12 xl:pr-11">
 							<Nav navGroups={navGroups} className="w-full shrink-0 lg:w-1/4 lg:max-w-[18.875rem] xl:sticky xl:top-20" />
 
-							<div className="max-w-[46rem] flex-1 space-y-12">
+							<div className="w-full max-w-[46rem] flex-1 space-y-12">
 								<LastUpdated {...last_updated} />
 
 								{legalGroups.length > 0 && (
@@ -164,23 +164,36 @@ function NavGroup({ groupName = "", links = [], index }: NavGroupProps) {
 
 	const isActiveNavGroup = activeNavGroup === index;
 
-	const handleToggle = () => {
-		setActiveNavGroup(isActiveNavGroup ? null : index);
-	};
+	// const handleToggle = () => {
+	// 	setActiveNavGroup(isActiveNavGroup ? null : index);
+	// };
 
-	const handleNavClick = () => {
-		setIsManualScrolling(false);
+	// const handleNavClick = () => {
+	// 	setIsManualScrolling(false);
 
-		setTimeout(() => {
-			setIsManualScrolling(true);
-		}, 1000);
-	};
+	// 	setTimeout(() => {
+	// 		setIsManualScrolling(true);
+	// 	}, 1000);
+	// };
 
-	const ease = [0.5, 0.16, 0.1, 1];
+	// const ease = [0.5, 0.16, 0.1, 1];
 
 	return (
 		<div className="border-t border-white/20">
-			<button
+			<Link
+				href={`#${slugify(groupName)}`}
+				type="button"
+				aria-label="Navigate to section"
+				aria-controls={`navLink-${index}`}
+				className="flex w-full items-center gap-x-6 p-4 pr-0 text-left"
+			>
+				<span
+					className={clsx("text-16 flex-1 text-gray-50 transition-colors duration-200 hover:text-white/80", isActiveNavGroup && "font-medium !text-white")}
+					dangerouslySetInnerHTML={{ __html: groupName }}
+				/>
+			</Link>
+
+			{/* <button
 				type="button"
 				aria-label="Toggle nav group"
 				aria-controls={`navGroup-${index}`}
@@ -246,7 +259,7 @@ function NavGroup({ groupName = "", links = [], index }: NavGroupProps) {
 						</li>
 					</m.ul>
 				)}
-			</AnimatePresence>
+			</AnimatePresence> */}
 		</div>
 	);
 }
@@ -280,32 +293,32 @@ type LegalSectionProps = LegalSectionDataProps & {
 };
 
 function LegalSection({ label = "", text_content = "", className = "", groupIndex, groupName = "" }: LegalSectionProps) {
-	const { setActiveLegalSection, setActiveNavGroup, activeLegalSection, isManualScrolling } = useLegalContext();
+	// const { setActiveLegalSection, setActiveNavGroup, activeLegalSection, isManualScrolling } = useLegalContext();
 
-	const legalSectionRef = useRef<HTMLDivElement | null>(null);
+	// const legalSectionRef = useRef<HTMLDivElement | null>(null);
 
-	const isInView = useInView(legalSectionRef, {
-		once: false,
-		amount: 0.1,
-		margin: "-10% 0px -10% 0px",
-	});
+	// const isInView = useInView(legalSectionRef, {
+	// 	once: false,
+	// 	amount: 0.1,
+	// 	margin: "-10% 0px -10% 0px",
+	// });
 
-	useEffect(() => {
-		if (isInView && isManualScrolling) {
-			// Handle sections with labels
-			if (label) {
-				setActiveLegalSection(label);
-				// Also set active group if this section has nav representation
-				if (groupIndex !== null) {
-					setActiveNavGroup(groupIndex);
-				}
-			}
-			// Handle sections without labels (direct content)
-			else if (groupIndex !== null) {
-				setActiveNavGroup(groupIndex);
-			}
-		}
-	}, [isInView, isManualScrolling, label, groupIndex, setActiveLegalSection, setActiveNavGroup]);
+	// useEffect(() => {
+	// 	if (isInView && isManualScrolling) {
+	// 		// Handle sections with labels
+	// 		if (label) {
+	// 			setActiveLegalSection(label);
+	// 			// Also set active group if this section has nav representation
+	// 			if (groupIndex !== null) {
+	// 				setActiveNavGroup(groupIndex);
+	// 			}
+	// 		}
+	// 		// Handle sections without labels (direct content)
+	// 		else if (groupIndex !== null) {
+	// 			setActiveNavGroup(groupIndex);
+	// 		}
+	// 	}
+	// }, [isInView, isManualScrolling, label, groupIndex, setActiveLegalSection, setActiveNavGroup]);
 
 	if (!text_content) return null;
 
@@ -313,7 +326,8 @@ function LegalSection({ label = "", text_content = "", className = "", groupInde
 	const sectionId = label ? slugify(label) : slugify(groupName);
 
 	return (
-		<div ref={legalSectionRef} id={sectionId} className={className}>
+		<div id={sectionId} className={className}>
+			{label && <h2 className="text-24-heading mb-6 text-white/80" dangerouslySetInnerHTML={{ __html: label }} />}
 			<div className="prose-legal prose" dangerouslySetInnerHTML={{ __html: text_content }} />
 		</div>
 	);
