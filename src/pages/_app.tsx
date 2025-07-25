@@ -95,6 +95,35 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
     			})('2CpCKNLk0CbZFHr0FSkI')`,
 					}}
 				/>
+
+				<Script
+					id="mbsy-tracking"
+					strategy="lazyOnload"
+					dangerouslySetInnerHTML={{
+						__html: `(function (u, n, i, v, e, r, s, a, l) {
+							u[r] = {};
+							u[r].uid = '172c9393-dd72-428b-887c-3882190140e4';
+							u[r].m = ['identify', 'on', 'ready', 'track'];
+							u[r].queue = [];
+							u[r].f = function(t) {
+								return function() {
+									var l = Array.prototype.slice.call(arguments);
+									l.unshift(t);
+									u[r].queue.push(l);
+									return u[r].queue;
+								};
+							};
+							for (var t = 0; t < u[r].m.length; t++) {
+								l = u[r].m[t];
+								u[r][l] = u[r].f(l);
+							}
+							a = n.createElement(v);
+							a.src = e + '/us-' + u[r].uid + '.js';
+							a.async = s;
+							n.getElementsByTagName(i)[0].appendChild(a);
+						})(window, document, 'head', 'script', 'https://snippet.scotchpos.com', 'mbsy', true);`,
+					}}
+				/>
 			</GlobalContext.Provider>
 		</HubspotProvider>
 	);
