@@ -8,8 +8,7 @@ import SearchResources from "~/components/molecules/resources/SearchResources";
 import ResourceList from "~/components/organisms/ResourceList";
 import PaginationType from "~/components/molecules/resources/PaginationType";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
-import Input from "~/components/atoms/forms/Input";
-import Button from "~/components/atoms/links/Button";
+import NewsletterSubscribeForm from "~/components/molecules/forms/NewsletterSubscribeForm";
 import clsx from "clsx";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -64,13 +63,7 @@ function Masthead({ heading, content = "" }: MastheadProps) {
 						{content && <div className="text-18 text-gray-20" dangerouslySetInnerHTML={{ __html: content }} />}
 					</div>
 
-					<form className="flex w-full max-w-[29.875rem] items-center justify-between gap-x-8 border-b border-black/10 pb-[0.3125rem] lg:pt-2.5">
-						<Input type="text" id="email" placeholder="Your email address" className="text-14 flex-1 py-2" required />
-
-						<button type="submit" aria-label="Subscribe">
-							<Button button={{ icon: "arrow" }} link={{ title: "Subscribe" }} />
-						</button>
-					</form>
+					<NewsletterSubscribeForm />
 				</div>
 			</div>
 		</section>
