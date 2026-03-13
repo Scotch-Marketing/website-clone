@@ -209,6 +209,8 @@ function format_acf_field_values($value, $post_id, $field)
 	// remove superfluous image data
 	if ($field['type'] === 'image' && !empty($value) && isset($value['sizes'])) {
 
+		$attachment_id = isset($value['id']) ? $value['id'] : (isset($value['ID']) ? $value['ID'] : null);
+
 		// try to find a better alt value if it doesn't exist
 		if (empty($value['alt'])) {
 			// try to use the description
@@ -224,6 +226,21 @@ function format_acf_field_values($value, $post_id, $field)
 			if (empty($value['alt'])) {
 				// if the value is STILL empty, just use the title
 				$value['alt'] = $value['title'];
+			}
+		}
+
+		// ensure width and height are always present when possible
+		if ($attachment_id && (empty($value['width']) || empty($value['height']))) {
+			$image_src = wp_get_attachment_image_src($attachment_id, 'full');
+
+			if (is_array($image_src)) {
+				if (empty($value['width']) && !empty($image_src[1])) {
+					$value['width'] = $image_src[1];
+				}
+
+				if (empty($value['height']) && !empty($image_src[2])) {
+					$value['height'] = $image_src[2];
+				}
 			}
 		}
 
