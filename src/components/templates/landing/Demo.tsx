@@ -1,15 +1,16 @@
 import highlightTextContent from "~/utils/highlightTextContent";
+import submitHubspotForm from "~/utils/submitHubspotForm";
+import US_STATES from "~/utils/states";
 import { WpLinkType } from "~/types/wp";
 import Logo from "~/components/atoms/global/Logo";
 import Author from "~/components/molecules/Author";
 import WpImage, { ImageProps } from "~/components/atoms/media/WpImage";
 import Button from "~/components/atoms/links/Button";
 import Icon from "~/components/atoms/Icon";
-import HubspotForm, { HubspotFormProps } from "~/components/atoms/forms/HubspotForm";
 import { domAnimation, LazyMotion, m } from "motion/react";
 import clsx from "clsx";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 type DemoProps = {
 	text_card: TextCardProps;
@@ -52,6 +53,8 @@ export default function Demo({ text_card, testimonial, form_container }: DemoPro
 	);
 }
 
+// --- Text Card ---
+
 type TextCardProps = {
 	heading: string;
 	list?: {
@@ -85,6 +88,8 @@ function TextCard({ heading, list = [], className }: TextCardProps) {
 	);
 }
 
+// --- Testimonial ---
+
 type TestimonialProps = {
 	quote?: string;
 	author?: {
@@ -106,28 +111,161 @@ function Testimonial({ quote = "", author = {} }: TestimonialProps) {
 	);
 }
 
+// --- Form Container (3-step flow) ---
+
+type DemoFormData = {
+	firstname: string;
+	lastname: string;
+	email: string;
+	phone: string;
+	company: string;
+	state: string;
+};
+
+type FormStep = "form" | "sms-optin" | "success";
+
 type FormContainerProps = {
-	form?: FormProps;
+	form?: {
+		heading?: string;
+		content?: string;
+		hubspot_form?: { portal_id?: string; form_id: string };
+	};
 	success?: SuccessProps;
 	className?: string;
 };
 
 function FormContainer({ form, success, className = "" }: FormContainerProps) {
-	const [isSubmitted, setIsSubmitted] = useState(false);
+	const [step, setStep] = useState<FormStep>("form");
 
-	return <div className={className}>{isSubmitted ? <Success {...success} /> : <Form {...form} setIsSubmitted={setIsSubmitted} />}</div>;
+	useEffect(() => {
+		const param = new URLSearchParams(window.location.search).get("step");
+		if (param === "sms-optin" || param === "success") setStep(param);
+	}, []);
+	const [formData, setFormData] = useState<DemoFormData>({
+		firstname: "",
+		lastname: "",
+		email: "",
+		phone: "",
+		company: "",
+		state: "",
+	});
+
+	return (
+		<div className={className}>
+			{step === "form" && (
+				<DemoForm
+					heading={form?.heading}
+					content={form?.content}
+					hubspot_form={form?.hubspot_form}
+					formData={formData}
+					setFormData={setFormData}
+					onComplete={() => setStep("sms-optin")}
+				/>
+			)}
+			{step === "sms-optin" && <SmsOptIn email={formData.email} onComplete={() => setStep("success")} onSkip={() => setStep("success")} />}
+			{step === "success" && <Success {...success} firstname={formData.firstname} />}
+		</div>
+	);
 }
 
-type FormProps = {
+// --- Helpers ---
+
+const TRACKING_PARAMS = ["utm_source", "utm_campaign", "utm_medium", "utm_content", "utm_term", "gclid", "fbclid"];
+
+function getTrackingParams(): { name: string; value: string }[] {
+	if (typeof window === "undefined") return [];
+	const params = new URLSearchParams(window.location.search);
+	return TRACKING_PARAMS.map((key) => {
+		const value = params.get(key) || sessionStorage.getItem(key);
+		return value ? { name: key, value } : null;
+	}).filter(Boolean);
+}
+
+function formatPhoneNumber(value: string): string {
+	const digits = value.replace(/\D/g, "");
+	if (digits.length <= 3) return digits;
+	if (digits.length <= 6) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+	return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6, 10)}`;
+}
+
+// --- Demo Form ---
+
+type DemoFormProps = {
 	heading?: string;
 	content?: string;
-	hubspot_form?: HubspotFormProps;
-	setIsSubmitted: (isSubmitted: boolean) => void;
+	hubspot_form?: { portal_id?: string; form_id: string };
+	formData: DemoFormData;
+	setFormData: React.Dispatch<React.SetStateAction<DemoFormData>>;
+	onComplete: () => void;
 };
 
-function Form({ heading = "", content = "", hubspot_form, setIsSubmitted }: FormProps) {
+function DemoForm({ heading = "", content = "", hubspot_form, formData, setFormData, onComplete }: DemoFormProps) {
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [errors, setErrors] = useState<Partial<Record<keyof DemoFormData, string>>>({});
+	const [submitError, setSubmitError] = useState("");
+
+	const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+		const { name, value } = e.target;
+		const formattedValue = name === "phone" ? formatPhoneNumber(value) : value;
+		setFormData((prev) => ({ ...prev, [name]: formattedValue }));
+		if (errors[name as keyof DemoFormData]) {
+			setErrors((prev) => {
+				const next = { ...prev };
+				delete next[name as keyof DemoFormData];
+				return next;
+			});
+		}
+	};
+
+	const validate = (): boolean => {
+		const newErrors: Partial<Record<keyof DemoFormData, string>> = {};
+		if (!formData.firstname.trim()) newErrors.firstname = "First name is required";
+		if (!formData.lastname.trim()) newErrors.lastname = "Last name is required";
+		if (!formData.email.trim()) newErrors.email = "Email is required";
+		else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = "Please enter a valid email";
+		const phoneDigits = formData.phone.replace(/\D/g, "");
+		if (!phoneDigits) newErrors.phone = "Phone number is required";
+		else if (phoneDigits.length < 10) newErrors.phone = "Please enter a valid 10-digit phone number";
+		if (!formData.company.trim()) newErrors.company = "Store name is required";
+		if (!formData.state) newErrors.state = "Please select a state";
+		setErrors(newErrors);
+		return Object.keys(newErrors).length === 0;
+	};
+
+	const handleSubmit = async (e: React.FormEvent) => {
+		e.preventDefault();
+		if (!validate()) return;
+
+		setIsSubmitting(true);
+		setSubmitError("");
+
+		try {
+			await submitHubspotForm({
+				portalId: hubspot_form?.portal_id || "45913533",
+				formId: "e6dde3aa-f437-4b7f-a877-07bb70db68a1",
+				fields: [
+					{ name: "firstname", value: formData.firstname },
+					{ name: "lastname", value: formData.lastname },
+					{ name: "email", value: formData.email },
+					{ name: "phone", value: formData.phone },
+					{ name: "company", value: formData.company },
+					{ name: "state", value: formData.state },
+					...getTrackingParams(),
+				],
+			});
+			onComplete();
+		} catch {
+			setSubmitError("Something went wrong. Please try again.");
+		} finally {
+			setIsSubmitting(false);
+		}
+	};
+
 	return (
-		<div className="flex h-full flex-col gap-y-6 rounded-lg bg-gray-10 p-6 md:min-h-[42.5rem] md:rounded-[0.625rem] md:p-8 lg:gap-y-8 lg:p-12 xl:gap-y-9 xl:px-[3.75rem] xl:py-20">
+		<form
+			onSubmit={handleSubmit}
+			className="flex h-full flex-col gap-y-6 rounded-lg bg-gray-10 p-6 md:min-h-[42.5rem] md:rounded-[0.625rem] md:p-8 lg:gap-y-8 lg:p-12 xl:gap-y-9 xl:px-[3.75rem] xl:py-20"
+		>
 			<div className="space-y-3">
 				<h2 className="text-28-heading" dangerouslySetInnerHTML={{ __html: heading }} />
 
@@ -137,78 +275,165 @@ function Form({ heading = "", content = "", hubspot_form, setIsSubmitted }: Form
 				/>
 			</div>
 
-			<HubspotForm {...hubspot_form} onSubmit={() => setIsSubmitted(true)} />
+			<div className="flex flex-1 flex-col gap-y-5 xl:gap-y-7">
+				<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:gap-7">
+					<FormField label="First Name" name="firstname" value={formData.firstname} onChange={handleChange} error={errors.firstname} required />
+					<FormField label="Last Name" name="lastname" value={formData.lastname} onChange={handleChange} error={errors.lastname} required />
+				</div>
 
-			{/* <FormFields className="flex-1" setIsSubmitted={setIsSubmitted} /> */}
+				<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:gap-7">
+					<FormField label="Email" name="email" type="email" value={formData.email} onChange={handleChange} error={errors.email} required />
+					<FormField label="Phone Number" name="phone" type="tel" value={formData.phone} onChange={handleChange} error={errors.phone} required />
+				</div>
+
+				<FormField label="Store name" name="company" value={formData.company} onChange={handleChange} error={errors.company} required />
+
+				<div>
+					<label htmlFor="state" className="text-14 mb-1 block text-white/60">
+						State<span className="text-orange">*</span>
+					</label>
+					<select id="state" name="state" value={formData.state} onChange={handleChange} className="sch-form-select select-default w-full">
+						<option value="">Please Select</option>
+						{US_STATES.map((s) => (
+							<option key={s.value} value={s.value}>
+								{s.label}
+							</option>
+						))}
+					</select>
+					{errors.state && <p className="mt-1 text-xs text-orange">{errors.state}</p>}
+				</div>
+
+				{submitError && <p className="text-sm text-orange">{submitError}</p>}
+
+				<button type="submit" disabled={isSubmitting} className="mt-auto block w-full disabled:cursor-not-allowed disabled:opacity-50">
+					<Button button={{ icon: "arrow", size: "large" }} link={{ title: isSubmitting ? "Submitting..." : "Book Your Demo" }} />
+				</button>
+			</div>
+		</form>
+	);
+}
+
+// --- Form Field ---
+
+function FormField({
+	label,
+	name,
+	type = "text",
+	value,
+	onChange,
+	error,
+	required,
+}: {
+	label: string;
+	name: string;
+	type?: string;
+	value: string;
+	onChange: (_e: React.ChangeEvent<HTMLInputElement>) => void;
+	error?: string;
+	required?: boolean;
+}) {
+	return (
+		<div>
+			<label htmlFor={name} className="text-14 mb-1 block text-white/60">
+				{label}
+				{required && <span className="text-orange">*</span>}
+			</label>
+			<input id={name} type={type} name={name} value={value} onChange={onChange} className="sch-form-input" />
+			{error && <p className="mt-1 text-xs text-orange">{error}</p>}
 		</div>
 	);
 }
 
-// type FormFieldsProps = {
-// 	className?: string;
-// 	setIsSubmitted: (isSubmitted: boolean) => void;
-// };
+// --- SMS Opt-In ---
 
-// function FormFields({ className = "", setIsSubmitted }: FormFieldsProps) {
-// 	return (
-// 		<div className={clsx("flex flex-col gap-y-9", className)}>
-// 			<div className="space-y-5 xl:space-y-7">
-// 				<Input type="text" name="full_name" placeholder="Full Name" />
-// 				<Input type="email" name="email" placeholder="Email address" />
-// 				<Input type="text" name="store_name" placeholder="Store name" />
-// 				<Input type="tel" name="phone_number" placeholder="Phone number" />
-// 				<Select name="State" />
+type SmsOptInProps = {
+	email: string;
+	onComplete: () => void;
+	onSkip: () => void;
+};
 
-// 				<div className="sch-form-checkbox !mt-7">
-// 					<input type="checkbox" name="terms" id="terms" />
+function SmsOptIn({ email, onComplete, onSkip }: SmsOptInProps) {
+	const [consent, setConsent] = useState(false);
+	const [isSubmitting, setIsSubmitting] = useState(false);
 
-// 					<label htmlFor="terms">
-// 						I confirm that I agree to Scotch’s{" "}
-// 						<Link href="/#" className="underline underline-offset-[3px] transition-colors duration-200 hover:text-white">
-// 							Privacy policy
-// 						</Link>{" "}
-// 						and terms.
-// 					</label>
-// 				</div>
-// 			</div>
+	const handleSubmit = async () => {
+		if (!consent) return;
+		setIsSubmitting(true);
 
-// 			<button type="submit" className="mt-auto block w-full" onClick={() => setIsSubmitted(true)}>
-// 				<Button button={{ icon: "arrow", size: "large" }} link={{ title: "Talk to sales" }} />
-// 			</button>
-// 		</div>
-// 	);
-// }
+		try {
+			await submitHubspotForm({
+				portalId: "45913533",
+				formId: "746ad3fc-01fb-4c89-8bd6-25d69199d0d8",
+				fields: [
+					{ name: "email", value: email },
+					{ name: "sms_opt_in_status", value: "subscribed" },
+				],
+			});
+		} catch {
+			// SMS opt-in is non-critical; proceed regardless
+		}
 
-// function Input({ type = "text", name = "", placeholder = "" }) {
-// 	return <input type={type} name={name} placeholder={placeholder} className="sch-form-input" />;
-// }
+		onComplete();
+	};
 
-// function Select({ name = "" }) {
-// 	return (
-// 		<select className="sch-form-select select-default w-full">
-// 			<option value="">{name}</option>
-// 			<option value="Option 1">Option 1</option>
-// 			<option value="Option 2">Option 2</option>
-// 			<option value="Option 3">Option 3</option>
-// 		</select>
-// 	);
-// }
+	return (
+		<div className="flex h-full flex-col items-center justify-center gap-y-6 rounded-lg bg-gray-10 p-6 text-center md:min-h-[42.5rem] md:rounded-[0.625rem] md:p-8 lg:gap-y-8 lg:p-12 xl:px-[3.75rem] xl:py-20">
+			<div className="w-full max-w-md space-y-8">
+				<div className="space-y-3">
+					<h2 className="text-28-heading">Do you like to text?</h2>
+					<p className="text-16 text-white/60">Schedule your demo and speak to a Scotch expert via SMS.</p>
+				</div>
+
+				<div className="sch-form-checkbox text-left">
+					<input type="checkbox" id="sms-consent" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+					{/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
+					<label htmlFor="sms-consent">I agree to receive SMS from Scotch POS about demo scheduling. Message frequency may vary. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for assistance. <a href="https://scotchpos.com/privacy-policy/">Privacy Policy</a> and <a href="https://scotchpos.com/terms-and-conditions/">Terms &amp; Conditions</a>.</label>
+				</div>
+
+				<div className="space-y-4">
+					<button
+						type="button"
+						onClick={handleSubmit}
+						disabled={!consent || isSubmitting}
+						className="block w-full disabled:cursor-not-allowed disabled:opacity-50"
+					>
+						<Button button={{ icon: "arrow", size: "large" }} link={{ title: isSubmitting ? "Submitting..." : "Opt in to SMS" }} />
+					</button>
+
+					<button type="button" onClick={onSkip} className="text-14 w-full text-white/60 transition-colors duration-200 hover:text-white">
+						No thanks
+					</button>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+// --- Success ---
 
 type SuccessProps = {
 	icon?: ImageProps;
 	heading?: string;
 	link?: WpLinkType;
 	image?: ImageProps;
+	firstname?: string;
 };
 
-function Success({ icon, heading = "", link, image }: SuccessProps) {
+function Success({ icon, heading = "", link, image, firstname }: SuccessProps) {
+	const personalizedHeading = firstname ? heading.replace("{{name}}", firstname) : heading;
+
 	return (
 		<div className="flex h-full flex-col rounded-lg bg-gray-10 md:rounded-[0.625rem]">
 			<div className="flex flex-1 flex-col justify-center px-6 py-10 md:p-8 lg:p-12 xl:p-[3.75rem]">
 				<div className="flex flex-col items-center text-center">
 					{icon?.url && <WpImage image={icon} className="mb-5 w-8 lg:mb-7" />}
 
-					{heading && <h2 className="text-h5 text-gray-40" dangerouslySetInnerHTML={{ __html: highlightTextContent(heading, "text-white block") }} />}
+					{personalizedHeading && (
+						<h2
+							className="text-h5 text-gray-40"
+							dangerouslySetInnerHTML={{ __html: highlightTextContent(personalizedHeading, "text-white block") }}
+						/>
+					)}
 
 					{link?.url && (
 						<Link href={link.url} className="mt-5 inline-block lg:mt-7">

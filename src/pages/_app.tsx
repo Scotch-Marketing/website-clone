@@ -49,6 +49,15 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
 
 	useRouteHash();
 
+	// Persist UTM and ad click params in sessionStorage for cross-page tracking
+	useEffect(() => {
+		const params = new URLSearchParams(window.location.search);
+		["utm_source", "utm_campaign", "utm_medium", "utm_content", "utm_term", "gclid", "fbclid"].forEach((key) => {
+			const value = params.get(key);
+			if (value) sessionStorage.setItem(key, value);
+		});
+	}, []);
+
 	if (!pageProps?.options) {
 		return null;
 	}
