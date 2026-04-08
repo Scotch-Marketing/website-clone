@@ -1,3 +1,9 @@
+declare global {
+	interface Window {
+		fbq?: (...args: unknown[]) => void;
+	}
+}
+
 import highlightTextContent from "~/utils/highlightTextContent";
 import submitHubspotForm from "~/utils/submitHubspotForm";
 import US_STATES from "~/utils/states";
@@ -253,6 +259,9 @@ function DemoForm({ heading = "", content = "", hubspot_form, formData, setFormD
 					...getTrackingParams(),
 				],
 			});
+			if (typeof window !== "undefined" && typeof window.fbq === "function") {
+				window.fbq("track", "Lead");
+			}
 			onComplete();
 		} catch {
 			setSubmitError("Something went wrong. Please try again.");
