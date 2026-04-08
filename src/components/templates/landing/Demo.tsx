@@ -18,6 +18,13 @@ import clsx from "clsx";
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
 
+declare global {
+	// eslint-disable-next-line no-unused-vars
+	interface Window {
+		fbq?: (...args: unknown[]) => void;
+	}
+}
+
 type DemoProps = {
 	text_card: TextCardProps;
 	testimonial: TestimonialProps;
