@@ -1,9 +1,3 @@
-declare global {
-	interface Window {
-		fbq?: (...args: unknown[]) => void;
-	}
-}
-
 import highlightTextContent from "~/utils/highlightTextContent";
 import submitHubspotForm from "~/utils/submitHubspotForm";
 import US_STATES from "~/utils/states";
