@@ -28,7 +28,7 @@
     "hamo": "^1.0.0-dev.6",
     "motion": "^12.6.3",
     "next": "14.2.35",
-    "next-hubspot": "^2.0.0",
+    "next-hubspot": "^2.0.1",
     "next-seo": "^6.5.0",
     "prettier-plugin-tailwindcss": "^0.6.5",
     "react": "^18.3.1",
